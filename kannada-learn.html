@@ -404,6 +404,38 @@
     color: var(--text-dim);
     margin-bottom: 6px;
   }
+  .quiz-sub { font-size: 0.78rem; color: var(--text-faint); font-weight: 600; margin: 4px 0 14px; }
+  .quiz-options {
+    display: flex; flex-direction: column; gap: 9px;
+    width: 100%; margin-bottom: 4px;
+  }
+  .quiz-opt {
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.08s;
+  }
+  .quiz-opt:active:not(:disabled) { transform: scale(0.97); }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-opt.quiz-correct { background: var(--green); color: #fff; }
+  .quiz-opt.quiz-wrong { background: var(--danger); color: #fff; }
+  .quiz-options-result { margin-bottom: 16px; }
+  .quiz-feedback {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding: 6px 18px;
+    border-radius: 999px;
+  }
+  .quiz-feedback.ok { background: rgba(88,163,92,0.2); color: var(--green-light); }
+  .quiz-feedback.ng { background: rgba(180,72,63,0.2); color: #E38880; }
   .card .kata { font-size: 1.4rem; color: var(--gold-light); font-weight: 700; margin-bottom: 4px; }
   .card .kn { font-size: 1.15rem; color: var(--text-dim); margin-bottom: 10px; }
   .card .gr-tag {
@@ -566,7 +598,7 @@
       <div class="count-selector" id="newCountSelector"></div>
     </div>
     <div class="setting-row">
-      <div class="setting-label">🔄 昨日の復習 — 復習する語数 (0=全て)</div>
+      <div class="setting-label">🔄 復習 — 1日に復習する語数の上限 (0=全て)</div>
       <div class="count-selector" id="reviewCountSelector"></div>
     </div>
     <button class="btn-close-modal" onclick="closeSettings()">閉じる</button>
@@ -766,11 +798,13 @@ const KEY_STREAK   = 'kannada_streak_v1';
 const KEY_DAILY    = 'kannada_daily_v1';
 const KEY_SETTINGS = 'kannada_settings_v1';
 const KEY_DECK     = 'kannada_deck_v1';
+const KEY_DUE      = 'kannada_due_v1';
 let progress = {};
 let streak = {count:0, lastDate:''};
 let daily = {};
 let settings = {newCount: 3, reviewCount: 0}; // reviewCount 0=全て
 let deck = {order: [], cursor: 0};
+let due = {}; // {id: 'YYYY-MM-DD' 次に復習すべき日}
 
 function loadStorage() {
   try {
@@ -784,6 +818,8 @@ function loadStorage() {
     if (c) settings = {...settings, ...JSON.parse(c)};
     const k = localStorage.getItem(KEY_DECK);
     if (k) deck = JSON.parse(k);
+    const u = localStorage.getItem(KEY_DUE);
+    if (u) due = JSON.parse(u);
   } catch(e) {}
   // デッキの整合性チェック: フレーズが追加/変更されたら再構築
   const ids = PHRASES.map(p => p.id);
@@ -808,6 +844,21 @@ function saveSettings() {
 }
 function saveDeck() {
   try { localStorage.setItem(KEY_DECK, JSON.stringify(deck)); } catch(e) {}
+}
+function saveDue() {
+  try { localStorage.setItem(KEY_DUE, JSON.stringify(due)); } catch(e) {}
+}
+
+// ─── SRS (間隔反復) ───────────────────────────────────
+// reps(連続正解数)に応じて次回復習までの日数を決める。不正解で0に戻る。
+const SRS_INTERVALS = [0, 1, 2, 4, 7, 14, 30];
+function recordAnswer(id, correct) {
+  const reps = progress[id] || 0;
+  const newReps = correct ? Math.min(6, reps + 1) : 0;
+  progress[id] = newReps;
+  const days = SRS_INTERVALS[newReps] || 30;
+  due[id] = new Date(Date.now() + days * 86400000).toISOString().slice(0,10);
+  saveProgress(); saveDue();
 }
 
 // ─── SETTINGS UI ─────────────────────────────────────
@@ -865,7 +916,6 @@ function shuffle(arr) {
 
 function getDailyPlan() {
   const today = todayStr();
-  const yesterday = new Date(Date.now()-86400000).toISOString().slice(0,10);
 
   // 今日の新規フレーズ: 固定シャッフル順デッキからカーソル位置の次のN語を取る(循環)
   if (!daily[today] || daily[today].length === 0) {
@@ -879,13 +929,19 @@ function getDailyPlan() {
     daily[today] = picked;
     saveDaily();
   }
+  const newIds = daily[today] || [];
 
-  // 復習: settings.reviewCount === 0 なら昨日の全語、それ以外は先頭N語
-  const allReview = daily[yesterday] || [];
-  const reviewIds = settings.reviewCount === 0 ? allReview : allReview.slice(0, settings.reviewCount);
+  // 復習: 既に学習済み(導入済み)のフレーズのうち、復習期日(due)が今日以前のもの
+  const introducedIds = new Set(Object.values(daily).flat());
+  const newIdSet = new Set(newIds);
+  const duePool = [...introducedIds]
+    .filter(id => !newIdSet.has(id))
+    .filter(id => (due[id] || '') <= today)
+    .sort((a, b) => (due[a]||'').localeCompare(due[b]||''));
+  const reviewIds = settings.reviewCount === 0 ? duePool : duePool.slice(0, settings.reviewCount);
 
   return {
-    newIds: daily[today] || [],
+    newIds,
     reviewIds
   };
 }
@@ -916,11 +972,11 @@ function renderHome() {
       <div class="daily-block-header">
         <span class="daily-icon">🔄</span>
         <div>
-          <div class="daily-title">昨日の復習 (${reviewIds.length}語)</div>
+          <div class="daily-title">復習 (${reviewIds.length}語)</div>
           <div class="daily-preview">${phrasePreviews(reviewIds)}</div>
         </div>
       </div>
-      <button class="btn-daily btn-review" onclick="openStudyByIds(${JSON.stringify(reviewIds)}, '昨日の復習')">復習する →</button>
+      <button class="btn-daily btn-review" onclick="openStudyByIds(${JSON.stringify(reviewIds)}, '復習')">復習する →</button>
     </div>`;
   }
 
@@ -966,7 +1022,6 @@ let currentCat   = 'すべて';
 let currentIds   = null;
 let currentTitle = '';
 let currentPhrase = null;
-let revealed = false;
 let sessionQueue = []; // デイリーモード用キュー
 
 function openStudy(cat) {
@@ -1083,6 +1138,7 @@ function renderConjugationTable() {
     </div>`;
   document.getElementById('btnAgain').disabled=true;
   document.getElementById('btnGot').disabled=true;
+  document.getElementById('btnSkip').disabled=true;
   document.getElementById('queueInfo').textContent='';
 }
 
@@ -1091,17 +1147,49 @@ function findRelated(phrase) {
   return PHRASES.filter(p => p.id !== phrase.id && p.words.some(w => myKns.has(w.kn))).slice(0, 4);
 }
 
+// ─── QUIZ (能動的な想起テスト) ────────────────────────
+let quizState = { phase: 'question', options: [], correctIdx: -1, chosenIdx: -1 };
+
+function generateQuiz(phrase) {
+  const pool = PHRASES.filter(p => p.id !== phrase.id);
+  const sameCat = pool.filter(p => p.cat === phrase.cat);
+  const source = sameCat.length >= 3 ? sameCat : pool;
+  const distractors = shuffle(source).slice(0, 3);
+  const options = shuffle([phrase, ...distractors]);
+  const correctIdx = options.findIndex(p => p.id === phrase.id);
+  return { phase: 'question', options, correctIdx, chosenIdx: -1 };
+}
+
+function answerQuiz(idx) {
+  if (quizState.phase !== 'question') return;
+  const correct = idx === quizState.correctIdx;
+  quizState.phase = 'answered';
+  quizState.chosenIdx = idx;
+  recordAnswer(currentPhrase.id, correct);
+  if (currentIds && !correct) sessionQueue.push(currentPhrase.id); // 不正解はデイリーキューの末尾に再追加
+  updateProgress();
+  document.getElementById('btnSkip').disabled = false;
+  renderCard(currentPhrase);
+}
+
 function renderCard(phrase) {
   const score = progress[phrase.id]||0;
-  if (!revealed) {
+  if (quizState.phase === 'question') {
     document.getElementById('mainArea').innerHTML = `
-      <div class="card" onclick="revealCard()">
+      <div class="card">
         <div class="cat-badge">${phrase.cat}</div>
         ${renderScoreDots(score)}
         <div class="ja">${phrase.ja}</div>
-        <div class="tap-hint">▼ タップして確認</div>
+        <div class="quiz-sub">正しい読みはどれ?</div>
+        <div class="quiz-options">
+          ${quizState.options.map((o,i)=>`<button class="quiz-opt" onclick="answerQuiz(${i})">${o.kata}</button>`).join('')}
+        </div>
       </div>`;
+    document.getElementById('btnAgain').disabled=true;
+    document.getElementById('btnGot').disabled=true;
+    document.getElementById('btnSkip').disabled=true;
   } else {
+    const correct = quizState.chosenIdx === quizState.correctIdx;
     const safeKn = phrase.kn.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
     const wordsHtml = phrase.words.map(w => `
       <div class="word-row">
@@ -1120,11 +1208,24 @@ function renderCard(phrase) {
           ${related.map(p=>`<span class="related-chip" onclick="jumpToPhrase(${p.id})">${p.ja}</span>`).join('')}
         </div>
       </div>` : '';
+    const optionsHtml = quizState.options.length ? `
+      <div class="quiz-options quiz-options-result">
+        ${quizState.options.map((o,i)=>{
+          let cls = 'quiz-opt';
+          if (i === quizState.correctIdx) cls += ' quiz-correct';
+          else if (i === quizState.chosenIdx) cls += ' quiz-wrong';
+          return `<button class="${cls}" disabled>${o.kata}</button>`;
+        }).join('')}
+      </div>` : '';
+    const feedbackHtml = quizState.options.length ? `
+      <div class="quiz-feedback ${correct?'ok':'ng'}">${correct ? '✓ 正解!' : '✗ 不正解'}</div>` : '';
     document.getElementById('mainArea').innerHTML = `
       <div class="card">
         <div class="cat-badge">${phrase.cat}</div>
         ${renderScoreDots(score)}
         <div class="ja revealed-ja">${phrase.ja}</div>
+        ${feedbackHtml}
+        ${optionsHtml}
         <div class="kata">${phrase.kata}</div>
         <div class="kn">${phrase.kn}</div>
         <div class="gr-tag">${phrase.gr}</div>
@@ -1135,6 +1236,9 @@ function renderCard(phrase) {
         </div>
         ${relatedHtml}
       </div>`;
+    document.getElementById('btnAgain').disabled=true;
+    document.getElementById('btnGot').disabled=true;
+    document.getElementById('btnSkip').disabled=false;
   }
 }
 
@@ -1142,26 +1246,16 @@ function jumpToPhrase(id) {
   const p = PHRASES.find(ph => ph.id === id);
   if (!p) return;
   currentPhrase = p;
-  revealed = true;
-  renderCard(currentPhrase);
-}
-
-function revealCard() {
-  if (revealed) return;
-  revealed=true;
-  document.getElementById('btnAgain').disabled=false;
-  document.getElementById('btnSkip').disabled=false;
-  document.getElementById('btnGot').disabled=false;
+  quizState = { phase: 'answered', options: [], correctIdx: -1, chosenIdx: -1 };
   renderCard(currentPhrase);
 }
 
 function nextCard() {
   if (currentCat==='動詞ಇರu活用') { renderConjugationTable(); return; }
   if (window.speechSynthesis) speechSynthesis.cancel();
-  revealed=false;
   document.getElementById('btnAgain').disabled=true;
-  document.getElementById('btnSkip').disabled=true;
   document.getElementById('btnGot').disabled=true;
+  document.getElementById('btnSkip').disabled=true;
 
   if (currentIds) {
     // デイリーモード: キューから順番に取り出す
@@ -1173,6 +1267,7 @@ function nextCard() {
     const nextId = sessionQueue.shift();
     currentPhrase = PHRASES.find(p => p.id === nextId) || null;
     if (!currentPhrase) { nextCard(); return; }
+    quizState = generateQuiz(currentPhrase);
     renderCard(currentPhrase);
     const total = currentIds.length;
     const done  = total - sessionQueue.length;
@@ -1185,35 +1280,21 @@ function nextCard() {
       document.getElementById('queueInfo').textContent='';
       return;
     }
+    quizState = generateQuiz(currentPhrase);
     renderCard(currentPhrase);
     const remaining=filteredPhrases().filter(p=>(progress[p.id]||0)<5).length;
     document.getElementById('queueInfo').textContent='残り未定着: '+remaining+'フレーズ';
   }
 }
 
-document.getElementById('btnAgain').onclick=function(){
-  const id=currentPhrase.id;
-  progress[id]=Math.max(0,(progress[id]||0)-1);
-  saveProgress(); updateProgress();
-  if (currentIds) sessionQueue.push(id); // デイリーモードは末尾に再追加
-  // 同じカードの表に戻る
-  revealed=false;
-  document.getElementById('btnAgain').disabled=true;
-  document.getElementById('btnSkip').disabled=true;
-  document.getElementById('btnGot').disabled=true;
-  renderCard(currentPhrase);
-};
+document.getElementById('btnAgain').style.display='none';
+document.getElementById('btnGot').style.display='none';
 document.getElementById('btnSkip').onclick=function(){
-  nextCard(); // スコア変更なしで次へ
-};
-document.getElementById('btnGot').onclick=function(){
-  const id=currentPhrase.id;
-  progress[id]=Math.min(5,(progress[id]||0)+1);
-  saveProgress(); updateProgress(); nextCard();
+  nextCard();
 };
 
 // ─── UPDATE CHECK ────────────────────────────────────
-const APP_VERSION = '20261027-019';
+const APP_VERSION = '20261127-020';
 
 async function checkForUpdate() {
   try {
