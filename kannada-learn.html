@@ -598,7 +598,7 @@
       <div class="count-selector" id="newCountSelector"></div>
     </div>
     <div class="setting-row">
-      <div class="setting-label">🔄 復習 — 1日に復習する語数の上限 (0=全て)</div>
+      <div class="setting-label">🔄 復習 — 1日に復習する語数の上限 (全て=最大10語)</div>
       <div class="count-selector" id="reviewCountSelector"></div>
     </div>
     <button class="btn-close-modal" onclick="closeSettings()">閉じる</button>
@@ -933,12 +933,20 @@ function getDailyPlan() {
 
   // 復習: 既に学習済み(導入済み)のフレーズのうち、復習期日(due)が今日以前のもの
   const introducedIds = new Set(Object.values(daily).flat());
+  // 移行: 期日未設定の導入済み語は今後5日に分散して割り当てる(一度に大量の復習が出るのを防ぐ)
+  let seeded = false;
+  [...introducedIds].filter(id => !due[id]).forEach((id, i) => {
+    due[id] = new Date(Date.now() + (i % 5) * 86400000).toISOString().slice(0,10);
+    seeded = true;
+  });
+  if (seeded) saveDue();
   const newIdSet = new Set(newIds);
   const duePool = [...introducedIds]
     .filter(id => !newIdSet.has(id))
     .filter(id => (due[id] || '') <= today)
     .sort((a, b) => (due[a]||'').localeCompare(due[b]||''));
-  const reviewIds = settings.reviewCount === 0 ? duePool : duePool.slice(0, settings.reviewCount);
+  const reviewLimit = settings.reviewCount === 0 ? 10 : settings.reviewCount;
+  const reviewIds = duePool.slice(0, reviewLimit);
 
   return {
     newIds,
@@ -1294,7 +1302,7 @@ document.getElementById('btnSkip').onclick=function(){
 };
 
 // ─── UPDATE CHECK ────────────────────────────────────
-const APP_VERSION = '20261127-020';
+const APP_VERSION = '20261128-021';
 
 async function checkForUpdate() {
   try {
