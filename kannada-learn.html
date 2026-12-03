@@ -1050,6 +1050,7 @@ let currentPhrase = null;
 let sessionQueue = []; // デイリーモード用キュー
 
 function openStudy(cat) {
+  retryIds = new Set(); triedIds = new Set();
   currentCat   = cat;
   currentIds   = null;
   currentTitle = cat;
@@ -1066,6 +1067,7 @@ function openStudyByIds(ids, title) {
   currentTitle = title;
   sessionQueue = [...ids]; // キュー初期化
   retryIds = new Set();
+  triedIds = new Set();
   document.getElementById('homeScreen').style.display = 'none';
   document.getElementById('studyScreen').style.display = 'block';
   document.getElementById('studyTitle').textContent = title;
@@ -1174,7 +1176,8 @@ function findRelated(phrase) {
 }
 
 // ─── QUIZ (能動的な想起テスト) ────────────────────────
-let retryIds = new Set();
+let retryIds = new Set(); // 正解するまで繰り返し中のID
+let triedIds = new Set(); // 今回のセッションで最初の回答済みのID
 let quizState = { phase: 'question', options: [], correctIdx: -1, chosenIdx: -1 };
 
 function generateQuiz(phrase) {
@@ -1192,10 +1195,10 @@ function answerQuiz(idx) {
   const correct = idx === quizState.correctIdx;
   quizState.phase = 'answered';
   quizState.chosenIdx = idx;
-  recordAnswer(currentPhrase.id, correct);
-  if (currentIds && !correct) { sessionQueue.push(currentPhrase.id); retryIds.add(currentPhrase.id); }
+  const id = currentPhrase.id;
+  if (!triedIds.has(id)) { triedIds.add(id); recordAnswer(id, correct); }
+  if (correct) retryIds.delete(id); else retryIds.add(id);
   updateProgress();
-  document.getElementById('btnSkip').disabled = false;
   renderCard(currentPhrase);
 }
 
@@ -1207,7 +1210,7 @@ function renderCard(phrase) {
         <div class="cat-badge">${phrase.cat}</div>
         ${renderScoreDots(score)}
         <div class="ja">${phrase.ja}</div>
-        ${retryIds.has(phrase.id) ? '<div class="retry-badge">🔁 さっき間違えた問題</div>' : ''}
+        ${retryIds.has(phrase.id) ? '<div class="retry-badge">🔁 正解するまで繰り返し</div>' : ''}
         <div class="quiz-sub">正しい読みはどれ?</div>
         <div class="quiz-options">
           ${quizState.options.map((o,i)=>`<button class="quiz-opt" onclick="answerQuiz(${i})">${o.kata}</button>`).join('')}
@@ -1258,7 +1261,9 @@ function renderCard(phrase) {
       </div>`;
     document.getElementById('btnAgain').disabled=true;
     document.getElementById('btnGot').disabled=true;
-    document.getElementById('btnSkip').disabled=false;
+    const btn = document.getElementById('btnSkip');
+    btn.disabled=false;
+    btn.textContent = (quizState.options.length && !correct) ? 'もう一度この問題 🔁' : '次へ →';
   }
 }
 
@@ -1289,9 +1294,10 @@ function nextCard() {
     if (!currentPhrase) { nextCard(); return; }
     quizState = generateQuiz(currentPhrase);
     renderCard(currentPhrase);
-    document.getElementById('queueInfo').textContent = '残り ' + (sessionQueue.length + 1) + '問（間違えた問題は最後にもう一度出ます）';
+    document.getElementById('queueInfo').textContent = '残り ' + (sessionQueue.length + 1) + '問（間違えたら正解するまで繰り返し）';
   } else {
-    // カテゴリモード: 重み付きランダム
+    // カテゴリモード: 重み付きランダム(毎回新しい出題として記録)
+    triedIds = new Set();
     currentPhrase=pickNextPhrase();
     if (!currentPhrase) {
       document.getElementById('mainArea').innerHTML=`<div class="empty-state"><div class="big">🎉</div>このカテゴリのフレーズはありません</div>`;
@@ -1308,11 +1314,16 @@ function nextCard() {
 document.getElementById('btnAgain').style.display='none';
 document.getElementById('btnGot').style.display='none';
 document.getElementById('btnSkip').onclick=function(){
+  if (currentPhrase && retryIds.has(currentPhrase.id) && quizState.phase === 'answered') {
+    quizState = generateQuiz(currentPhrase);
+    renderCard(currentPhrase);
+    return;
+  }
   nextCard();
 };
 
 // ─── UPDATE CHECK ────────────────────────────────────
-const APP_VERSION = '20261130-023';
+const APP_VERSION = '20261203-024';
 
 async function checkForUpdate() {
   try {
