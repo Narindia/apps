@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>くくをおぼえよう</title>
 <meta name="theme-color" content="#fff8e7">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="くくアプリ">
@@ -18,7 +19,8 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif;font-weight:700;font-size:18px;line-height:1.4;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",sans-serif;font-weight:700;font-size:18px;line-height:1.4;-webkit-text-size-adjust:100%;overscroll-behavior-y:contain;min-height:100vh;min-height:100dvh;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+textarea{-webkit-user-select:text;user-select:text}
 main{max-width:760px;margin:0 auto;padding:12px 16px 24px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:56px;touch-action:manipulation}
 h1,h2{margin:0}
@@ -28,7 +30,7 @@ h1,h2{margin:0}
 .btn.green{background:var(--green)} .btn.blue{background:var(--blue)} .btn.gray{background:var(--gray)}
 .btn[disabled]{opacity:.45;box-shadow:none;cursor:not-allowed}
 :focus-visible{outline:4px solid #111;outline-offset:3px}
-.back{background:#fff;border-radius:16px;padding:8px 18px;font-size:20px;box-shadow:0 3px 0 rgba(0,0,0,.14);min-width:56px}
+.back{background:#fff;border-radius:16px;padding:8px 14px;font-size:18px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.14);min-width:56px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 
 /* HUD / どうぶつ */
@@ -62,7 +64,7 @@ h1,h2{margin:0}
 .week .today{outline:3px solid var(--orange)}
 .reco{width:100%;background:linear-gradient(90deg,#0b7a5c,#1d5fd0);color:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 6px 0 rgba(0,0,0,.22);text-align:left;margin:8px 0 14px;min-height:76px}
 .reco small{display:block;font-size:16px}
-.reco b{font-size:26px}
+.reco b{font-size:clamp(18px,5.4vw,24px)}
 .reco:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
 .sec{font-size:20px;color:var(--sub);margin:6px 2px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -90,21 +92,23 @@ h1,h2{margin:0}
 .dotrow{display:flex;justify-content:center;gap:4px;margin:3px 0}
 .dot{width:16px;height:16px;border-radius:50%;background:var(--cur)}
 .dotrow .dot:nth-child(5n){margin-right:8px}
-.sticky{position:sticky;bottom:0;padding:10px 0 6px;background:linear-gradient(rgba(255,248,231,0),var(--bg) 35%);display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.sticky .btn{font-size:20px;padding:10px 6px}
+.sticky{position:sticky;bottom:0;padding:10px 0 6px;background:linear-gradient(rgba(255,248,231,0),var(--bg) 35%);display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:10px}
+.sticky .btn{font-size:19px;padding:10px 6px}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.tb .btn{font-size:19px;padding:10px 6px}
 
 /* quiz */
 .bud{display:flex;align-items:center;gap:10px;margin:2px 0 4px}
 .bud .buddy{font-size:46px;line-height:1}
 .bar{height:16px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}
 .bar i{display:block;height:100%;background:var(--green);transition:width .3s}
-.count{text-align:center;color:var(--sub);font-size:16px}
+.count{text-align:center;color:var(--sub);font-size:15px;line-height:1.25}
 .q{background:#fff;border-radius:26px;text-align:center;padding:14px 8px 10px;margin:8px 0;box-shadow:0 5px 0 rgba(0,0,0,.1)}
-.q .m{font-size:clamp(46px,14vw,80px);line-height:1.1}
+.q h1.m{font-size:clamp(46px,14vw,80px);line-height:1.1;margin:0}
 .q .y{font-size:20px;color:var(--sub)}
 .q .y button{min-height:48px;min-width:48px;background:var(--soft);border-radius:99px;margin-left:6px;font-size:22px}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.choice{background:#fff;border-radius:22px;min-height:84px;font-size:clamp(36px,10vw,54px);box-shadow:0 5px 0 rgba(0,0,0,.18);border:4px solid var(--line)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px;grid-auto-rows:minmax(84px,12vh);grid-auto-rows:minmax(84px,12dvh)}
+.choice{background:#fff;border-radius:22px;min-height:84px;height:100%;font-size:clamp(36px,10vw,54px);box-shadow:0 5px 0 rgba(0,0,0,.18);border:4px solid var(--line)}
 .choice:active{transform:translateY(4px)}
 .choice.right{background:var(--green);color:#fff;border-color:var(--green)}
 .choice.tried{background:#e6dfd2;color:#8a7f70;border-color:#d5ccbb;text-decoration:line-through}
@@ -123,7 +127,8 @@ h1,h2{margin:0}
 .earn{background:#fff;border-radius:20px;padding:12px 16px;margin:10px auto;max-width:420px;text-align:left}
 .earn div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
 .earn .tot{border-top:3px dashed var(--line);margin-top:6px;padding-top:8px;font-size:24px}
-.banner{background:#fff7c2;border:3px solid #e0b000;border-radius:20px;padding:10px;margin:10px auto;max-width:420px;font-size:20px}
+.banner{background:#fff7c2;border:3px solid #e0b000;border-radius:20px;padding:8px 10px;margin:8px auto;max-width:420px;font-size:18px}
+.shop .wide{grid-column:1/-1}
 .result .btn{margin:6px 3px}
 .pop{animation:pop .45s}
 @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
@@ -228,23 +233,30 @@ const animalCount=s=>ANIMALS.filter(a=>a.id==="rabbit"||s.owned.includes(a.id)).
 const levelOf=s=>1+Math.floor(s.totalCorrect/PER_LEVEL);
 
 /* ============ 保存 ============ */
-const KEY="kuku-v2";
-const defState=()=>({v:3,coins:0,totalEarned:0,totalCorrect:0,sessions:0,best:{},mastery:{},streak:{count:0,best:0,lastDay:""},days:[],freezes:0,buddy:"rabbit",daily:{day:"",earned:0,firstDone:false},owned:[],badges:{},settings:{sfx:true,autoNext:true}});
+const KEY="kuku-v2";           // 保存キーは変えない(変えると今までの記録が見えなくなる)
+const APP_VERSION="2026-12-20";
+const defState=()=>({v:4,log:[],coins:0,totalEarned:0,totalCorrect:0,sessions:0,best:{},mastery:{},streak:{count:0,best:0,lastDay:""},days:[],freezes:0,buddy:"rabbit",daily:{day:"",earned:0,firstDone:false},owned:[],badges:{},settings:{sfx:true,autoNext:true}});
 let S=load();
 function load(){
   const s=defState();
   try{
     const raw=localStorage.getItem(KEY);
-    if(raw){ const r=JSON.parse(raw); if(r&&typeof r==="object") Object.assign(s,r); }
+    if(raw){
+      try{ const r=JSON.parse(raw); if(r&&typeof r==="object") Object.assign(s,r); else throw 0; }
+      catch(e){ try{ localStorage.setItem(KEY+"-corrupt",raw); }catch(_){} }   // 読めないデータは消さずに退避する
+    }
     else { const o=JSON.parse(localStorage.getItem("kuku-best")||"null"); if(o&&typeof o==="object") s.best=o; }
   }catch(e){}
+  return normalize(s);
+}
+function normalize(s){
   const d=defState();
   s.settings=Object.assign(d.settings,s.settings); s.streak=Object.assign(d.streak,s.streak); s.daily=Object.assign(d.daily,s.daily);
   ["best","mastery","badges"].forEach(k=>{ if(!s[k]||typeof s[k]!=="object"||Array.isArray(s[k])) s[k]={}; });
-  if(!Array.isArray(s.owned)) s.owned=[]; if(!Array.isArray(s.days)) s.days=[];
+  if(!Array.isArray(s.owned)) s.owned=[]; if(!Array.isArray(s.days)) s.days=[]; if(!Array.isArray(s.log)) s.log=[];
   ["coins","totalEarned","totalCorrect","sessions","freezes"].forEach(k=>{ if(!Number.isFinite(s[k])) s[k]=0; });
   if(typeof s.buddy!=="string") s.buddy="rabbit";
-  s.v=3;
+  s.v=4;
   return s;
 }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
@@ -309,8 +321,13 @@ const okSound=()=>beep([660,880,1100]), softSound=()=>beep([440,392],"sine"), le
 
 /* ============ 共通 ============ */
 const app=document.getElementById("app"), live=document.getElementById("live");
-function view(html){
-  stopAll();
+/* 「戻る」操作: ホーム以外の画面では、アプリを閉じずにホームへ戻す。れんしゅう中は確認を出す */
+let pushed=false, guard=null, needReload=false, atHome=false;
+function enter(){ if(!pushed){ try{ history.pushState({k:1},""); pushed=true; }catch(e){} } }
+function goHome(){ if(pushed){ try{ history.back(); return; }catch(e){} } home(); }
+addEventListener("popstate",()=>{ if(guard){ pushed=false; enter(); guard(); return; } pushed=false; home(); });
+function view(html,isHome){
+  stopAll(); guard=null; atHome=!!isHome; if(!isHome) enter();
   app.innerHTML=html;
   window.scrollTo(0,0);
   const t=document.getElementById("ttl"); if(t) t.focus({preventScroll:true});
@@ -340,6 +357,7 @@ function weekStrip(){
   return `<div class="week">${h}</div>`;
 }
 function home(){
+  if(needReload){ needReload=false; location.reload(); return; }   // 新しい版が届いていたら、ホームに戻ったときに切り替える
   rollDay();
   let btns="";
   for(let d=1;d<=9;d++){
@@ -364,7 +382,7 @@ function home(){
     <div class="row2">
       <button class="btn blue" id="mix">🎲 ぜんぶ まぜて<br><span aria-hidden="true">${starStr(starsOf(S.best.all||0))}</span></button>
       <button class="btn green" id="rw">🎁 ごほうび<br>どうぶつ・おみせ</button>
-    </div>`);
+    </div>`,true);
   document.getElementById("bd").onclick=()=>{ react(document.getElementById("bdi"),"jump"); document.getElementById("bb").textContent=b.hi; say(b.hi); };
   app.querySelectorAll(".dan").forEach(x=>x.onclick=()=>learn(+x.dataset.d));
   document.getElementById("reco").onclick=()=> r.mode==="all"?quiz("all"):(r.fresh?learn(r.mode):quiz(r.mode));
@@ -382,7 +400,7 @@ function learn(d){
   }
   view(`<div class="top"><button class="back" id="bk" aria-label="ホームへ もどる">← もどる</button><div class="hud" style="margin:0"><span class="gem">💎 ${S.coins}</span></div></div>
     <h1 class="title" id="ttl" tabindex="-1" style="color:${col}">${d}の だん</h1>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+    <div class="tb">
       <button class="btn blue" id="all" aria-pressed="false">▶ ぜんぶ きく</button>
       <button class="btn gray" id="hide" aria-pressed="false">🙈 かくす</button>
     </div>
@@ -430,8 +448,8 @@ function learn(d){
   document.getElementById("hide").onclick=e=>{
     hide=!hide; shown.clear(); e.currentTarget.textContent=hide?"👀 みる":"🙈 かくす"; e.currentTarget.setAttribute("aria-pressed",hide); paintAll();
   };
-  document.getElementById("bk").onclick=home;
-  document.getElementById("bk2").onclick=home;
+  document.getElementById("bk").onclick=goHome;
+  document.getElementById("bk2").onclick=goHome;
   document.getElementById("go").onclick=()=>quiz(d);
 }
 
@@ -462,25 +480,26 @@ function quiz(mode){
   const show=()=>{
     const [a,b]=qs[i]; tries=0;
     const ch=makeChoices(a,b);
-    view(`<div class="top"><button class="back" id="bk">✕ やめる</button><div class="count" aria-live="polite">${label} ・ ${i+1} / 10 もんめ</div><div class="hud" style="margin:0"><span class="gem">💎 ${S.coins}</span></div></div>
+    view(`<div class="top"><button class="back" id="bk">✕ やめる</button><div class="count" aria-live="polite">${label}<br>${i+1} / 10 もんめ</div><div class="hud" style="margin:0"><span class="gem">💎 ${S.coins}</span></div></div>
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${i}"><i style="width:${i*10}%"></i></div>
       <div class="bud"><span class="buddy" id="bdi" aria-hidden="true">${B.e}</span><span class="bubble" id="bb">${i===0?B.hi:"つぎも いってみよう！"}</span></div>
-      <div class="q"><h1 id="ttl" tabindex="-1" class="m" style="font-size:inherit;margin:0">${a} × ${b} = ？</h1>
+      <div class="q"><h1 id="ttl" tabindex="-1" class="m">${a} × ${b} = ？</h1>
         <div class="y">${NUM[a]} かける ${NUM[b]} は？ <button id="rd" aria-label="もんだいを よむ">🔊</button></div></div>
       <div class="choices">${ch.map(c=>`<button class="choice" data-c="${c}">${c}</button>`).join("")}</div>
       <div class="fb" id="fb"></div>`);
-    document.getElementById("bk").onclick=confirmQuit;
+    document.getElementById("bk").onclick=confirmQuit; guard=confirmQuit;
     document.getElementById("rd").onclick=()=>say(`${NUM[a]} かける ${NUM[b]} は`);
     app.querySelectorAll(".choice").forEach(btn=>btn.onclick=()=>answer(btn,a,b));
   };
   const confirmQuit=()=>{
+    if(document.querySelector(".ov")) return;
     const ov=document.createElement("div"); ov.className="ov"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true");
     ov.innerHTML=`<div class="dlg"><div>やめる？<br><small style="font-size:18px;color:#6b5b4b">ここまでの ジェムは もらえないよ</small></div>
       <button class="btn green" id="keep">つづける</button><button class="btn gray" id="quit" style="font-size:18px">やめる</button></div>`;
     document.body.appendChild(ov);
     const keep=ov.querySelector("#keep"); keep.focus();
     keep.onclick=()=>ov.remove();
-    ov.querySelector("#quit").onclick=()=>{ ov.remove(); mode==="all"?home():learn(mode); };
+    ov.querySelector("#quit").onclick=()=>{ ov.remove(); guard=null; mode==="all"?goHome():learn(mode); };
   };
   const nextBtn=t=>`<button class="btn blue" id="nx">${t}</button>`;
   const record=(a,b,ok)=>{ const k=a+"x"+b, m=S.mastery[k]||{ok:0,ng:0}; ok?m.ok++:m.ng++; S.mastery[k]=m; };
@@ -528,6 +547,7 @@ function finish(mode,score){
   const lvBefore=levelOf(S);
   S.coins+=gain; S.totalEarned+=gain; S.daily.earned+=gain; S.daily.firstDone=true;
   S.totalCorrect+=score; S.sessions++;
+  S.log.push({d:today(),t:Date.now(),m:key,s:score,g:gain}); S.log=S.log.slice(-300);
   if(prev===undefined||score>prev) S.best[key]=score;
   // れんぞく(おやすみチケットで まもれる)
   let usedFreeze=0, bonus=0;
@@ -555,15 +575,13 @@ function finish(mode,score){
     <h1 id="ttl" tabindex="-1" class="score pop">${score} / 10</h1>
     <div class="stars" aria-label="ほし ${starsOf(score)}こ">${starStr(starsOf(score))}</div>
     <p style="font-size:22px;margin:6px 0">${msg}</p>
-    ${lvAfter>lvBefore?`<div class="banner pop">🎉 レベルアップ！<br>Lv.${lvAfter} に なったよ！</div>`:""}
-    ${usedFreeze?`<div class="banner pop">🧊 おやすみチケットで<br>ほのおを まもったよ！</div>`:""}
-    ${newB.map(b=>`<div class="banner pop">${b.e} バッジを ゲット！<br>${b.name}</div>`).join("")}
+    ${(lvAfter>lvBefore||usedFreeze||newB.length)?`<div class="banner pop">${lvAfter>lvBefore?`🎉 レベルアップ！ Lv.${lvAfter}<br>`:""}${usedFreeze?`🧊 おやすみチケットで ほのおを まもったよ！<br>`:""}${newB.length?`バッジ ゲット！<br>${newB.map(b=>b.e+" "+b.name).join("<br>")}`:""}</div>`:""}
     <div class="earn" aria-label="もらった ジェム">
       ${items.map(x=>`<div><span>${x[0]}</span><span>💎 +${x[1]}</span></div>`).join("")}
       <div class="tot"><span>ぜんぶで</span><span>💎 ${gain+bonus}</span></div>
     </div>
     ${capped?`<p style="font-size:17px;color:#6b5b4b">きょうは じゅうぶん がんばったね！<br>(きょうの ジェムは ここまで。れんしゅうは なんど でも できるよ)</p>`:""}
-    <div>
+    <div class="sticky" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px">
       <button class="btn green" id="again">もういちど</button>
       <button class="btn blue" id="rw">🎁 ごほうびを みる</button>
       <button class="btn gray" id="hm">ホームへ</button>
@@ -572,20 +590,40 @@ function finish(mode,score){
   if(score>=8||lvAfter>lvBefore||bonus) confetti();
   document.getElementById("again").onclick=()=>quiz(mode);
   document.getElementById("rw").onclick=()=>rewards("zoo");
-  document.getElementById("hm").onclick=home;
+  document.getElementById("hm").onclick=goHome;
+}
+
+/* ============ きろく・バックアップ ============ */
+function histHtml(){
+  const L=S.log.slice(-8).reverse();
+  if(!L.length) return `<p style="margin:4px 0">まだ ありません</p>`;
+  return `<ul>`+L.map(x=>`<li>${esc(String(x.d).slice(5).replace("-","/"))}　${x.m==="all"?"ぜんぶ まぜて":esc(x.m)+"の だん"}　${+x.s||0} / 10</li>`).join("")+`</ul>`;
+}
+function weakHtml(){
+  const W=Object.entries(S.mastery).filter(([k,m])=>m&&m.ng>0).sort((a,b)=>(b[1].ng-a[1].ng)||(a[1].ok-b[1].ok)).slice(0,5);
+  if(!W.length) return `<p style="margin:4px 0">まだ ありません</p>`;
+  return `<ul>`+W.map(([k,m])=>{ const [a,b]=k.split("x"); return `<li>${esc(a)} × ${esc(b)} = ${a*b}　（まちがい ${m.ng}かい）</li>`; }).join("")+`</ul>`;
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const encodeBackup=()=>"KUKU1:"+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+function decodeBackup(t){
+  t=String(t).trim(); if(!t.startsWith("KUKU1:")) throw new Error("bad");
+  const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(6)))));
+  if(!o||typeof o!=="object"||!Number.isFinite(o.coins)) throw new Error("bad");
+  return o;
 }
 
 /* ============ ごほうび ============ */
 function rewards(tab){
   const TABS=[["zoo","🐾","どうぶつ"],["shop","🛒","おみせ"],["badge","🏅","バッジ"],["parent","👪","おうちの かた"]];
   let pending=null;
-  const card=(id,e,name,price,own,extra)=>{
+  const card=(id,e,name,price,own,extra,cls)=>{
     const lack=price-S.coins; let btn;
-    if(own) btn=`<button disabled>✓ もっているよ</button>`;
+    if(own) btn=`<button disabled>✓ もってる</button>`;
     else if(lack>0) btn=`<button disabled>あと 💎${lack}</button>`;
     else if(pending===id) btn=`<button class="ask" data-buy="${id}">ほんとうに かう？<br>もういちど タップ</button>`;
     else btn=`<button data-buy="${id}">かう</button>`;
-    return `<div class="card"><div class="e" aria-hidden="true">${e}</div><div>${name}</div><div class="p">💎 ${price}</div>${extra||""}${btn}</div>`;
+    return `<div class="card ${cls||""}"><div class="e" aria-hidden="true">${e}</div><div>${name}</div><div class="p">💎 ${price}</div>${extra||""}${btn}</div>`;
   };
   const body=()=>{
     if(tab==="zoo"){
@@ -596,7 +634,7 @@ function rewards(tab){
     }
     if(tab==="shop"){
       return `<p style="margin:0 0 8px">もっている ジェム：<span class="gem">💎 ${S.coins}</span></p>
-        <div class="sec">🧊 ほのおを まもる</div><div class="shop">${card("freeze","🧊","おやすみチケット",FREEZE.price,S.freezes>=FREEZE.max,`<small>おやすんだ 1にちを まもる<br>いま ${S.freezes}まい（さいだい ${FREEZE.max}）</small>`)}</div>
+        <div class="sec">🧊 ほのおを まもる</div><div class="shop">${card("freeze","🧊","おやすみ チケット",FREEZE.price,S.freezes>=FREEZE.max,`<small>おやすみした 1にちを まもってくれる<br>いま ${S.freezes}まい（さいだい ${FREEZE.max}）</small>`,"wide")}</div>
         <div class="sec">🐾 どうぶつ</div><div class="shop">${ANIMALS.filter(a=>a.price>0).map(a=>card(a.id,a.e,a.name,a.price,S.owned.includes(a.id))).join("")}</div>
         <div class="sec">🌸 かざり</div><div class="shop">${DECOR.map(x=>card(x.id,x.e,x.name,x.price,S.owned.includes(x.id))).join("")}</div>`;
     }
@@ -615,7 +653,16 @@ function rewards(tab){
       <li>おやすみチケットが あると、おやすみした 日の ぶんだけ れんぞくが とぎれません。</li>
       <li>まちがえても ジェムは へりません。ガチャ・きげん・かきん・こうこくは ありません。</li></ul>
       <h2>データについて</h2>
-      <p style="margin:4px 0">きろくは この たんまつの ブラウザの なかだけに ほぞんされ、がいぶには おくられません。ブラウザの データを けすと きろくも きえます。</p>
+      <p style="margin:4px 0">きろくは この たんまつの なかだけに ほぞんされ、がいぶには おくられません。アプリを こうしんしても きろくは のこります。ただし、Chromeで「サイトの データを けす」と きえるので、下の バックアップを とっておくと あんしんです。</p>
+      <h2>れんしゅうの きろく（さいきん）</h2>${histHtml()}
+      <h2>にがてな もんだい</h2>${weakHtml()}
+      <h2>バックアップ</h2>
+      <p style="margin:4px 0">スマホを かえる ときの ために、コードを メモしておけます。</p>
+      <button class="btn gray" id="bk-out">コードを つくる・コピー</button>
+      <textarea id="bk-ta" rows="3" style="width:100%;font-size:14px;border:2px solid #cfc6b6;border-radius:10px;padding:6px" aria-label="バックアップのコード" placeholder="ふっかつ するときは ここに コードを はりつける"></textarea>
+      <button class="btn gray" id="bk-in">コードから ふっかつ（いまの きろくは うわがき）</button>
+      <div id="bk-msg" role="status" style="min-height:24px;color:#0b7a5c"></div>
+      <p style="margin:4px 0;font-size:14px;color:#6b5b4b">バージョン ${APP_VERSION}</p>
       <h2>せってい</h2>
       <button class="btn gray" id="sfx">こうかおん：${S.settings.sfx?"ON":"OFF"}</button>
       <button class="btn gray" id="auto">せいかいで じどうで つぎへ：${S.settings.autoNext?"ON":"OFF"}</button>
@@ -628,7 +675,7 @@ function rewards(tab){
       <h1 id="ttl" tabindex="-1" class="title">🎁 ごほうび</h1>
       <div class="tabs" role="tablist">${TABS.map(t=>`<button class="tab" role="tab" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}<br>${t[2]}</button>`).join("")}</div>
       <div id="panel" role="tabpanel">${body()}</div>`);
-    document.getElementById("bk").onclick=home;
+    document.getElementById("bk").onclick=goHome;
     app.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{ tab=b.dataset.t; pending=null; draw(); });
     app.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{
       const id=b.dataset.buy;
@@ -650,9 +697,19 @@ function rewards(tab){
     const on=(id,fn)=>{ const el=document.getElementById(id); if(el) el.onclick=fn; };
     on("sfx",()=>{ S.settings.sfx=!S.settings.sfx; save(); draw(); });
     on("auto",()=>{ S.settings.autoNext=!S.settings.autoNext; save(); draw(); });
+    const bmsg=t=>{ const m=document.getElementById("bk-msg"); if(m) m.textContent=t; };
+    on("bk-out",async()=>{
+      const code=encodeBackup(), ta=document.getElementById("bk-ta"); ta.value=code; ta.select();
+      try{ await navigator.clipboard.writeText(code); bmsg("コピーしました。メモアプリなどに はりつけて ほぞんしてね"); }
+      catch(e){ bmsg("コードを ながおしして コピーしてね"); }
+    });
+    on("bk-in",()=>{
+      try{ const o=decodeBackup(document.getElementById("bk-ta").value); S=normalize(Object.assign(defState(),o)); save(); draw(); bmsg("ふっかつ しました"); }
+      catch(e){ bmsg("コードが ただしく ないみたい"); }
+    });
     on("reset",()=>{ pending="reset"; draw(); });
     on("cancel",()=>{ pending=null; draw(); });
-    on("reset2",()=>{ S=defState(); save(); home(); });
+    on("reset2",()=>{ S=defState(); save(); goHome(); });
     if(focusSel){ const el=app.querySelector(focusSel); if(el) el.focus(); }
   };
   draw();
@@ -660,9 +717,17 @@ function rewards(tab){
 
 rollDay();
 home();
+/* 自動アップデート: 起動時・アプリに戻ったとき・30分ごとに新しい版を確認し、届いたらホームで自動的に切り替える */
 if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
-  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  const had=!!navigator.serviceWorker.controller;      // 初回インストール時は再読み込みしない
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(!had) return; if(atHome) location.reload(); else needReload=true; });
+  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>{
+    const chk=()=>r.update().catch(()=>{});
+    document.addEventListener("visibilitychange",()=>{ if(!document.hidden) chk(); });
+    setInterval(chk,30*60*1000);
+  }).catch(()=>{}));
 }
+if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});   // 記録を勝手に消されにくくする
 </script>
 </body>
 </html>
