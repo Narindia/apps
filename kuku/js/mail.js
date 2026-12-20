@@ -3,12 +3,14 @@
    - 送れなかった ほうこくは「送信待ち」に のこし、オンラインに なったら 再送(サーバー側で 重複を 無視する)。
    - メール送信に しっぱいしても、がくしゅうの きろくは 消えない。
    - 送るのは 数字(問題数・正解数・習熟度)と「7×8」のような問題名だけ。名前・誕生日・学校名などは 送らない。 */
+/* メール配信は いまは オフ(設定が たいへんなので ひょうじしない)。つかうときは localStorage "kuku-mail-enabled"="1" か、この値を true に。 */
+const MAIL_ENABLED=(()=>{ try{ return localStorage.getItem("kuku-mail-enabled")==="1"; }catch(e){ return false; } })();
 const MAIL_KEY="kuku-mail-cfg", OUTBOX_KEY="kuku-outbox";
 const mailCfg=()=>{ try{ return Object.assign({url:"",token:"",daily:true,weekly:true,digest:false,lastOk:0,lastTry:0,lastErr:"",lastKind:"",to:""},JSON.parse(localStorage.getItem(MAIL_KEY)||"{}")); }catch(e){ return {url:"",token:"",daily:true,weekly:true,digest:false,lastOk:0,lastTry:0,lastErr:"",lastKind:"",to:""}; } };
 const mailSave=c=>{ try{ localStorage.setItem(MAIL_KEY,JSON.stringify(c)); }catch(e){} };
 const outbox=()=>{ try{ const a=JSON.parse(localStorage.getItem(OUTBOX_KEY)||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } };
 const outboxSave=a=>{ try{ localStorage.setItem(OUTBOX_KEY,JSON.stringify(a.slice(-40))); }catch(e){} };
-const mailReady=()=>{ const c=mailCfg(); return !!(c.url&&c.token); };
+const mailReady=()=>{ if(!MAIL_ENABLED) return false; const c=mailCfg(); return !!(c.url&&c.token); };
 const MAIL_ERR={auth:"この たんまつは とうろくされていません(接続コードを たしかめてください)",rate:"きょうの 送信回数が いっぱいです",quota:"きょうの メール送信上限に とどきました",mail:"メールの 送信に しっぱいしました(あとで 自動で もういちど ためします)",norecipient:"送信先が 設定されていません",bad:"データが ただしくありません",big:"データが 大きすぎます",net:"ネットワークに つながりません(つながったら 自動で 送ります)",pin:"サーバーの PINが ちがいます",pin_not_set:"サーバーに PARENT_PIN が 未設定です",email:"メールアドレスが ただしくありません",code:"確認コードが ちがいます",expired:"確認コードの 期限が きれました"};
 function parseCode(t){
   try{ const o=JSON.parse(decodeURIComponent(escape(atob(String(t).trim().replace(/-/g,"+").replace(/_/g,"/")+"==".slice(0,(4-String(t).trim().length%4)%4))))); if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(o.u)||!/^[0-9a-f]{6}\.[0-9a-f]{32}$/.test(o.k)) return null; return o; }catch(e){ return null; }

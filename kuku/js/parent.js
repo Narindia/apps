@@ -95,7 +95,7 @@ function parentDash(){
     <h2 class="ph">⏱ へいきん こたえる じかん（びょう）</h2>${chart(dd.map(x=>x.avg),12,v=>v.toFixed(1),"#1d5fd0")}
     <h2 class="ph">🆕 あたらしく マスター（14日）</h2><p>${newlyMastered(14).map(esc).join("、")||"まだ ありません"}</p>
     <h2 class="ph">🔁 ふくしゅうが ひつような もんだい</h2><p>${due.map(esc).join("、")||"いまは ありません"}</p>
-    <h2 class="ph">✉️ メールほうこく</h2><div id="mailbox"></div>
+    ${MAIL_ENABLED?`<h2 class="ph">✉️ メールほうこく</h2><div id="mailbox"></div>`:""}
     <h2 class="ph">⚙️ そのた</h2>
     <div class="row2"><button class="btn gray" id="bkup">💾 バックアップ・せってい</button><button class="btn gray" id="pnc">🔑 PINを かえる</button></div>
     <p class="note">こどもの がめんには、この ぶんせきは でません。</p>`);
@@ -103,5 +103,5 @@ function parentDash(){
     el.innerHTML=!f||!f.n?`<b>${kLabel(k)}</b>：まだ やっていません`:`<b>${kLabel(k)} = ${x.dataset.a*x.dataset.b}</b>　${LV_NAMES[lvOf(f)]}<br>でた回数 ${f.n}／せいかい ${f.ok}／まちがい ${f.ng}／初回せいかい ${Math.round(f1Rate(f)*100)}%／ヒント ${f.hint}回<br>へいきん ${avgMs(f)?(avgMs(f)/1000).toFixed(1)+"びょう":"-"}／つぎの ふくしゅう ${f.due||"-"}`; });
   document.getElementById("bkup").onclick=()=>rewards("parent");
   document.getElementById("pnc").onclick=()=>{ S.parent.pin=""; save(); parentGate(); };
-  mailPanel(document.getElementById("mailbox"));
+  if(MAIL_ENABLED) mailPanel(document.getElementById("mailbox"));
 }
