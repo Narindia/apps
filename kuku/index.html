@@ -54,7 +54,7 @@ h1,h2{margin:0}
 .xp i{display:block;height:100%;background:linear-gradient(90deg,#1d5fd0,#6aa8ff);border-radius:99px}
 .xpl{text-align:center;color:var(--sub);font-size:16px;margin-bottom:8px}
 .streak{background:#fff;border-radius:22px;padding:10px 12px;margin:8px 0;box-shadow:0 4px 0 rgba(0,0,0,.1);text-align:center}
-.streak .big{font-size:26px}
+.streak .big{font-size:clamp(19px,5.6vw,26px)}
 .flame{display:inline-block;animation:flame 1.1s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes flame{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.18) rotate(3deg)}}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
@@ -178,6 +178,22 @@ h1,h2{margin:0}
 <div class="sr" id="live" aria-live="polite"></div>
 
 <script>
+/* 九九アプリ(Androidの専用アプリ=WebView)には speechSynthesis が無いので、アプリ側の読み上げ(KidsTTS)で代用する。
+   ふつうのブラウザ(Chromeなど)では speechSynthesis がもともとあるので、このブロックは何もしない。 */
+(function(){
+  if("speechSynthesis" in window || !window.KidsTTS) return;
+  try{ if(!window.KidsTTS.available()) return; }catch(e){ return; }
+  let seq=0; const pending={};
+  window.SpeechSynthesisUtterance=function(text){ this.text=text; this.lang="ja-JP"; this.rate=1; this.voice=null; this.onend=null; this.onerror=null; };
+  window.__kidsTtsEnd=function(id){ const u=pending[id]; delete pending[id]; if(u&&u.onend) u.onend({}); };
+  window.speechSynthesis={
+    speak(u){ const id=++seq; pending[id]=u; window.KidsTTS.speak(id,String(u.text).slice(0,200),+u.rate||1); },
+    cancel(){ for(const k in pending) delete pending[k]; window.KidsTTS.stop(); },
+    resume(){}, getVoices(){ return []; }, addEventListener(){}
+  };
+})();
+</script>
+<script>
 /* ============ データ ============ */
 const YOMI = {
  1:["いんいちが いち","いんにが に","いんさんが さん","いんしが し","いんごが ご","いんろくが ろく","いんしちが しち","いんはちが はち","いんくが く"],
@@ -234,7 +250,7 @@ const levelOf=s=>1+Math.floor(s.totalCorrect/PER_LEVEL);
 
 /* ============ 保存 ============ */
 const KEY="kuku-v2";           // 保存キーは変えない(変えると今までの記録が見えなくなる)
-const APP_VERSION="2026-12-20";
+const APP_VERSION="2026-12-20b";
 const defState=()=>({v:4,log:[],coins:0,totalEarned:0,totalCorrect:0,sessions:0,best:{},mastery:{},streak:{count:0,best:0,lastDay:""},days:[],freezes:0,buddy:"rabbit",daily:{day:"",earned:0,firstDone:false},owned:[],badges:{},settings:{sfx:true,autoNext:true}});
 let S=load();
 function load(){

@@ -1,7 +1,7 @@
 // オフラインでも動き、かつ更新がすぐ届くようにするための設定。
 // 記録(localStorage)は、このファイルを更新しても消えない。
 // 新しい版を出すときは VERSION を変える(変えなくても、ネット接続中は常に最新が届く)。
-const VERSION = "kuku-2026-12-20";
+const VERSION = "kuku-2026-12-20b";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
