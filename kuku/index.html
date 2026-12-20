@@ -251,7 +251,7 @@ const levelOf=s=>1+Math.floor(s.totalCorrect/PER_LEVEL);
 /* ============ 保存 ============ */
 const KEY="kuku-v2";           // 保存キーは変えない(変えると今までの記録が見えなくなる)
 const APP_VERSION="2026-12-20b";
-const defState=()=>({v:4,log:[],coins:0,totalEarned:0,totalCorrect:0,sessions:0,best:{},mastery:{},streak:{count:0,best:0,lastDay:""},days:[],freezes:0,buddy:"rabbit",daily:{day:"",earned:0,firstDone:false},owned:[],badges:{},settings:{sfx:true,autoNext:true}});
+const defState=()=>({v:4,log:[],coins:0,totalEarned:0,totalCorrect:0,sessions:0,best:{},mastery:{},streak:{count:0,best:0,lastDay:""},days:[],freezes:0,buddy:"rabbit",daily:{day:"",earned:0,firstDone:false},owned:[],badges:{},settings:{sfx:true,bgm:true,autoNext:true,auto2:true}});
 let S=load();
 function load(){
   const s=defState();
@@ -267,7 +267,8 @@ function load(){
 }
 function normalize(s){
   const d=defState();
-  s.settings=Object.assign(d.settings,s.settings); s.streak=Object.assign(d.streak,s.streak); s.daily=Object.assign(d.daily,s.daily);
+  s.settings=Object.assign(d.settings,s.settings);
+  if(!s.settings.auto2){ s.settings.autoNext=true; s.settings.auto2=true; }   // 以前の OFF は ひきつがず、じどうで つぎへ を ONに s.streak=Object.assign(d.streak,s.streak); s.daily=Object.assign(d.daily,s.daily);
   ["best","mastery","badges"].forEach(k=>{ if(!s[k]||typeof s[k]!=="object"||Array.isArray(s[k])) s[k]={}; });
   if(!Array.isArray(s.owned)) s.owned=[]; if(!Array.isArray(s.days)) s.days=[]; if(!Array.isArray(s.log)) s.log=[];
   ["coins","totalEarned","totalCorrect","sessions","freezes"].forEach(k=>{ if(!Number.isFinite(s[k])) s[k]=0; });
@@ -297,7 +298,13 @@ const HAS_TTS="speechSynthesis" in window;
 let tok=0, wd=null, stopHook=null, jaV=null;
 const timers=new Set();
 function later(fn,ms){ const id=setTimeout(()=>{ timers.delete(id); fn(); },ms); timers.add(id); return id; }
-function pickVoice(){ try{ jaV=speechSynthesis.getVoices().filter(x=>/^ja/i.test(x.lang))[0]||null; }catch(e){} }
+function pickVoice(){
+  try{
+    const vs=speechSynthesis.getVoices().filter(x=>/^ja/i.test(x.lang));
+    const score=v=>(/neural|natural|online|enhanced|premium/i.test(v.name)?8:0)+(/google/i.test(v.name)?6:0)+(/kyoko|o-ren|nanami|haruka|ayumi|sayaka|mizuki|female|女/i.test(v.name)?4:0)+(v.localService?0:2)-(/ichiro|otoya|male$/i.test(v.name)?3:0);
+    jaV=vs.sort((a,b)=>score(b)-score(a))[0]||null;
+  }catch(e){}
+}
 if(HAS_TTS){ pickVoice(); try{ speechSynthesis.addEventListener("voiceschanged",pickVoice); }catch(e){} }
 function stopAll(){
   tok++; clearTimeout(wd);
@@ -311,7 +318,7 @@ function say(text,cb){
   try{ speechSynthesis.cancel(); }catch(e){}
   later(()=>{
     if(my!==tok) return;
-    const u=new SpeechSynthesisUtterance(text); u.lang="ja-JP"; u.rate=.85; if(jaV) u.voice=jaV;
+    const u=new SpeechSynthesisUtterance(text); u.lang="ja-JP"; u.rate=.95; u.pitch=1.25; if(jaV) u.voice=jaV;
     let done=false;
     const fin=()=>{ if(done||my!==tok) return; done=true; clearTimeout(wd); if(cb) cb(); };
     u.onend=fin; u.onerror=fin;
@@ -333,6 +340,34 @@ function beep(freqs,type){
       g.gain.setValueAtTime(.18,t); g.gain.exponentialRampToValueAtTime(.001,t+.18); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.2); t+=.12; });
   }catch(e){}
 }
+/* BGM: WebAudioでつくる やさしい ループ(ファイル不要・オフラインOK)。こうかおん設定とは べつに ON/OFF */
+const BGM_NOTES=[523,587,659,784,880,784,659,587];   // ドレミソラ(ペンタトニック)
+const BGM_BASS=[262,262,196,196,220,220,196,196];
+let bgmTimer=null, bgmNext=0, bgmStep=0;
+function bgmTick(){
+  if(!ac||!S.settings.bgm||document.hidden) return;
+  while(bgmNext<ac.currentTime+.6){
+    const n=bgmStep%8, t=bgmNext, dur=.34;
+    const mel=BGM_NOTES[(n*3+Math.floor(bgmStep/8)*2)%8];
+    [[mel,"triangle",.045,dur*1.5],[BGM_BASS[n],"sine",.05,dur*1.8]].forEach(([f,ty,v,d])=>{
+      const o=ac.createOscillator(),g=ac.createGain(); o.type=ty; o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(v,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+d+.05);
+    });
+    bgmNext+=dur; bgmStep++;
+  }
+}
+function bgmStart(){
+  if(!S.settings.bgm||bgmTimer) return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==="suspended") ac.resume();
+    bgmNext=ac.currentTime+.1; bgmTimer=setInterval(bgmTick,250); bgmTick();
+  }catch(e){}
+}
+function bgmStop(){ if(bgmTimer){ clearInterval(bgmTimer); bgmTimer=null; } }
+document.addEventListener("pointerdown",bgmStart);   // 音は さいしょの タップで はじまる
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) bgmStop(); });
 const okSound=()=>beep([660,880,1100]), softSound=()=>beep([440,392],"sine"), levelSound=()=>beep([523,659,784,1047]);
 
 /* ============ 共通 ============ */
@@ -532,7 +567,7 @@ function quiz(mode){
       talk(first?pick(["やったね！","すごい！","いいね！","てんさい！"]):"できた！ えらい！","jump");
       say_live(first?"せいかい！ ジェム ひとつ":"できたね");
       const nx=document.getElementById("nx"); nx.onclick=next; nx.focus({preventScroll:true});
-      if(S.settings.autoNext) later(next,3200);
+      if(S.settings.autoNext) later(next,1500);
     } else {
       tries++; btn.disabled=true; btn.classList.add("tried"); softSound();
       if(tries===1){
@@ -542,7 +577,7 @@ function quiz(mode){
         all.forEach(c=>{ c.disabled=true; if(+c.dataset.c===a*b) c.classList.add("right"); });
         record(a,b,false);
         fb.innerHTML=`<div class="big soft">こたえは ${a*b} だよ</div><div class="yomi">${yomi(a,b)}</div>${nextBtn(nxtTxt)}`;
-        talk("つぎは できるよ！","tilt"); say(yomi(a,b));
+        talk("つぎは できるよ！","tilt"); say(yomi(a,b),S.settings.autoNext?()=>later(next,700):null);
         const nx=document.getElementById("nx"); nx.onclick=next; nx.focus({preventScroll:true});
       }
     }
@@ -681,6 +716,7 @@ function rewards(tab){
       <p style="margin:4px 0;font-size:14px;color:#6b5b4b">バージョン ${APP_VERSION}</p>
       <h2>せってい</h2>
       <button class="btn gray" id="sfx">こうかおん：${S.settings.sfx?"ON":"OFF"}</button>
+      <button class="btn gray" id="bgm">おんがく：${S.settings.bgm?"ON":"OFF"}</button>
       <button class="btn gray" id="auto">せいかいで じどうで つぎへ：${S.settings.autoNext?"ON":"OFF"}</button>
       <h2>きろくを けす</h2>
       ${pending==="reset"?`<button class="btn" id="reset2">ほんとうに ぜんぶ けす</button> <button class="btn gray" id="cancel">やめる</button>`:`<button class="btn gray" id="reset">きろくを けす…</button>`}
@@ -712,6 +748,7 @@ function rewards(tab){
     });
     const on=(id,fn)=>{ const el=document.getElementById(id); if(el) el.onclick=fn; };
     on("sfx",()=>{ S.settings.sfx=!S.settings.sfx; save(); draw(); });
+    on("bgm",()=>{ S.settings.bgm=!S.settings.bgm; save(); S.settings.bgm?bgmStart():bgmStop(); draw(); });
     on("auto",()=>{ S.settings.autoNext=!S.settings.autoNext; save(); draw(); });
     const bmsg=t=>{ const m=document.getElementById("bk-msg"); if(m) m.textContent=t; };
     on("bk-out",async()=>{
