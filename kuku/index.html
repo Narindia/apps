@@ -283,7 +283,7 @@ const levelOf=s=>1+Math.floor(s.totalCorrect/PER_LEVEL);
 
 /* ============ 保存 ============ */
 const KEY="kuku-v2";           // 保存キーは変えない(変えると今までの記録が見えなくなる)
-const APP_VERSION="2026-12-20f";
+const APP_VERSION="2026-12-20g";
 const defState=()=>({v:4,log:[],coins:0,totalEarned:0,totalCorrect:0,sessions:0,best:{},mastery:{},streak:{count:0,best:0,lastDay:""},days:[],freezes:0,buddy:"rabbit",daily:{day:"",earned:0,firstDone:false},owned:[],badges:{},settings:{sfx:true,bgm:true,autoNext:true,auto2:true}});
 let S=load();
 function load(){
@@ -340,7 +340,7 @@ function pickVoice(){
 }
 if(HAS_TTS){ pickVoice(); try{ speechSynthesis.addEventListener("voiceschanged",pickVoice); }catch(e){} }
 function stopAll(){
-  tok++; clearTimeout(wd);
+  tok++; clearTimeout(wd); bgmDuck(false);
   timers.forEach(clearTimeout); timers.clear();
   if(HAS_TTS){ try{ speechSynthesis.cancel(); }catch(e){} }
   const h=stopHook; stopHook=null; if(h) h();
@@ -353,9 +353,10 @@ function say(text,cb){
     if(my!==tok) return;
     const u=new SpeechSynthesisUtterance(text); u.lang="ja-JP"; u.rate=.95; u.pitch=1.25; if(jaV) u.voice=jaV;
     let done=false;
-    const fin=()=>{ if(done||my!==tok) return; done=true; clearTimeout(wd); if(cb) cb(); };
+    const fin=()=>{ if(done||my!==tok) return; done=true; clearTimeout(wd); bgmDuck(false); if(cb) cb(); };
     u.onend=fin; u.onerror=fin;
     wd=setTimeout(fin,2000+text.length*350);
+    bgmDuck(true);
     try{ speechSynthesis.resume(); speechSynthesis.speak(u); }catch(e){ fin(); }
   },90);
 }
@@ -373,21 +374,45 @@ function beep(freqs,type){
       g.gain.setValueAtTime(.18,t); g.gain.exponentialRampToValueAtTime(.001,t+.18); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.2); t+=.12; });
   }catch(e){}
 }
-/* BGM: WebAudioでつくる やさしい ループ(ファイル不要・オフラインOK)。こうかおん設定とは べつに ON/OFF */
-const BGM_NOTES=[523,587,659,784,880,784,659,587];   // ドレミソラ(ペンタトニック)
-const BGM_BASS=[262,262,196,196,220,220,196,196];
-let bgmTimer=null, bgmNext=0, bgmStep=0;
+/* BGM: ハ長調 C→G→Am→F の 8小節ループ(92BPM)。やわらかい パッド+オルゴール風メロディ+ひかえめベース。
+   メロディは ペンタトニック(ドレミソラ)だけなので ふきょうわおんに ならない。ほぼ ひとの こえの したに かくれる 小さい音量で、
+   よみあげ中は さらに さげる(ダッキング)。ファイル不要・オフラインOK。 */
+const BPM=92, EIGHTH=60/BPM/2;
+const CH=[ {pad:[261.63,329.63,392],bass:130.81}, {pad:[196,246.94,293.66],bass:98}, {pad:[220,261.63,329.63],bass:110}, {pad:[174.61,220,261.63],bass:87.31} ];
+const PROG=[0,1,2,3,0,1,2,3];
+const [C5,D5,E5,G5,A5,C6]=[523.25,587.33,659.25,783.99,880,1046.5];
+const MEL=[ [E5,0,G5,0,E5,0,D5,0],[D5,0,G5,0,E5,0,D5,0],[C5,0,E5,0,A5,0,G5,0],[G5,0,E5,0,C5,0,D5,0],
+            [E5,0,G5,0,C6,0,G5,0],[D5,0,E5,0,G5,0,E5,0],[E5,0,A5,0,G5,0,E5,0],[E5,0,D5,0,C5,0,0,0] ];
+let bgmTimer=null, bgmNext=0, bgmStep=0, bgmMaster=null, bgmOut=null;
+function bgmInit(){
+  if(bgmMaster||!ac) return;
+  bgmMaster=ac.createGain(); bgmMaster.gain.value=1;
+  const lp=ac.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=3200;
+  const comp=ac.createDynamicsCompressor();
+  const len=ac.sampleRate*1.8|0, ir=ac.createBuffer(2,len,ac.sampleRate);
+  for(let c=0;c<2;c++){ const d=ir.getChannelData(c); for(let k=0;k<len;k++) d[k]=(Math.random()*2-1)*Math.pow(1-k/len,2.6); }
+  const rv=ac.createConvolver(); rv.buffer=ir; const wet=ac.createGain(); wet.gain.value=.35;
+  bgmMaster.connect(lp); lp.connect(comp); lp.connect(rv); rv.connect(wet); wet.connect(comp); comp.connect(ac.destination);
+  bgmOut=bgmMaster;
+}
+function bgmDuck(on){ try{ if(bgmMaster) bgmMaster.gain.setTargetAtTime(on?.3:1,ac.currentTime,.12); }catch(e){} }
+function bgmNote(f,t,type,vol,att,dur,harm){
+  const o=ac.createOscillator(),g=ac.createGain(); o.type=type; o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(vol,t+att); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g); g.connect(bgmOut); o.start(t); o.stop(t+dur+.05);
+  if(harm){ const o2=ac.createOscillator(),g2=ac.createGain(); o2.type="sine"; o2.frequency.value=f*2;
+    g2.gain.setValueAtTime(.0001,t); g2.gain.linearRampToValueAtTime(vol*.28,t+att); g2.gain.exponentialRampToValueAtTime(.0001,t+dur*.45);
+    o2.connect(g2); g2.connect(bgmOut); o2.start(t); o2.stop(t+dur); }
+}
 function bgmTick(){
-  if(!ac||!S.settings.bgm||document.hidden) return;
-  while(bgmNext<ac.currentTime+.6){
-    const n=bgmStep%8, t=bgmNext, dur=.34;
-    const mel=BGM_NOTES[(n*3+Math.floor(bgmStep/8)*2)%8];
-    [[mel,"triangle",.045,dur*1.5],[BGM_BASS[n],"sine",.05,dur*1.8]].forEach(([f,ty,v,d])=>{
-      const o=ac.createOscillator(),g=ac.createGain(); o.type=ty; o.frequency.value=f;
-      g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(v,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+d);
-      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+d+.05);
-    });
-    bgmNext+=dur; bgmStep++;
+  if(!ac||!S.settings.bgm||document.hidden||ac.state!=="running") return;
+  bgmInit();
+  while(bgmNext<ac.currentTime+.35){
+    const st=bgmStep%64, bar=st>>3, k=st&7, t=bgmNext, ch=CH[PROG[bar]];
+    if(k===0){ ch.pad.forEach(f=>bgmNote(f,t,"sine",.012,.5,EIGHTH*8.5)); }
+    if(k===0||k===4) bgmNote(ch.bass,t,"sine",.05,.02,EIGHTH*3.6);
+    const m=MEL[bar][k]; if(m) bgmNote(m,t,"sine",.045,.008,EIGHTH*5,true);
+    bgmNext+=EIGHTH; bgmStep++;
   }
 }
 /* iPad/iPhone: 消音スイッチでも音が出るように「再生」モードにし、タップ(click/touchend)で音の許可を取る */
@@ -406,7 +431,7 @@ function unlockAudio(){
 function bgmStart(){
   unlockAudio();
   if(!S.settings.bgm||bgmTimer||!ac) return;
-  bgmNext=ac.currentTime+.1; bgmTimer=setInterval(()=>{ if(ac.state!=="running") ac.resume(); bgmTick(); },250); bgmTick();
+  bgmNext=ac.currentTime+.1; bgmTimer=setInterval(()=>{ if(ac.state!=="running") ac.resume(); bgmTick(); },100); bgmTick();
 }
 function bgmStop(){ if(bgmTimer){ clearInterval(bgmTimer); bgmTimer=null; } }
 ["click","touchend","pointerup","keydown"].forEach(ev=>document.addEventListener(ev,bgmStart,{passive:true}));   // 音は さいしょの タップで はじまる
