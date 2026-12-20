@@ -54,7 +54,7 @@ const levelOf=s=>1+Math.floor(s.totalCorrect/PER_LEVEL);
 
 /* ============ 保存 ============ */
 const KEY="kuku-v2";           // 保存キーは変えない(変えると今までの記録が見えなくなる)
-const APP_VERSION="2026-12-21b";
+const APP_VERSION="2026-12-21c";
 const defState=()=>({v:5,facts:{},dstat:{},danDone:{},boss:{},names:{},parent:{},village:{placed:[]},mission:{day:"",done:false},log:[],coins:0,totalEarned:0,totalCorrect:0,sessions:0,best:{},mastery:{},streak:{count:0,best:0,lastDay:""},days:[],freezes:0,buddy:"rabbit",daily:{day:"",earned:0,firstDone:false},owned:[],badges:{},settings:{sfx:true,bgm:true,voice:true,anim:true,autoNext:true,auto2:true}});
 let S=load();
 function load(){

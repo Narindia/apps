@@ -64,7 +64,7 @@ function startSession(cfg){
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${run.total}" aria-valuenow="${i}"><i style="width:${Math.min(100,i/run.total*100)}%"></i></div>
       <div class="bud"><span class="buddy" id="bdi" aria-hidden="true">${boss?BOSSES[cfg.dan||0]?BOSSES[cfg.dan].boss:B.e:B.e}</span><span class="bubble" id="bb">${i===0?(boss?"ちえくらべ スタート！":B.hi):(it.retry?"さっきの もんだい、もういちど！":"つぎも いってみよう！")}</span></div>
       <div class="qa ${type?"typed":""}"><div class="qleft">
-      <div class="q"><h1 id="ttl" tabindex="-1" class="m">${a} × ${b} = ${type?`<span id="disp" class="disp">？</span>`:"？"}</h1>
+      <div class="q"><h1 id="ttl" tabindex="-1" class="m">${a} × ${b} = <span id="disp" class="disp ${type?"":"qm"}">？</span></h1>
         <div class="y">${NUM[a]} かける ${NUM[b]} は？ <button id="rd" aria-label="もんだいを よむ">🔊</button></div>
         <div class="hintbox" id="hintbox" aria-live="polite"></div></div>
       ${type?"":`<div class="choices">${ch.map(c=>`<button class="choice" data-c="${c}">${c}</button>`).join("")}</div>`}
@@ -134,6 +134,8 @@ function startSession(cfg){
     if(ok&&before<=1&&ng0>=2&&info.after>=2){ run.conquered.push(kabel(a,b)); toast=`🌈 にがてな ${kabel(a,b)} を こくふく！`; }
     const nxtTxt=(i>=items.length-1&&!(!ok&&!boss&&!it.retry))?"けっかを みる →":"つぎへ →";
     const fb=document.getElementById("fb");
+    const qa=document.querySelector(".qa"); if(qa) qa.classList.add("answered");
+    { const d0=document.getElementById("disp"); if(d0){ d0.textContent=ans; d0.classList.add("has"); } }
     if(ok){
       combo=first&&!hintUsed?combo+1:0; bestCombo=Math.max(bestCombo,combo);
       if(btn){ btn.classList.add("right"); app.querySelectorAll(".choice").forEach(c=>c.disabled=true); }
@@ -156,8 +158,8 @@ function startSession(cfg){
     }
     save();
     const nx=document.getElementById("nx"); if(nx){ nx.onclick=next; nx.focus({preventScroll:true}); }
-    if(S.settings.autoNext&&ok) later(next,toast?2200:1300);
-    else if(S.settings.autoNext&&!ok) later(next,3600);
+    if(S.settings.autoNext&&ok) later(next,toast?1800:1100);
+    else if(S.settings.autoNext&&!ok) later(next,3000);
   };
   const next=()=>{ if(ended) return; i++; show(); };
   const finishRun=()=>{ if(ended) return; ended=true; clearInterval(tmr); run.sec=Math.round((Date.now()-run.start)/1000); run.bestCombo=bestCombo; finishSession(cfg,run); };
