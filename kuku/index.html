@@ -170,6 +170,39 @@ h1,h2{margin:0}
 .dlg{background:#fff;border-radius:26px;padding:20px;max-width:420px;width:100%;text-align:center;font-size:24px}
 .dlg .btn{width:100%;margin-top:12px}
 .sr{position:absolute;left:-9999px}
+
+/* iPad(Air 第3世代: 834x1112 / よこ むき 1112x834)ようの おおきい レイアウト */
+@media (min-width:700px){
+  body{font-size:22px}
+  main{max-width:900px;padding:20px 28px 32px}
+  .btn{font-size:26px;padding:16px 30px}
+  .back{font-size:22px;padding:12px 20px;min-height:64px}
+  .hud>span{font-size:24px;padding:8px 18px}
+  .hero .ch{font-size:110px} .hero h1{font-size:44px} .bubble{font-size:22px}
+  .week div{font-size:18px;padding:6px 0} .week div b{font-size:28px}
+  .reco{padding:20px 24px;min-height:100px} .reco small{font-size:20px} .reco b{font-size:30px}
+  .sec{font-size:24px}
+  .grid{gap:18px} .dan{min-height:150px;border-radius:28px} .dan .n{font-size:72px} .dan .t{font-size:22px} .dan .s{font-size:24px}
+  .row2 .btn{font-size:24px;padding:16px 10px}
+  .title{font-size:48px}
+  .eq{font-size:38px} .yomi{font-size:24px} .row{padding:12px 18px}
+  .q{padding:26px 12px 18px;border-radius:32px} .q h1.m{font-size:128px} .q .y{font-size:26px}
+  .bud .buddy{font-size:64px} .count{font-size:20px} .bar{height:20px}
+  .choices{grid-template-columns:1fr 1fr 1fr 1fr;gap:20px;grid-auto-rows:minmax(130px,17vh);grid-auto-rows:minmax(130px,17dvh)}
+  .choice{font-size:72px;border-radius:28px}
+  .fb{min-height:150px;font-size:28px} .fb .big{font-size:40px} .fb .yomi{font-size:28px} .fb .btn{font-size:30px;padding:16px 40px}
+  .score{font-size:84px} .stars{font-size:64px} .earn,.banner{max-width:560px;font-size:22px}
+  .tab{font-size:22px;padding:8px} .zoo{height:400px} .an{font-size:60px}
+  .shop{grid-template-columns:1fr 1fr 1fr} .badges{grid-template-columns:1fr 1fr 1fr}
+  .card .e{font-size:68px} .card button{font-size:22px;min-height:64px}
+  .parent{font-size:20px}
+  .dlg{max-width:560px;font-size:30px}
+}
+/* よこ むき: たかさが ひくいので かさを ちいさく */
+@media (min-width:900px) and (orientation:landscape){
+  .q h1.m{font-size:104px} .choices{grid-auto-rows:minmax(150px,26dvh)} .choice{font-size:88px} .dan{min-height:120px}
+}
+@media (hover:none){ .btn,.dan,.choice,.reco{ -webkit-tap-highlight-color:transparent } }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -250,7 +283,7 @@ const levelOf=s=>1+Math.floor(s.totalCorrect/PER_LEVEL);
 
 /* ============ 保存 ============ */
 const KEY="kuku-v2";           // 保存キーは変えない(変えると今までの記録が見えなくなる)
-const APP_VERSION="2026-12-20d";
+const APP_VERSION="2026-12-20f";
 const defState=()=>({v:4,log:[],coins:0,totalEarned:0,totalCorrect:0,sessions:0,best:{},mastery:{},streak:{count:0,best:0,lastDay:""},days:[],freezes:0,buddy:"rabbit",daily:{day:"",earned:0,firstDone:false},owned:[],badges:{},settings:{sfx:true,bgm:true,autoNext:true,auto2:true}});
 let S=load();
 function load(){
@@ -357,16 +390,26 @@ function bgmTick(){
     bgmNext+=dur; bgmStep++;
   }
 }
-function bgmStart(){
-  if(!S.settings.bgm||bgmTimer) return;
+/* iPad/iPhone: 消音スイッチでも音が出るように「再生」モードにし、タップ(click/touchend)で音の許可を取る */
+let sil=null;
+function unlockAudio(){
+  try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+  try{
+    if(!sil){ sil=new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA="); sil.loop=true; sil.volume=.01; }
+    sil.play().catch(()=>{});
+  }catch(e){}
   try{
     ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-    if(ac.state==="suspended") ac.resume();
-    bgmNext=ac.currentTime+.1; bgmTimer=setInterval(bgmTick,250); bgmTick();
+    if(ac.state!=="running") ac.resume();
   }catch(e){}
 }
+function bgmStart(){
+  unlockAudio();
+  if(!S.settings.bgm||bgmTimer||!ac) return;
+  bgmNext=ac.currentTime+.1; bgmTimer=setInterval(()=>{ if(ac.state!=="running") ac.resume(); bgmTick(); },250); bgmTick();
+}
 function bgmStop(){ if(bgmTimer){ clearInterval(bgmTimer); bgmTimer=null; } }
-document.addEventListener("pointerdown",bgmStart);   // 音は さいしょの タップで はじまる
+["click","touchend","pointerup","keydown"].forEach(ev=>document.addEventListener(ev,bgmStart,{passive:true}));   // 音は さいしょの タップで はじまる
 document.addEventListener("visibilitychange",()=>{ if(document.hidden) bgmStop(); });
 const okSound=()=>beep([660,880,1100]), softSound=()=>beep([440,392],"sine"), levelSound=()=>beep([523,659,784,1047]);
 
