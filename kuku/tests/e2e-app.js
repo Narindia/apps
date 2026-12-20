@@ -78,5 +78,18 @@ const OLD={v:4,log:[{d:"2026-12-01",t:1,m:"2",s:9,g:12}],coins:77,totalEarned:12
     t(`ボタンの高さ44px以上 (${nm})`, small.length===0, small.join(','));
     t(`JSエラーなし (${nm})`, p.errs.length===0, p.errs.join()); await p.close();
   }
+  // 7) 回答したあと「つぎへ」が スクロールなしで 見える(各画面サイズ・選択/入力)
+  for(const [nm,vp] of [['phone',{width:390,height:844}],['small',{width:360,height:640}],['tab-p',{width:834,height:1112}],['tab-l',{width:1112,height:834}]]){
+    for(const mode of ['choice','type']){
+      const p=await mk(vp); await p.evaluate(m=>{ S.settings.autoNext=false; startSession({kind:'dan',dan:7,title:'x',items:[{a:7,b:8,mode:m},{a:7,b:9,mode:m}]}); },mode); await p.waitForTimeout(150);
+      if(mode==='choice') await p.click('.choice[data-c="56"]'); else { await p.click('.key[data-k="5"]'); await p.click('.key[data-k="6"]'); }
+      await p.waitForTimeout(450);
+      const r=await p.evaluate(()=>{ const n=document.getElementById('nx'); if(!n) return null; const q=n.getBoundingClientRect(); return {top:q.top,bottom:q.bottom,vh:innerHeight,sy:scrollY}; });
+      t(`「つぎへ」がスクロールなしで見える (${nm}/${mode})`, r&&r.top>=0&&r.bottom<=r.vh, JSON.stringify(r)); await p.close(); } }
+  // 8) 自動で次へ(オン): 選択/入力とも 2.5秒いないに すすむ
+  for(const mode of ['choice','type']){
+    const p=await mk({width:834,height:1112}); await p.evaluate(m=>{ S.settings.autoNext=true; startSession({kind:'dan',dan:7,title:'x',items:[{a:7,b:8,mode:m},{a:7,b:9,mode:m}]}); },mode); await p.waitForTimeout(150);
+    if(mode==='choice') await p.click('.choice[data-c="56"]'); else { await p.click('.key[data-k="5"]'); await p.click('.key[data-k="6"]'); }
+    await p.waitForTimeout(2600); t(`自動で次へ進む (${mode})`, /7 × 9/.test(await p.textContent('h1.m')), await p.textContent('h1.m')); await p.close(); }
   console.log(`pass ${pass} / fail ${fail}`); await b.close(); process.exit(fail?1:0);
 })();

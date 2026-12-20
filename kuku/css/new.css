@@ -134,3 +134,12 @@
 .mbox{background:#fff;border-radius:18px;padding:12px 14px;font-size:16px;line-height:1.5} .mbox .btn{font-size:18px;padding:10px 16px;margin:6px 6px 0 0} .mbox input.txt{font-size:18px}
 .mst{padding:6px 10px;border-radius:10px;margin:6px 0;font-size:15px} .mst.ok{background:#e5f6ee;color:#0b5a43} .mst.ng{background:#ffe8e0;color:#8a2d12} .mst.wait{background:#fff7c2}
 @media (min-width:700px){ .pcards{grid-template-columns:repeat(4,1fr)} .ptab{font-size:17px} .advice{font-size:19px} .drow{font-size:18px} .bars{height:160px} .mbox{font-size:18px} }
+
+/* こたえたあと: 選択肢・キーは かくして、「つぎへ」を もんだいの すぐ下に(スクロール不要) */
+.disp.qm{border-bottom:0;min-width:0;color:inherit}
+.disp.qm.has{color:var(--green)}
+.qa.answered .choices,.qa.answered .qright{display:none}
+.qa.typed.answered{display:block}
+.qa.answered .fb{min-height:0;margin-top:14px}
+.hintrow{display:none}
+.qa:not(.answered)~.hintrow{display:block}
