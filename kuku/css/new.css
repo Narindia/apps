@@ -143,3 +143,12 @@
 .qa.answered .fb{min-height:0;margin-top:14px}
 .hintrow{display:none}
 .qa:not(.answered)~.hintrow{display:block}
+
+.plain.ver{font-size:14px;line-height:1.4;min-height:48px}
+.newver{display:block;width:100%;background:#fff7c2;border:3px solid #e0b000;border-radius:18px;padding:10px 14px;font-size:18px;margin:8px 0;min-height:56px;color:#7a5a00}
+.dlg.chg{max-width:560px;text-align:left;font-size:18px;max-height:88dvh;display:flex;flex-direction:column}
+.dlg.chg h2{font-size:24px;margin:0 0 8px;text-align:center} .chgl{overflow:auto;-webkit-overflow-scrolling:touch;padding-right:4px;flex:1}
+.chgl section{border-top:2px dashed var(--line);padding:8px 0} .chgl section:first-child{border-top:0}
+.chgl h3{font-size:18px;margin:0} .chgl h3 small{color:var(--sub);font-size:13px;font-weight:700} .chgl ul{margin:4px 0 0;padding-left:22px;font-size:16px;line-height:1.5} .chgl b{font-size:17px}
+.newtag2{background:#e8590c;color:#fff;border-radius:99px;padding:1px 10px;font-size:13px}
+@media (min-width:700px){ .plain.ver{font-size:18px} .dlg.chg{font-size:22px} .chgl ul{font-size:20px} }

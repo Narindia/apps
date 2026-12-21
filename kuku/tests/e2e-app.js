@@ -91,5 +91,18 @@ const OLD={v:4,log:[{d:"2026-12-01",t:1,m:"2",s:9,g:12}],coins:77,totalEarned:12
     const p=await mk({width:834,height:1112}); await p.evaluate(m=>{ S.settings.autoNext=true; startSession({kind:'dan',dan:7,title:'x',items:[{a:7,b:8,mode:m},{a:7,b:9,mode:m}]}); },mode); await p.waitForTimeout(150);
     if(mode==='choice') await p.click('.choice[data-c="56"]'); else { await p.click('.key[data-k="5"]'); await p.click('.key[data-k="6"]'); }
     await p.waitForTimeout(2600); t(`自動で次へ進む (${mode})`, /7 × 9/.test(await p.textContent('h1.m')), await p.textContent('h1.m')); await p.close(); }
+  // 9) バージョン表示・更新のおしらせ・「なにが かわった？」
+  { const p=await mk({width:834,height:1112}); const v=await p.evaluate(()=>APP_VERSION);
+    t('トップにバージョンと更新日', (await p.textContent('#ver')).includes(v)&&/\d+がつ\d+にち/.test(await p.textContent('#ver')));
+    t('はじめての人には「あたらしい」案内を出さない', !(await p.$('#nv')));
+    await p.evaluate(()=>{ localStorage.setItem('kuku-seen-ver','2026-12-01a'); home(); });
+    t('古い版を見ていた人には案内が出る', !!(await p.$('#nv')));
+    await p.click('#nv'); await p.waitForTimeout(150);
+    t('変更点ダイアログに 今の版が出る', (await p.textContent('.chg')).includes(v)&&(await p.textContent('.chg')).includes('なにが かわった'));
+    await p.click('#chgok'); await p.waitForTimeout(150);
+    t('見たら案内は消える', !(await p.$('#nv'))&&await p.evaluate(()=>localStorage.getItem('kuku-seen-ver')===APP_VERSION));
+    t('changelog の先頭が APP_VERSION', await p.evaluate(()=>CHANGELOG[0].v===APP_VERSION&&/^\d{4}-\d{2}-\d{2}[a-z]$/.test(APP_VERSION)));
+    t('sw.js の版と一致', require('fs').readFileSync(require('path').join(__dirname,'../sw.js'),'utf8').includes('kuku-'+v));
+    await p.evaluate(()=>showChangelog()); await p.waitForTimeout(150); await p.screenshot({path:D+'/changelog.png'}); await p.close(); }
   console.log(`pass ${pass} / fail ${fail}`); await b.close(); process.exit(fail?1:0);
 })();
