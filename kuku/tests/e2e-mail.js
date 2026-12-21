@@ -34,7 +34,9 @@ let pass=0,fail=0; const t=(n,ok,i)=>{ if(ok) pass++; else { fail++; console.log
   await pg.screenshot({path:D+'/p-mail.png',fullPage:true});
   // 学習 → 日次メール
   E.sent.length=0; await pg.evaluate(()=>goHome()); await pg.waitForTimeout(200);
-  const play=async()=>{ for(let n=0;n<60;n++){ const st=await pg.evaluate(()=>({intro:!!document.querySelector('.intro'),res:!!document.querySelector('.result'),h:(document.querySelector('h1.m')||{}).textContent,type:!!document.querySelector('.pad')})); if(st.res) return; if(st.intro){ await pg.click('#go'); continue; } const m=st.h.match(/(\d) × (\d)/); const ans=m[1]*m[2]; if(st.type){ for(const ch of String(ans)) await pg.click(`.key[data-k="${ch}"]`); } else await pg.click(`.choice[data-c="${ans}"]`); await pg.waitForTimeout(120); const nx=await pg.$('#nx'); if(nx) await nx.click(); await pg.waitForTimeout(60); } };
+  const play=async()=>{ for(let n=0;n<120;n++){ const st=await pg.evaluate(()=>({intro:!!document.querySelector('.intro'),res:!!document.querySelector('.result'),h:(document.querySelector('h1.m')||{}).textContent,fb:((document.getElementById('fb')||{}).textContent||'').trim(),type:!!document.querySelector('.pad')})); if(st.res) return; if(st.intro){ await pg.click('#go'); continue; }
+    if(st.fb){ const nx=await pg.$('#nx'); if(nx) await nx.click(); await pg.waitForTimeout(60); continue; }
+    const m=st.h.match(/(\d) × (\d)/); const ans=m[1]*m[2]; if(st.type){ for(const ch of String(ans)) await pg.click(`.key[data-k="${ch}"]`); } else await pg.click(`.choice[data-c="${ans}"]`); await pg.waitForTimeout(260); } };
   await pg.click('#ms'); await play(); await pg.waitForTimeout(900);
   t('学習完了で日次メールが自動送信', E.sent.length===1&&E.sent[0].subject.includes('今日の学習結果'), E.sent.length);
   t('送信待ちが空', await pg.evaluate(()=>outbox().length===0));
