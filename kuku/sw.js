@@ -1,8 +1,8 @@
 // オフラインでも動き、かつ更新がすぐ届くようにするための設定。
 // 記録(localStorage)は、このファイルを更新しても消えない。
 // 新しい版を出すときは VERSION を変える(変えなくても、ネット接続中は常に最新が届く)。
-const VERSION = "kuku-2026-12-21c";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "css/app.css", "css/new.css", "js/tts-shim.js", "js/srs.js", "js/core.js", "js/engine.js", "js/screens.js", "js/village.js", "js/parent.js", "js/mail.js", "js/boot.js"];
+const VERSION = "kuku-2026-12-21e";
+const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "css/app.css", "css/new.css", "js/tts-shim.js", "js/srs.js", "js/core.js", "js/changelog.js", "js/engine.js", "js/screens.js", "js/village.js", "js/parent.js", "js/mail.js", "js/boot.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));

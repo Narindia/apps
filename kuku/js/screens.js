@@ -33,18 +33,21 @@ function home(){
     </button>
     <div class="streak2"><span>${sn>0?`<span class="flame">🔥</span> ${sn}にち れんぞく`:"🔥 きょうから はじめよう"}</span><span class="mcnt">💎 マスター ${mc} / 81</span></div>
     ${weekStrip()}
+    ${hasNewVer()?`<button class="newver" id="nv">🎉 あたらしく なったよ！ なにが かわったか みてみよう</button>`:""}
     <div class="tiles">
       <button class="tile t-pr" id="pr"><span aria-hidden="true">📚</span><b>くくの れんしゅう</b><small>おぼえる・えらぶ・こたえる</small></button>
       <button class="tile t-vi" id="vi"><span aria-hidden="true">🏡</span><b>どうぶつむら</b><small>なかま・おみせ・ずかん</small></button>
       <button class="tile t-ac" id="ac"><span aria-hidden="true">🏅</span><b>できたこと</b><small>マップ・バッジ・にんてい</small></button>
     </div>
-    <div class="foot"><button class="plain" id="pa">👪 おうちの かた</button></div>`,true);
+    <div class="foot"><button class="plain" id="pa">👪 おうちの かた</button><br><button class="plain ver" id="ver" aria-label="バージョン ${APP_VERSION}。なにが かわったか みる">バージョン ${APP_VERSION}（${verDate(APP_VERSION)} こうしん）・なにが かわった？</button></div>`,true);
+  if(!seenVer()) markSeen();
   document.getElementById("bd").onclick=()=>{ react(document.getElementById("bdi"),"jump"); document.getElementById("bb").textContent=b.hi; say(b.hi); };
   document.getElementById("ms").onclick=startMission;
   document.getElementById("pr").onclick=practiceMenu;
   document.getElementById("vi").onclick=village;
   document.getElementById("ac").onclick=achievements;
   document.getElementById("pa").onclick=parentGate;
+  document.getElementById("ver").onclick=showChangelog; const nv=document.getElementById("nv"); if(nv) nv.onclick=showChangelog;
 }
 
 /* ---- 共通: 戻る つきの ページ ---- */

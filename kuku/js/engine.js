@@ -85,7 +85,7 @@ function startSession(cfg){
     else if(k==="ok"){ if(typed) return submit(+typed,it); }
     else if(typed.length<2) typed+=k;
     if(disp){ disp.textContent=typed||"？"; disp.classList.toggle("has",!!typed); }
-    if(typed.length>=need&&k!=="del"&&k!=="ok") later(()=>{ if(!locked&&typed) submit(+typed,it); },180);
+    if(typed.length>=need&&k!=="del"&&k!=="ok") later(()=>{ if(!locked&&typed) submit(+typed,it); },120);
   };
   const keyH=e=>{
     if(!document.getElementById("disp")||document.querySelector(".ov")) return;
@@ -158,8 +158,8 @@ function startSession(cfg){
     }
     save();
     const nx=document.getElementById("nx"); if(nx){ nx.onclick=next; nx.focus({preventScroll:true}); }
-    if(S.settings.autoNext&&ok) later(next,toast?1800:1100);
-    else if(S.settings.autoNext&&!ok) later(next,3000);
+    if(S.settings.autoNext&&ok) later(next,toast?800:450);       // せいかい: すぐ つぎへ(0.45びょう。おしゃべりは またない)
+    else if(S.settings.autoNext&&!ok) later(next,2400);              // まちがい: こたえを みる じかん
   };
   const next=()=>{ if(ended) return; i++; show(); };
   const finishRun=()=>{ if(ended) return; ended=true; clearInterval(tmr); run.sec=Math.round((Date.now()-run.start)/1000); run.bestCombo=bestCombo; finishSession(cfg,run); };
