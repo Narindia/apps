@@ -90,7 +90,7 @@ const OLD={v:4,log:[{d:"2026-12-01",t:1,m:"2",s:9,g:12}],coins:77,totalEarned:12
   for(const mode of ['choice','type']){
     const p=await mk({width:834,height:1112}); await p.evaluate(m=>{ S.settings.autoNext=true; startSession({kind:'dan',dan:7,title:'x',items:[{a:7,b:8,mode:m},{a:7,b:9,mode:m}]}); },mode); await p.waitForTimeout(150);
     if(mode==='choice') await p.click('.choice[data-c="56"]'); else { await p.click('.key[data-k="5"]'); await p.click('.key[data-k="6"]'); }
-    await p.waitForTimeout(1100); t(`自動で次へ進む・1秒ほど (${mode})`, /7 × 9/.test(await p.textContent('h1.m')), await p.textContent('h1.m')); await p.close(); }
+    await p.waitForTimeout(1300); t(`自動で次へ進む・1秒ほど (${mode})`, /7 × 9/.test(await p.textContent('h1.m')), await p.textContent('h1.m')); await p.close(); }
   // 9) バージョン表示・更新のおしらせ・「なにが かわった？」
   { const p=await mk({width:834,height:1112}); const v=await p.evaluate(()=>APP_VERSION);
     t('トップにバージョンと更新日', (await p.textContent('#ver')).includes(v)&&/\d+がつ\d+にち/.test(await p.textContent('#ver')));

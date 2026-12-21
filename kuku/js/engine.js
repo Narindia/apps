@@ -158,7 +158,7 @@ function startSession(cfg){
     }
     save();
     const nx=document.getElementById("nx"); if(nx){ nx.onclick=next; nx.focus({preventScroll:true}); }
-    if(S.settings.autoNext&&ok) later(next,toast?1000:450);       // せいかい: すぐ つぎへ(0.45びょう。おしゃべりは またない)
+    if(S.settings.autoNext&&ok) later(next,toast?800:450);       // せいかい: すぐ つぎへ(0.45びょう。おしゃべりは またない)
     else if(S.settings.autoNext&&!ok) later(next,2400);              // まちがい: こたえを みる じかん
   };
   const next=()=>{ if(ended) return; i++; show(); };
