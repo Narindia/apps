@@ -961,13 +961,14 @@ function getDailyPlan() {
   const duePool = [...introducedIds]
     .filter(id => !newIdSet.has(id))
     .filter(id => (due[id] || '') <= today)
-    .sort((a, b) => (due[a]||'').localeCompare(due[b]||''));
+    .sort((a, b) => (due[a]||'').localeCompare(due[b]||'') || Math.random() - 0.5);
   const reviewLimit = settings.reviewCount === 0 ? Math.max(6, settings.newCount * 2) : settings.reviewCount;
   const reviewIds = duePool.slice(0, reviewLimit);
 
   return {
     newIds,
-    reviewIds
+    reviewIds,
+    dueTotal: duePool.length
   };
 }
 
@@ -981,7 +982,7 @@ function phrasePreviews(ids) {
 // ─── HOME ────────────────────────────────────────────
 function renderHome() {
   renderStreakBadge();
-  const { newIds, reviewIds } = getDailyPlan();
+  const { newIds, reviewIds, dueTotal } = getDailyPlan();
   const totalMastered = PHRASES.filter(p => (progress[p.id]||0)>=5).length;
 
   const box = document.getElementById('todayBox');
@@ -998,6 +999,7 @@ function renderHome() {
         <span class="daily-icon">🔄</span>
         <div>
           <div class="daily-title">復習 (${reviewIds.length}語)</div>
+          <div class="daily-preview" style="margin-bottom:4px">期日が来た語 ${dueTotal}語のうち、今日は${reviewIds.length}語（正解した語は間隔が空いて減ります）</div>
           <div class="daily-preview">${phrasePreviews(reviewIds)}</div>
         </div>
       </div>
@@ -1065,7 +1067,7 @@ function openStudyByIds(ids, title) {
   currentCat   = '__daily__';
   currentIds   = ids;
   currentTitle = title;
-  sessionQueue = [...ids]; // キュー初期化
+  sessionQueue = shuffle(ids); // キュー初期化(順番をシャッフル)
   retryIds = new Set();
   triedIds = new Set();
   document.getElementById('homeScreen').style.display = 'none';
@@ -1124,14 +1126,18 @@ function filteredPhrases() {
   return PHRASES.filter(p=>p.cat===currentCat);
 }
 
+let lastPickedId = null;
 function pickNextPhrase() {
-  const pool = filteredPhrases();
+  let pool = filteredPhrases();
+  if (pool.length > 1) pool = pool.filter(p => p.id !== lastPickedId);
   if (!pool.length) return null;
   const weights = pool.map(p=>Math.max(1,6-(progress[p.id]||0)));
   const total = weights.reduce((a,b)=>a+b,0);
   let rand = Math.random()*total;
-  for (let i=0;i<pool.length;i++) { rand-=weights[i]; if (rand<=0) return pool[i]; }
-  return pool[pool.length-1];
+  let chosen = pool[pool.length-1];
+  for (let i=0;i<pool.length;i++) { rand-=weights[i]; if (rand<=0) { chosen = pool[i]; break; } }
+  lastPickedId = chosen.id;
+  return chosen;
 }
 
 // ─── SPEECH ──────────────────────────────────────────
@@ -1323,7 +1329,7 @@ document.getElementById('btnSkip').onclick=function(){
 };
 
 // ─── UPDATE CHECK ────────────────────────────────────
-const APP_VERSION = '20261203-024';
+const APP_VERSION = '20261226-025';
 
 async function checkForUpdate() {
   try {
