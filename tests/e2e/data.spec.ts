@@ -32,6 +32,7 @@ test('2週間空けて開いても復習は10枚まで', async ({ page }) => {
   await button(page, '置き換える').click();
   await expect(page.getByText('読み込みました。')).toBeVisible();
   await button(page, '今日').click();
+  await button(page, 'はじめる').click();
   await expect(page.getByText('復習 1/10')).toBeVisible();
 });
 
@@ -96,7 +97,8 @@ test('機内モードで開けて、外部への通信がない', async ({ page,
   await page.reload();
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByText('新しいフレーズ：聞く')).toBeVisible();
+  await button(page, 'はじめる').click();
+  await expect(page.getByText('新しいフレーズ：1/3 聞く')).toBeVisible();
   await finishNewPhrase(page);
   await button(page, '答え合わせ').click();
   await page.evaluate(() => document.fonts.ready);

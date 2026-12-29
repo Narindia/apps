@@ -87,21 +87,25 @@ async function shot(page, name) {
 let page = await open();
 await shot(page, '01-welcome');
 await click(page, '男性の形');
+await shot(page, '01b-start');
+await click(page, 'はじめる');
 await shot(page, '02-new-listen');
-await click(page, 'まねる');
+await click(page, '次へ：まねして言う');
 await shot(page, '03-new-mimic');
 
 page = await open({ events: sample() });
+await shot(page, '03b-start-day36');
+await click(page, 'はじめる');
 await shot(page, '04-review-question');
 await click(page, '答え合わせ');
 await shot(page, '05-review-answer');
 await click(page, '言えた');
-while (await page.getByText(/^復習 /).count()) {
+while (await page.locator('.progress [aria-current]').filter({ hasText: '復習' }).count()) {
   await click(page, '答え合わせ');
   await click(page, '言えた');
 }
 if (await page.getByText('新しいフレーズ').count()) {
-  await click(page, 'まねる'); await click(page, '見ないで言う'); await click(page, '答え合わせ'); await click(page, '言えた');
+  await click(page, '次へ：まねして言う'); await click(page, '次へ：見ないで言う'); await click(page, '答え合わせ'); await click(page, '言えた');
 }
 await click(page, '答え合わせ');
 await shot(page, '06-swap');
@@ -120,17 +124,20 @@ await shot(page, '10-records-calendar');
 await page.getByRole('heading', { name: '設定', exact: true }).scrollIntoViewIfNeeded();
 await shot(page, '11-settings');
 await click(page, '今日');
-await click(page, 'ここまでにする').catch(() => {});
+await click(page, 'やめる').catch(() => {});
 
 page = await open({ events: sample(), theme: 'dark', fontSize: 'xlarge' });
+await click(page, 'はじめる');
 await shot(page, '12-dark-xlarge');
 await click(page, '答え合わせ');
 await shot(page, '13-dark-xlarge-answer');
-await click(page, '🎧 耳だけ');
+await page.reload();
+await page.getByRole('button', { name: /耳だけ/ }).click();
 await shot(page, '14-listen');
 
 page = await open({ voice: false });
 await click(page, '男性の形');
+await click(page, 'はじめる');
 await page.waitForTimeout(1800);
 await page.getByText('ヒンディー語の声がありません').click();
 await shot(page, '15-no-voice');
