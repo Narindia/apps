@@ -21,6 +21,9 @@ export function Done({ onContinue, onListen }: { onContinue?: () => void; onList
   return (
     <>
       <div className="body done">
+        <p className="muted">
+          {onContinue ? '今日の分は保存しました。' : '今日はこれで終わりです。また明日開いてください。'}
+        </p>
         <p className="total">
           通算 <strong>{stats.totalDays}</strong> 日目
         </p>

@@ -96,7 +96,7 @@ test('機内モードで開けて、外部への通信がない', async ({ page,
   await page.reload();
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByText('新しいフレーズ：聞く')).toBeVisible();
+  await expect(page.getByText('新しいフレーズ：1/3 聞く')).toBeVisible();
   await finishNewPhrase(page);
   await button(page, '答え合わせ').click();
   await page.evaluate(() => document.fonts.ready);

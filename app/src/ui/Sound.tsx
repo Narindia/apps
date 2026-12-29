@@ -6,6 +6,7 @@ import type { SoundQuestion } from '../core/plan';
 import type { SoundWord } from '../core/types';
 import { deleteVoice, getVoice, putVoice } from '../data/db';
 import { ReviewMark } from './common';
+import { Todo } from './Help';
 import { useStore } from './store';
 
 type Voice = { data: ArrayBuffer; mime: string } | null;
@@ -53,6 +54,11 @@ export function Sound({ question, position, total }: { question: SoundQuestion; 
   return (
     <>
       <div className="body">
+        <Todo>
+          {chosen === null
+            ? '耳の練習です。「▶ 音を聞く」を押して、聞こえた方の言葉を下から選びます。'
+            : '下の「次へ」を押します。'}
+        </Todo>
         <p className="label">
           聞き分け {position}/{total} <span className="badge">試験版</span>
         </p>

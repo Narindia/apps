@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { speak, stopSpeaking } from '../audio/speech';
 import { phraseById, phrases, sceneById, soundPairs } from '../core/content';
-import { nextStep, planToday, swapItems, type Step } from '../core/plan';
+import { nextStep, planToday, swapItems, type Plan, type Step } from '../core/plan';
 import type { Grade, Phrase } from '../core/types';
 import { Done } from './Done';
 import { Hindi, PatternNote, PlayButtons, Recorder, ReviewMark, formOf } from './common';
+import { Help, Todo } from './Help';
 import { Listen } from './Listen';
 import { Sound } from './Sound';
 import { useStore } from './store';
@@ -13,6 +14,7 @@ export function Today() {
   const { events, settings, today, add, setSettings } = useStore();
   const [listening, setListening] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [help, setHelp] = useState(false);
   const [session] = useState(() => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
   const started = useRef(false);
   const hidden = useRef(0);
@@ -49,11 +51,16 @@ export function Today() {
         if ((e.target as HTMLElement).closest('button')) add({ type: 'tap', session: `${session}-${hidden.current}` });
       }}
     >
-      {showDone ? (
+      {help ? (
+        <Help onClose={() => setHelp(false)} />
+      ) : showDone ? (
         <Done onListen={listen} onContinue={step.kind === 'done' ? undefined : () => setFinished(false)} />
       ) : (
         <>
           <header className="toolbar">
+            <button className="chip" onClick={() => setHelp(true)}>
+              ？使い方
+            </button>
             <button
               className="chip"
               aria-pressed={settings.silent}
@@ -69,14 +76,36 @@ export function Today() {
             <div className="achieved" role="status">
               <span>✓ 今日の分は完了</span>
               <button className="link" onClick={() => setFinished(true)}>
-                ここまでにする
+                今日は終わる
               </button>
             </div>
           )}
+          <Progress plan={plan} step={step} />
           <StepCard key={stepKey(step)} step={step} />
         </>
       )}
     </main>
+  );
+}
+
+/** 今日の4つのうち、どこにいるか。 */
+function Progress({ plan, step }: { plan: Plan; step: Step }) {
+  const parts = [
+    ...(plan.reviews.length ? [['review', '復習']] : []),
+    ...(plan.newPhrase ? [['new', '新しい']] : []),
+    ['swap', '入れ替え'],
+    ['sound', '聞き分け'],
+  ] as [Step['kind'], string][];
+  const now = parts.findIndex(([kind]) => kind === step.kind);
+  return (
+    <ol className="progress" aria-label="今日の進み具合（全部で約5分）">
+      {parts.map(([kind, name], i) => (
+        <li key={kind} aria-current={i === now ? 'step' : undefined}>
+          {i < now ? '✓ ' : ''}
+          {name}
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -110,13 +139,16 @@ function Prompt({ phrase, ja, label }: { phrase: Phrase; ja: string; label: stri
 
 function GradeButtons({ onGrade }: { onGrade: (g: Grade) => void }) {
   return (
-    <div className="grades">
+    <>
+      <p className="ask">自分で言えましたか？ 押すと次へ進みます（「言えない」は明日また出ます）</p>
+      <div className="grades">
       <button onClick={() => onGrade('again')}>言えない</button>
       <button onClick={() => onGrade('hard')}>迷った</button>
       <button className="primary" onClick={() => onGrade('good')}>
         言えた
       </button>
-    </div>
+      </div>
+    </>
   );
 }
 
@@ -138,6 +170,11 @@ function Review({ phrase, label }: { phrase: Phrase; label: string }) {
   return (
     <>
       <div className="body">
+        <Todo>
+          {shown
+            ? '正しい言い方です。聞いて確かめたら、下の3つから選びます。'
+            : `下の日本語を、ヒンディー語で${settings.silent ? '心の中で' : '声に出して'}言います。そのあと「答え合わせ」を押します。`}
+        </Todo>
         <Prompt phrase={phrase} ja={phrase.ja} label={label} />
         {shown ? (
           <>
@@ -147,11 +184,7 @@ function Review({ phrase, label }: { phrase: Phrase; label: string }) {
             <PatternNote phrase={phrase} />
             <ReviewMark item={phrase} />
           </>
-        ) : (
-          <p className="instruction">
-            {settings.silent ? 'ヒンディー語で、心の中で言ってみてください' : 'ヒンディー語で、声に出してみてください'}
-          </p>
-        )}
+        ) : null}
       </div>
       <div className="actions">
         {shown ? (
@@ -178,32 +211,31 @@ function NewPhrase({ phrase }: { phrase: Phrase }) {
     if (voice === 'ready') void speak(model);
   }, [model, voice]);
 
+  const aloud = settings.silent ? '心の中で' : '声に出して';
+  const todo = {
+    listen: '新しい言葉を1つ覚えます。「▶ 聞く」を押して音を聞き、下の緑のボタンで次へ。',
+    mimic: `聞いた音をまねて、${aloud}2回言います。言えたら下の緑のボタンへ。`,
+    recall: shown
+      ? '正しい言い方です。聞いて確かめたら、下の3つから選びます。'
+      : `今度は見ないで、${aloud}言います。そのあと「答え合わせ」を押します。`,
+  }[stage];
+
   return (
     <>
       <div className="body">
+        <Todo>{todo}</Todo>
         <Prompt
           phrase={phrase}
           ja={phrase.ja}
-          label={`新しいフレーズ：${{ listen: '聞く', mimic: 'まねる', recall: '見ないで言う' }[stage]}`}
+          label={`新しいフレーズ：${{ listen: '1/3 聞く', mimic: '2/3 まねる', recall: '3/3 見ないで言う' }[stage]}`}
         />
-        {stage !== 'recall' || shown ? (
+        {(stage !== 'recall' || shown) && (
           <>
             <Hindi u={phrase} />
             <PlayButtons text={model} />
           </>
-        ) : (
-          <p className="instruction">
-            {settings.silent ? '見ないで、心の中で言ってください' : '見ないで、声に出して言ってください'}
-          </p>
         )}
-        {stage === 'mimic' && (
-          <>
-            <p className="instruction">
-              {settings.silent ? '音をまねて、心の中で2回' : '音をまねて、声に出して2回'}
-            </p>
-            <Recorder phraseId={phrase.id} model={model} />
-          </>
-        )}
+        {stage === 'mimic' && <Recorder phraseId={phrase.id} model={model} />}
         {shown && <PatternNote phrase={phrase} />}
         {stage !== 'recall' && <ReviewMark item={phrase} />}
       </div>
@@ -216,7 +248,7 @@ function NewPhrase({ phrase }: { phrase: Phrase }) {
               void speak(model);
             }}
           >
-            まねる
+            次へ：まねして言う
           </button>
         )}
         {stage === 'mimic' && (
@@ -227,7 +259,7 @@ function NewPhrase({ phrase }: { phrase: Phrase }) {
               setStage('recall');
             }}
           >
-            見ないで言う
+            次へ：見ないで言う
           </button>
         )}
         {stage === 'recall' &&
@@ -254,18 +286,21 @@ function Swap({ phrase, index }: { phrase: Phrase; index: number }) {
   return (
     <>
       <div className="body">
+        <Todo>
+          {shown
+            ? `正しい言い方を、まねてもう一度言います。言えたら「言い終えた」。`
+            : `覚えた文の一部を変えます。下の日本語をヒンディー語で${settings.silent ? '心の中で' : '声に出して'}言い、「答え合わせ」を押します。`}
+        </Todo>
         <Prompt phrase={phrase} ja={item.ja} label={`入れ替え ${index + 1}/3`} />
-        <p className="muted">元の形：{formOf(phrase, settings.gender).iast}</p>
-        {shown ? (
+        <p className="muted">
+          ヒント（覚えた文）：{formOf(phrase, settings.gender).iast}＝{phrase.ja}
+        </p>
+        {shown && (
           <>
             <Hindi u={item} />
             <PlayButtons text={model} />
             <ReviewMark item={phrase} />
           </>
-        ) : (
-          <p className="instruction">
-            {settings.silent ? '一部を入れ替えて、心の中で言ってください' : '一部を入れ替えて、声に出してください'}
-          </p>
         )}
       </div>
       <div className="actions">

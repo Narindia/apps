@@ -151,7 +151,12 @@ function Welcome({ onChoose }: { onChoose: (g: 'm' | 'f') => void }) {
     <main className="screen">
       <div className="body welcome">
         <h1>ひとこと ヒンディー</h1>
-        <p>1日5分。声に出して覚えます。</p>
+        <p>1日5分。インドでよく使う一言を、声に出して覚えます。</p>
+        <ol className="howto">
+          <li>日本語を見る</li>
+          <li>ヒンディー語を声に出す</li>
+          <li>下の緑のボタンで進む</li>
+        </ol>
         <p className="question">あなたが話すときの形はどちらですか？</p>
         <p className="muted">ヒンディー語は話し手の性別で動詞が変わります。あとで変更できます。</p>
       </div>

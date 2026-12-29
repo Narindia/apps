@@ -7,11 +7,11 @@ test('初回起動から2タップで声に出す場面に進み、1日の流れ
   await fakeVoices(page);
   const began = Date.now();
   await start(page);
-  await expect(page.getByText('新しいフレーズ：聞く')).toBeVisible();
-  await button(page, 'まねる').click();
-  await expect(page.getByText('声に出して2回')).toBeVisible();
+  await expect(page.getByText('新しいフレーズ：1/3 聞く')).toBeVisible();
+  await button(page, '次へ：まねして言う').click();
+  await expect(page.getByText('声に出して2回言います')).toBeVisible();
   expect(Date.now() - began).toBeLessThan(10_000);
-  await button(page, '見ないで言う').click();
+  await button(page, '次へ：見ないで言う').click();
   await expect(page.locator('.hindi')).toHaveCount(0);
   await button(page, '答え合わせ').click();
   await expect(page.locator('.hindi .iast')).toHaveText('dhīre bolie');
@@ -59,7 +59,7 @@ test('日付を進めると予定どおり復習が出る。午前3時が区切�
   await expect(page.getByText('復習 1/1')).toBeVisible();
   await button(page, '答え合わせ').click();
   await button(page, '言えた').click();
-  await expect(page.getByText('新しいフレーズ：聞く')).toBeVisible();
+  await expect(page.getByText('新しいフレーズ：1/3 聞く')).toBeVisible();
 });
 
 test('ヒンディー語の声がなくても行き止まりにならない', async ({ page }) => {
@@ -86,10 +86,10 @@ test('マイクを拒否しても先に進める', async ({ page }) => {
     navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('no', 'NotAllowedError'));
   });
   await start(page);
-  await button(page, 'まねる').click();
+  await button(page, '次へ：まねして言う').click();
   await button(page, '● 録音（任意）').click();
   await expect(page.getByText('マイクが使えません')).toBeVisible();
-  await button(page, '見ないで言う').click();
+  await button(page, '次へ：見ないで言う').click();
   await button(page, '答え合わせ').click();
   await button(page, '迷った').click();
   await expect(page.getByText('✓ 今日の分は完了')).toBeVisible();
@@ -98,7 +98,7 @@ test('マイクを拒否しても先に進める', async ({ page }) => {
 test('録音して聞き比べられ、直近10件だけ残る', async ({ page }) => {
   await fakeVoices(page);
   await start(page);
-  await button(page, 'まねる').click();
+  await button(page, '次へ：まねして言う').click();
   for (let i = 0; i < 11; i++) {
     await button(page, '● 録音（任意）').click();
     await page.waitForTimeout(150);
@@ -159,7 +159,7 @@ test('ヒンディー語の声がなくても、自分の録音は最後まで�
     };
   });
   await start(page);
-  await button(page, 'まねる').click();
+  await button(page, '次へ：まねして言う').click();
   await button(page, '● 録音（任意）').click();
   await page.waitForTimeout(500);
   await button(page, '■ 録音を止める').click();
@@ -178,4 +178,14 @@ test('聞き分けにも「変だと思う」がある', async ({ page }) => {
   await button(page, '変だと思う').click();
   await openRecords(page);
   await expect(page.getByText(/聞き分け：/)).toBeVisible();
+});
+
+test('何をすればいいかが画面に出て、使い方を開いて戻れる', async ({ page }) => {
+  await start(page);
+  await expect(page.locator('.todo')).toContainText('「▶ 聞く」を押して');
+  await expect(page.locator('.progress [aria-current]')).toHaveText('新しい');
+  await button(page, '？使い方').click();
+  await expect(page.getByRole('heading', { name: '使い方' })).toBeVisible();
+  await button(page, '練習に戻る').click();
+  await expect(page.getByText('新しいフレーズ：1/3 聞く')).toBeVisible();
 });

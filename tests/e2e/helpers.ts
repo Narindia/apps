@@ -46,8 +46,8 @@ export async function start(page: Page) {
 }
 
 export async function finishNewPhrase(page: Page) {
-  await button(page, 'まねる').click();
-  await button(page, '見ないで言う').click();
+  await button(page, '次へ：まねして言う').click();
+  await button(page, '次へ：見ないで言う').click();
   await button(page, '答え合わせ').click();
   await button(page, '言えた').click();
   await expect(page.getByText('✓ 今日の分は完了')).toBeVisible();
