@@ -1,0 +1,172 @@
+[
+  {
+    "id": "pal-phal",
+    "type": "aspiration",
+    "review_status": "ai_checked",
+    "a": {
+      "hi": "पल",
+      "iast": "pal",
+      "ja": "瞬間",
+      "en": "moment"
+    },
+    "b": {
+      "hi": "फल",
+      "iast": "phal",
+      "ja": "果物",
+      "en": "fruit"
+    }
+  },
+  {
+    "id": "dal-dal",
+    "type": "retroflex",
+    "review_status": "ai_checked",
+    "a": {
+      "hi": "दाल",
+      "iast": "dāl",
+      "ja": "豆",
+      "en": "lentils"
+    },
+    "b": {
+      "hi": "डाल",
+      "iast": "ḍāl",
+      "ja": "枝",
+      "en": "branch"
+    }
+  },
+  {
+    "id": "bat-bhat",
+    "type": "aspiration",
+    "review_status": "ai_checked",
+    "a": {
+      "hi": "बात",
+      "iast": "bāt",
+      "ja": "話",
+      "en": "talk"
+    },
+    "b": {
+      "hi": "भात",
+      "iast": "bhāt",
+      "ja": "ご飯",
+      "en": "cooked rice"
+    }
+  },
+  {
+    "id": "ata-ata",
+    "type": "retroflex",
+    "review_status": "ai_checked",
+    "a": {
+      "hi": "आता",
+      "iast": "ātā",
+      "ja": "来る",
+      "en": "comes"
+    },
+    "b": {
+      "hi": "आटा",
+      "iast": "āṭā",
+      "ja": "小麦粉",
+      "en": "flour"
+    }
+  },
+  {
+    "id": "kali-khali",
+    "type": "aspiration",
+    "review_status": "ai_checked",
+    "a": {
+      "hi": "काली",
+      "iast": "kālī",
+      "ja": "黒い",
+      "en": "black (fem.)"
+    },
+    "b": {
+      "hi": "खाली",
+      "iast": "khālī",
+      "ja": "空の",
+      "en": "empty"
+    }
+  },
+  {
+    "id": "dar-dar",
+    "type": "retroflex",
+    "review_status": "ai_checked",
+    "a": {
+      "hi": "दर",
+      "iast": "dar",
+      "ja": "料金の率",
+      "en": "rate"
+    },
+    "b": {
+      "hi": "डर",
+      "iast": "ḍar",
+      "ja": "恐れ",
+      "en": "fear"
+    }
+  },
+  {
+    "id": "tali-thali",
+    "type": "aspiration",
+    "review_status": "ai_checked",
+    "a": {
+      "hi": "ताली",
+      "iast": "tālī",
+      "ja": "拍手",
+      "en": "clap"
+    },
+    "b": {
+      "hi": "थाली",
+      "iast": "thālī",
+      "ja": "定食の大皿",
+      "en": "platter"
+    }
+  },
+  {
+    "id": "moti-moti",
+    "type": "retroflex",
+    "review_status": "ai_checked",
+    "a": {
+      "hi": "मोती",
+      "iast": "motī",
+      "ja": "真珠",
+      "en": "pearl"
+    },
+    "b": {
+      "hi": "मोटी",
+      "iast": "moṭī",
+      "ja": "太い",
+      "en": "thick / fat (fem.)"
+    }
+  },
+  {
+    "id": "dan-dhan",
+    "type": "aspiration",
+    "review_status": "ai_checked",
+    "a": {
+      "hi": "दान",
+      "iast": "dān",
+      "ja": "寄付",
+      "en": "donation"
+    },
+    "b": {
+      "hi": "धान",
+      "iast": "dhān",
+      "ja": "稲",
+      "en": "paddy"
+    }
+  },
+  {
+    "id": "gol-ghol",
+    "type": "aspiration",
+    "review_status": "ai_checked",
+    "a": {
+      "hi": "गोल",
+      "iast": "gol",
+      "ja": "丸い",
+      "en": "round"
+    },
+    "b": {
+      "hi": "घोल",
+      "iast": "ghol",
+      "ja": "溶かした液",
+      "en": "solution (liquid)"
+    }
+  }
+]

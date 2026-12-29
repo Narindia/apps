@@ -1,0 +1,1832 @@
+[
+  {
+    "id": "slow",
+    "hi": "धीरे बोलिए।",
+    "iast": "dhīre bolie",
+    "ja": "ゆっくり話してください",
+    "en": "Please speak slowly",
+    "speaker_forms": {
+      "m": {
+        "hi": "धीरे बोलिए।",
+        "iast": "dhīre bolie",
+        "kana": "ディーレー ボーリエー"
+      },
+      "f": {
+        "hi": "धीरे बोलिए।",
+        "iast": "dhīre bolie",
+        "kana": "ディーレー ボーリエー"
+      }
+    },
+    "scene": "trouble",
+    "priority": 1,
+    "swaps": [
+      {
+        "ja": "ゆっくり行ってください",
+        "en": "Please go slowly",
+        "hi": "धीरे चलिए।",
+        "iast": "dhīre calie",
+        "speaker_forms": {
+          "m": {
+            "hi": "धीरे चलिए।",
+            "iast": "dhīre calie",
+            "kana": "ディーレー チャリエー"
+          },
+          "f": {
+            "hi": "धीरे चलिए।",
+            "iast": "dhīre calie",
+            "kana": "ディーレー チャリエー"
+          }
+        }
+      },
+      {
+        "ja": "大きい声で話してください",
+        "en": "Please speak louder",
+        "hi": "ज़ोर से बोलिए।",
+        "iast": "zor se bolie",
+        "speaker_forms": {
+          "m": {
+            "hi": "ज़ोर से बोलिए।",
+            "iast": "zor se bolie",
+            "kana": "ゾール セ ボーリエー"
+          },
+          "f": {
+            "hi": "ज़ोर से बोलिए।",
+            "iast": "zor se bolie",
+            "kana": "ゾール セ ボーリエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "again",
+    "hi": "फिर से बोलिए।",
+    "iast": "phir se bolie",
+    "ja": "もう一度言ってください",
+    "en": "Please say that again",
+    "speaker_forms": {
+      "m": {
+        "hi": "फिर से बोलिए।",
+        "iast": "phir se bolie",
+        "kana": "フィル セ ボーリエー"
+      },
+      "f": {
+        "hi": "फिर से बोलिए।",
+        "iast": "phir se bolie",
+        "kana": "フィル セ ボーリエー"
+      }
+    },
+    "scene": "trouble",
+    "priority": 2,
+    "swaps": [
+      {
+        "ja": "もう一度見せてください",
+        "en": "Please show me again",
+        "hi": "फिर से दिखाइए।",
+        "iast": "phir se dikhāie",
+        "speaker_forms": {
+          "m": {
+            "hi": "फिर से दिखाइए।",
+            "iast": "phir se dikhāie",
+            "kana": "フィル セ ディカーイエー"
+          },
+          "f": {
+            "hi": "फिर से दिखाइए।",
+            "iast": "phir se dikhāie",
+            "kana": "フィル セ ディカーイエー"
+          }
+        }
+      },
+      {
+        "ja": "また来てください",
+        "en": "Please come again",
+        "hi": "फिर से आइए।",
+        "iast": "phir se āie",
+        "speaker_forms": {
+          "m": {
+            "hi": "फिर से आइए।",
+            "iast": "phir se āie",
+            "kana": "フィル セ アーイエー"
+          },
+          "f": {
+            "hi": "फिर से आइए।",
+            "iast": "phir se āie",
+            "kana": "フィル セ アーイエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "not-understood",
+    "hi": "मैं समझा नहीं।",
+    "iast": "maiṃ samjhā nahīṃ",
+    "ja": "わかりませんでした",
+    "en": "I didn't understand",
+    "speaker_forms": {
+      "m": {
+        "hi": "मैं समझा नहीं।",
+        "iast": "maiṃ samjhā nahīṃ",
+        "kana": "マェン サムジャー ナヒーン"
+      },
+      "f": {
+        "hi": "मैं समझी नहीं।",
+        "iast": "maiṃ samjhī nahīṃ",
+        "kana": "マェン サムジー ナヒーン"
+      }
+    },
+    "scene": "trouble",
+    "priority": 3,
+    "swaps": [
+      {
+        "ja": "聞こえませんでした",
+        "en": "I didn't hear",
+        "hi": "मैंने सुना नहीं।",
+        "iast": "maiṃne sunā nahīṃ",
+        "speaker_forms": {
+          "m": {
+            "hi": "मैंने सुना नहीं।",
+            "iast": "maiṃne sunā nahīṃ",
+            "kana": "マェンネ スナー ナヒーン"
+          },
+          "f": {
+            "hi": "मैंने सुना नहीं।",
+            "iast": "maiṃne sunā nahīṃ",
+            "kana": "マェンネ スナー ナヒーン"
+          }
+        }
+      },
+      {
+        "ja": "見ていません",
+        "en": "I didn't see it",
+        "hi": "मैंने देखा नहीं।",
+        "iast": "maiṃne dekhā nahīṃ",
+        "speaker_forms": {
+          "m": {
+            "hi": "मैंने देखा नहीं।",
+            "iast": "maiṃne dekhā nahīṃ",
+            "kana": "マェンネ デーカー ナヒーン"
+          },
+          "f": {
+            "hi": "मैंने देखा नहीं।",
+            "iast": "maiṃne dekhā nahīṃ",
+            "kana": "マェンネ デーカー ナヒーン"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": null,
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "no-hindi",
+    "hi": "मुझे हिंदी नहीं आती।",
+    "iast": "mujhe hindī nahīṃ ātī",
+    "ja": "ヒンディー語はできません",
+    "en": "I don't know Hindi",
+    "speaker_forms": {
+      "m": {
+        "hi": "मुझे हिंदी नहीं आती।",
+        "iast": "mujhe hindī nahīṃ ātī",
+        "kana": "ムジェー ヒンディー ナヒーン アーティー"
+      },
+      "f": {
+        "hi": "मुझे हिंदी नहीं आती।",
+        "iast": "mujhe hindī nahīṃ ātī",
+        "kana": "ムジェー ヒンディー ナヒーン アーティー"
+      }
+    },
+    "scene": "trouble",
+    "priority": 4,
+    "swaps": [
+      {
+        "ja": "ヒンディー語は少しできます",
+        "en": "I know a little Hindi",
+        "hi": "मुझे थोड़ी हिंदी आती है।",
+        "iast": "mujhe thoṛī hindī ātī hai",
+        "speaker_forms": {
+          "m": {
+            "hi": "मुझे थोड़ी हिंदी आती है।",
+            "iast": "mujhe thoṛī hindī ātī hai",
+            "kana": "ムジェー トーリー ヒンディー アーティー ハェ"
+          },
+          "f": {
+            "hi": "मुझे थोड़ी हिंदी आती है।",
+            "iast": "mujhe thoṛī hindī ātī hai",
+            "kana": "ムジェー トーリー ヒンディー アーティー ハェ"
+          }
+        }
+      },
+      {
+        "ja": "マラーティー語はできません",
+        "en": "I don't know Marathi",
+        "hi": "मुझे मराठी नहीं आती।",
+        "iast": "mujhe marāṭhī nahīṃ ātī",
+        "speaker_forms": {
+          "m": {
+            "hi": "मुझे मराठी नहीं आती।",
+            "iast": "mujhe marāṭhī nahīṃ ātī",
+            "kana": "ムジェー マラーティー ナヒーン アーティー"
+          },
+          "f": {
+            "hi": "मुझे मराठी नहीं आती।",
+            "iast": "mujhe marāṭhī nahīṃ ātī",
+            "kana": "ムジェー マラーティー ナヒーン アーティー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "मुझे は「私に」。\n「私は」ではなく「私には」の形で文を作ります。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "what-in-hindi",
+    "hi": "इसे हिंदी में क्या कहते हैं?",
+    "iast": "ise hindī meṃ kyā kahte haiṃ",
+    "ja": "これはヒンディー語で何と言いますか",
+    "en": "What is this called in Hindi?",
+    "speaker_forms": {
+      "m": {
+        "hi": "इसे हिंदी में क्या कहते हैं?",
+        "iast": "ise hindī meṃ kyā kahte haiṃ",
+        "kana": "イセー ヒンディー メン キャー ケヘテー ハェン"
+      },
+      "f": {
+        "hi": "इसे हिंदी में क्या कहते हैं?",
+        "iast": "ise hindī meṃ kyā kahte haiṃ",
+        "kana": "イセー ヒンディー メン キャー ケヘテー ハェン"
+      }
+    },
+    "scene": "trouble",
+    "priority": 5,
+    "swaps": [
+      {
+        "ja": "これは英語で何と言いますか",
+        "en": "What is this called in English?",
+        "hi": "इसे इंग्लिश में क्या कहते हैं?",
+        "iast": "ise iṅgliś meṃ kyā kahte haiṃ",
+        "speaker_forms": {
+          "m": {
+            "hi": "इसे इंग्लिश में क्या कहते हैं?",
+            "iast": "ise iṅgliś meṃ kyā kahte haiṃ",
+            "kana": "イセー イングリシュ メン キャー ケヘテー ハェン"
+          },
+          "f": {
+            "hi": "इसे इंग्लिश में क्या कहते हैं?",
+            "iast": "ise iṅgliś meṃ kyā kahte haiṃ",
+            "kana": "イセー イングリシュ メン キャー ケヘテー ハェン"
+          }
+        }
+      },
+      {
+        "ja": "あれはヒンディー語で何と言いますか",
+        "en": "What is that called in Hindi?",
+        "hi": "उसे हिंदी में क्या कहते हैं?",
+        "iast": "use hindī meṃ kyā kahte haiṃ",
+        "speaker_forms": {
+          "m": {
+            "hi": "उसे हिंदी में क्या कहते हैं?",
+            "iast": "use hindī meṃ kyā kahte haiṃ",
+            "kana": "ウセー ヒンディー メン キャー ケヘテー ハェン"
+          },
+          "f": {
+            "hi": "उसे हिंदी में क्या कहते हैं?",
+            "iast": "use hindī meṃ kyā kahte haiṃ",
+            "kana": "ウセー ヒンディー メン キャー ケヘテー ハェン"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": null,
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "namaste",
+    "hi": "नमस्ते जी।",
+    "iast": "namaste jī",
+    "ja": "こんにちは（ていねいに）",
+    "en": "Hello (polite)",
+    "speaker_forms": {
+      "m": {
+        "hi": "नमस्ते जी।",
+        "iast": "namaste jī",
+        "kana": "ナマステー ジー"
+      },
+      "f": {
+        "hi": "नमस्ते जी।",
+        "iast": "namaste jī",
+        "kana": "ナマステー ジー"
+      }
+    },
+    "scene": "greeting",
+    "priority": 6,
+    "swaps": [
+      {
+        "ja": "こんにちは（男性の目上の人に）",
+        "en": "Hello, sir",
+        "hi": "नमस्ते सर।",
+        "iast": "namaste sar",
+        "speaker_forms": {
+          "m": {
+            "hi": "नमस्ते सर।",
+            "iast": "namaste sar",
+            "kana": "ナマステー サル"
+          },
+          "f": {
+            "hi": "नमस्ते सर।",
+            "iast": "namaste sar",
+            "kana": "ナマステー サル"
+          }
+        }
+      },
+      {
+        "ja": "こんにちは（女性の目上の人に）",
+        "en": "Hello, madam",
+        "hi": "नमस्ते मैडम।",
+        "iast": "namaste maiḍam",
+        "speaker_forms": {
+          "m": {
+            "hi": "नमस्ते मैडम।",
+            "iast": "namaste maiḍam",
+            "kana": "ナマステー マェダム"
+          },
+          "f": {
+            "hi": "नमस्ते मैडम।",
+            "iast": "namaste maiḍam",
+            "kana": "ナマステー マェダム"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": null,
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "thanks",
+    "hi": "बहुत-बहुत शुक्रिया।",
+    "iast": "bahut-bahut śukriyā",
+    "ja": "本当にありがとうございます",
+    "en": "Thank you very much",
+    "speaker_forms": {
+      "m": {
+        "hi": "बहुत-बहुत शुक्रिया।",
+        "iast": "bahut-bahut śukriyā",
+        "kana": "バフット バフット シュクリヤー"
+      },
+      "f": {
+        "hi": "बहुत-बहुत शुक्रिया।",
+        "iast": "bahut-bahut śukriyā",
+        "kana": "バフット バフット シュクリヤー"
+      }
+    },
+    "scene": "greeting",
+    "priority": 7,
+    "swaps": [
+      {
+        "ja": "ありがとうございます（英語まじり）",
+        "en": "Thank you (with 'ji')",
+        "hi": "थैंक यू जी।",
+        "iast": "thaiṅk yū jī",
+        "speaker_forms": {
+          "m": {
+            "hi": "थैंक यू जी।",
+            "iast": "thaiṅk yū jī",
+            "kana": "テェーンク ユー ジー"
+          },
+          "f": {
+            "hi": "थैंक यू जी।",
+            "iast": "thaiṅk yū jī",
+            "kana": "テェーンク ユー ジー"
+          }
+        }
+      },
+      {
+        "ja": "お兄さん、ありがとう（運転手や店員に）",
+        "en": "Thanks, bhaiya (to a driver or shopkeeper)",
+        "hi": "शुक्रिया भैया।",
+        "iast": "śukriyā bhaiyā",
+        "speaker_forms": {
+          "m": {
+            "hi": "शुक्रिया भैया।",
+            "iast": "śukriyā bhaiyā",
+            "kana": "シュクリヤー バェヤー"
+          },
+          "f": {
+            "hi": "शुक्रिया भैया।",
+            "iast": "śukriyā bhaiyā",
+            "kana": "シュクリヤー バェヤー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": null,
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "no-problem",
+    "hi": "कोई बात नहीं।",
+    "iast": "koī bāt nahīṃ",
+    "ja": "大丈夫です（気にしないで）",
+    "en": "No problem / It's all right",
+    "speaker_forms": {
+      "m": {
+        "hi": "कोई बात नहीं।",
+        "iast": "koī bāt nahīṃ",
+        "kana": "コーイー バート ナヒーン"
+      },
+      "f": {
+        "hi": "कोई बात नहीं।",
+        "iast": "koī bāt nahīṃ",
+        "kana": "コーイー バート ナヒーン"
+      }
+    },
+    "scene": "greeting",
+    "priority": 8,
+    "swaps": [
+      {
+        "ja": "問題ありません",
+        "en": "No trouble at all",
+        "hi": "कोई दिक्कत नहीं।",
+        "iast": "koī dikkat nahīṃ",
+        "speaker_forms": {
+          "m": {
+            "hi": "कोई दिक्कत नहीं।",
+            "iast": "koī dikkat nahīṃ",
+            "kana": "コーイー ディッカト ナヒーン"
+          },
+          "f": {
+            "hi": "कोई दिक्कत नहीं।",
+            "iast": "koī dikkat nahīṃ",
+            "kana": "コーイー ディッカト ナヒーン"
+          }
+        }
+      },
+      {
+        "ja": "急ぎません",
+        "en": "There's no hurry",
+        "hi": "कोई जल्दी नहीं।",
+        "iast": "koī jaldī nahīṃ",
+        "speaker_forms": {
+          "m": {
+            "hi": "कोई जल्दी नहीं।",
+            "iast": "koī jaldī nahīṃ",
+            "kana": "コーイー ジャルディー ナヒーン"
+          },
+          "f": {
+            "hi": "कोई जल्दी नहीं।",
+            "iast": "koī jaldī nahīṃ",
+            "kana": "コーイー ジャルディー ナヒーン"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": null,
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "how-are-you",
+    "hi": "आप कैसे हैं?",
+    "iast": "āp kaise haiṃ",
+    "ja": "お元気ですか（男性に）",
+    "en": "How are you? (to a man)",
+    "speaker_forms": {
+      "m": {
+        "hi": "आप कैसे हैं?",
+        "iast": "āp kaise haiṃ",
+        "kana": "アープ カェセー ハェン"
+      },
+      "f": {
+        "hi": "आप कैसे हैं?",
+        "iast": "āp kaise haiṃ",
+        "kana": "アープ カェセー ハェン"
+      }
+    },
+    "scene": "greeting",
+    "priority": 9,
+    "swaps": [
+      {
+        "ja": "お元気ですか（女性に）",
+        "en": "How are you? (to a woman)",
+        "hi": "आप कैसी हैं?",
+        "iast": "āp kaisī haiṃ",
+        "speaker_forms": {
+          "m": {
+            "hi": "आप कैसी हैं?",
+            "iast": "āp kaisī haiṃ",
+            "kana": "アープ カェシー ハェン"
+          },
+          "f": {
+            "hi": "आप कैसी हैं?",
+            "iast": "āp kaisī haiṃ",
+            "kana": "アープ カェシー ハェン"
+          }
+        }
+      },
+      {
+        "ja": "ご家族の皆さんはお元気ですか",
+        "en": "How is everyone at home?",
+        "hi": "घर पर सब कैसे हैं?",
+        "iast": "ghar par sab kaise haiṃ",
+        "speaker_forms": {
+          "m": {
+            "hi": "घर पर सब कैसे हैं?",
+            "iast": "ghar par sab kaise haiṃ",
+            "kana": "ガル パル サブ カェセー ハェン"
+          },
+          "f": {
+            "hi": "घर पर सब कैसे हैं?",
+            "iast": "ghar par sab kaise haiṃ",
+            "kana": "ガル パル サブ カェセー ハェン"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": null,
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "i-am-fine",
+    "hi": "मैं ठीक हूँ।",
+    "iast": "maiṃ ṭhīk hūṃ",
+    "ja": "元気です",
+    "en": "I'm fine",
+    "speaker_forms": {
+      "m": {
+        "hi": "मैं ठीक हूँ।",
+        "iast": "maiṃ ṭhīk hūṃ",
+        "kana": "マェン ティーク フーン"
+      },
+      "f": {
+        "hi": "मैं ठीक हूँ।",
+        "iast": "maiṃ ṭhīk hūṃ",
+        "kana": "マェン ティーク フーン"
+      }
+    },
+    "scene": "greeting",
+    "priority": 10,
+    "swaps": [
+      {
+        "ja": "準備できています",
+        "en": "I'm ready",
+        "hi": "मैं तैयार हूँ।",
+        "iast": "maiṃ taiyār hūṃ",
+        "speaker_forms": {
+          "m": {
+            "hi": "मैं तैयार हूँ।",
+            "iast": "maiṃ taiyār hūṃ",
+            "kana": "マェン タェヤール フーン"
+          },
+          "f": {
+            "hi": "मैं तैयार हूँ।",
+            "iast": "maiṃ taiyār hūṃ",
+            "kana": "マェン タェヤール フーン"
+          }
+        }
+      },
+      {
+        "ja": "今行きます",
+        "en": "I'm coming right now",
+        "hi": "मैं अभी आता हूँ।",
+        "iast": "maiṃ abhī ātā hūṃ",
+        "speaker_forms": {
+          "m": {
+            "hi": "मैं अभी आता हूँ।",
+            "iast": "maiṃ abhī ātā hūṃ",
+            "kana": "マェン アビー アーター フーン"
+          },
+          "f": {
+            "hi": "मैं अभी आती हूँ।",
+            "iast": "maiṃ abhī ātī hūṃ",
+            "kana": "マェン アビー アーティー フーン"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": null,
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "see-you",
+    "hi": "फिर मिलेंगे।",
+    "iast": "phir milenge",
+    "ja": "また会いましょう",
+    "en": "See you again",
+    "speaker_forms": {
+      "m": {
+        "hi": "फिर मिलेंगे।",
+        "iast": "phir milenge",
+        "kana": "フィル ミレーンゲー"
+      },
+      "f": {
+        "hi": "फिर मिलेंगे।",
+        "iast": "phir milenge",
+        "kana": "フィル ミレーンゲー"
+      }
+    },
+    "scene": "greeting",
+    "priority": 11,
+    "swaps": [
+      {
+        "ja": "また明日",
+        "en": "See you tomorrow",
+        "hi": "कल मिलेंगे।",
+        "iast": "kal milenge",
+        "speaker_forms": {
+          "m": {
+            "hi": "कल मिलेंगे।",
+            "iast": "kal milenge",
+            "kana": "カル ミレーンゲー"
+          },
+          "f": {
+            "hi": "कल मिलेंगे।",
+            "iast": "kal milenge",
+            "kana": "カル ミレーンゲー"
+          }
+        }
+      },
+      {
+        "ja": "7時に会いましょう",
+        "en": "Let's meet at seven",
+        "hi": "सात बजे मिलेंगे।",
+        "iast": "sāt baje milenge",
+        "speaker_forms": {
+          "m": {
+            "hi": "सात बजे मिलेंगे।",
+            "iast": "sāt baje milenge",
+            "kana": "サート バジェー ミレーンゲー"
+          },
+          "f": {
+            "hi": "सात बजे मिलेंगे।",
+            "iast": "sāt baje milenge",
+            "kana": "サート バジェー ミレーンゲー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": null,
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "stop-here",
+    "hi": "यहाँ रोकिए।",
+    "iast": "yahāṃ rokie",
+    "ja": "ここで止めてください",
+    "en": "Please stop here",
+    "speaker_forms": {
+      "m": {
+        "hi": "यहाँ रोकिए।",
+        "iast": "yahāṃ rokie",
+        "kana": "ヤハーン ローキエー"
+      },
+      "f": {
+        "hi": "यहाँ रोकिए।",
+        "iast": "yahāṃ rokie",
+        "kana": "ヤハーン ローキエー"
+      }
+    },
+    "scene": "car",
+    "priority": 12,
+    "swaps": [
+      {
+        "ja": "あそこで止めてください",
+        "en": "Please stop over there",
+        "hi": "वहाँ रोकिए।",
+        "iast": "vahāṃ rokie",
+        "speaker_forms": {
+          "m": {
+            "hi": "वहाँ रोकिए।",
+            "iast": "vahāṃ rokie",
+            "kana": "ヴァハーン ローキエー"
+          },
+          "f": {
+            "hi": "वहाँ रोकिए।",
+            "iast": "vahāṃ rokie",
+            "kana": "ヴァハーン ローキエー"
+          }
+        }
+      },
+      {
+        "ja": "門のところで止めてください",
+        "en": "Please stop at the gate",
+        "hi": "गेट पर रोकिए।",
+        "iast": "geṭ par rokie",
+        "speaker_forms": {
+          "m": {
+            "hi": "गेट पर रोकिए।",
+            "iast": "geṭ par rokie",
+            "kana": "ゲート パル ローキエー"
+          },
+          "f": {
+            "hi": "गेट पर रोकिए।",
+            "iast": "geṭ par rokie",
+            "kana": "ゲート パル ローキエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "go-straight",
+    "hi": "सीधे चलिए।",
+    "iast": "sīdhe calie",
+    "ja": "まっすぐ行ってください",
+    "en": "Please go straight",
+    "speaker_forms": {
+      "m": {
+        "hi": "सीधे चलिए।",
+        "iast": "sīdhe calie",
+        "kana": "スィーデー チャリエー"
+      },
+      "f": {
+        "hi": "सीधे चलिए।",
+        "iast": "sīdhe calie",
+        "kana": "スィーデー チャリエー"
+      }
+    },
+    "scene": "car",
+    "priority": 13,
+    "swaps": [
+      {
+        "ja": "もう少し先へ行ってください",
+        "en": "Please go a little further",
+        "hi": "थोड़ा आगे चलिए।",
+        "iast": "thoṛā āge calie",
+        "speaker_forms": {
+          "m": {
+            "hi": "थोड़ा आगे चलिए।",
+            "iast": "thoṛā āge calie",
+            "kana": "トーラー アーゲー チャリエー"
+          },
+          "f": {
+            "hi": "थोड़ा आगे चलिए।",
+            "iast": "thoṛā āge calie",
+            "kana": "トーラー アーゲー チャリエー"
+          }
+        }
+      },
+      {
+        "ja": "戻ってください",
+        "en": "Please go back",
+        "hi": "वापस चलिए।",
+        "iast": "vāpas calie",
+        "speaker_forms": {
+          "m": {
+            "hi": "वापस चलिए।",
+            "iast": "vāpas calie",
+            "kana": "ヴァーパス チャリエー"
+          },
+          "f": {
+            "hi": "वापस चलिए।",
+            "iast": "vāpas calie",
+            "kana": "ヴァーパス チャリエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "turn-left",
+    "hi": "बाएँ मुड़िए।",
+    "iast": "bāeṃ muṛie",
+    "ja": "左に曲がってください",
+    "en": "Please turn left",
+    "speaker_forms": {
+      "m": {
+        "hi": "बाएँ मुड़िए।",
+        "iast": "bāeṃ muṛie",
+        "kana": "バーエーン ムリエー"
+      },
+      "f": {
+        "hi": "बाएँ मुड़िए।",
+        "iast": "bāeṃ muṛie",
+        "kana": "バーエーン ムリエー"
+      }
+    },
+    "scene": "car",
+    "priority": 14,
+    "swaps": [
+      {
+        "ja": "右に曲がってください",
+        "en": "Please turn right",
+        "hi": "दाएँ मुड़िए।",
+        "iast": "dāeṃ muṛie",
+        "speaker_forms": {
+          "m": {
+            "hi": "दाएँ मुड़िए।",
+            "iast": "dāeṃ muṛie",
+            "kana": "ダーエーン ムリエー"
+          },
+          "f": {
+            "hi": "दाएँ मुड़िए।",
+            "iast": "dāeṃ muṛie",
+            "kana": "ダーエーン ムリエー"
+          }
+        }
+      },
+      {
+        "ja": "ここから曲がってください",
+        "en": "Please turn from here",
+        "hi": "यहाँ से मुड़िए।",
+        "iast": "yahāṃ se muṛie",
+        "speaker_forms": {
+          "m": {
+            "hi": "यहाँ से मुड़िए।",
+            "iast": "yahāṃ se muṛie",
+            "kana": "ヤハーン セ ムリエー"
+          },
+          "f": {
+            "hi": "यहाँ से मुड़िए।",
+            "iast": "yahāṃ se muṛie",
+            "kana": "ヤハーン セ ムリエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "wait-two",
+    "hi": "दो मिनट रुकिए।",
+    "iast": "do minaṭ rukie",
+    "ja": "2分待ってください",
+    "en": "Please wait two minutes",
+    "speaker_forms": {
+      "m": {
+        "hi": "दो मिनट रुकिए।",
+        "iast": "do minaṭ rukie",
+        "kana": "ドー ミナト ルキエー"
+      },
+      "f": {
+        "hi": "दो मिनट रुकिए।",
+        "iast": "do minaṭ rukie",
+        "kana": "ドー ミナト ルキエー"
+      }
+    },
+    "scene": "car",
+    "priority": 15,
+    "swaps": [
+      {
+        "ja": "5分待ってください",
+        "en": "Please wait five minutes",
+        "hi": "पाँच मिनट रुकिए।",
+        "iast": "pāṃc minaṭ rukie",
+        "speaker_forms": {
+          "m": {
+            "hi": "पाँच मिनट रुकिए।",
+            "iast": "pāṃc minaṭ rukie",
+            "kana": "パーンチ ミナト ルキエー"
+          },
+          "f": {
+            "hi": "पाँच मिनट रुकिए।",
+            "iast": "pāṃc minaṭ rukie",
+            "kana": "パーンチ ミナト ルキエー"
+          }
+        }
+      },
+      {
+        "ja": "10分待ってください",
+        "en": "Please wait ten minutes",
+        "hi": "दस मिनट रुकिए।",
+        "iast": "das minaṭ rukie",
+        "speaker_forms": {
+          "m": {
+            "hi": "दस मिनट रुकिए।",
+            "iast": "das minaṭ rukie",
+            "kana": "ダス ミナト ルキエー"
+          },
+          "f": {
+            "hi": "दस मिनट रुकिए।",
+            "iast": "das minaṭ rukie",
+            "kana": "ダス ミナト ルキエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "go-home",
+    "hi": "मुझे घर जाना है।",
+    "iast": "mujhe ghar jānā hai",
+    "ja": "家に帰らないといけません",
+    "en": "I need to go home",
+    "speaker_forms": {
+      "m": {
+        "hi": "मुझे घर जाना है।",
+        "iast": "mujhe ghar jānā hai",
+        "kana": "ムジェー ガル ジャーナー ハェ"
+      },
+      "f": {
+        "hi": "मुझे घर जाना है।",
+        "iast": "mujhe ghar jānā hai",
+        "kana": "ムジェー ガル ジャーナー ハェ"
+      }
+    },
+    "scene": "car",
+    "priority": 16,
+    "swaps": [
+      {
+        "ja": "会社に行かないといけません",
+        "en": "I need to go to the office",
+        "hi": "मुझे ऑफ़िस जाना है।",
+        "iast": "mujhe ôfis jānā hai",
+        "speaker_forms": {
+          "m": {
+            "hi": "मुझे ऑफ़िस जाना है।",
+            "iast": "mujhe ôfis jānā hai",
+            "kana": "ムジェー オーフィス ジャーナー ハェ"
+          },
+          "f": {
+            "hi": "मुझे ऑफ़िस जाना है।",
+            "iast": "mujhe ôfis jānā hai",
+            "kana": "ムジェー オーフィス ジャーナー ハェ"
+          }
+        }
+      },
+      {
+        "ja": "市場に行かないといけません",
+        "en": "I need to go to the market",
+        "hi": "मुझे मार्केट जाना है।",
+        "iast": "mujhe mārkeṭ jānā hai",
+        "speaker_forms": {
+          "m": {
+            "hi": "मुझे मार्केट जाना है।",
+            "iast": "mujhe mārkeṭ jānā hai",
+            "kana": "ムジェー マールケート ジャーナー ハェ"
+          },
+          "f": {
+            "hi": "मुझे मार्केट जाना है।",
+            "iast": "mujhe mārkeṭ jānā hai",
+            "kana": "ムジェー マールケート ジャーナー ハェ"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "मुझे は「私に」。\n「私は」ではなく「私には」の形で文を作ります。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "ac-on",
+    "hi": "एसी चला दीजिए।",
+    "iast": "esī calā dījie",
+    "ja": "エアコンをつけてください",
+    "en": "Please turn on the AC",
+    "speaker_forms": {
+      "m": {
+        "hi": "एसी चला दीजिए।",
+        "iast": "esī calā dījie",
+        "kana": "エースィー チャラー ディージエー"
+      },
+      "f": {
+        "hi": "एसी चला दीजिए।",
+        "iast": "esī calā dījie",
+        "kana": "エースィー チャラー ディージエー"
+      }
+    },
+    "scene": "car",
+    "priority": 17,
+    "swaps": [
+      {
+        "ja": "エアコンを消してください",
+        "en": "Please turn off the AC",
+        "hi": "एसी बंद कर दीजिए।",
+        "iast": "esī band kar dījie",
+        "speaker_forms": {
+          "m": {
+            "hi": "एसी बंद कर दीजिए।",
+            "iast": "esī band kar dījie",
+            "kana": "エースィー バンド カル ディージエー"
+          },
+          "f": {
+            "hi": "एसी बंद कर दीजिए।",
+            "iast": "esī band kar dījie",
+            "kana": "エースィー バンド カル ディージエー"
+          }
+        }
+      },
+      {
+        "ja": "エアコンを弱くしてください",
+        "en": "Please turn the AC down",
+        "hi": "एसी कम कर दीजिए।",
+        "iast": "esī kam kar dījie",
+        "speaker_forms": {
+          "m": {
+            "hi": "एसी कम कर दीजिए।",
+            "iast": "esī kam kar dījie",
+            "kana": "エースィー カム カル ディージエー"
+          },
+          "f": {
+            "hi": "एसी कम कर दीजिए।",
+            "iast": "esī kam kar dījie",
+            "kana": "エースィー カム カル ディージエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": null,
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "come-gate",
+    "hi": "गेट पर आइए।",
+    "iast": "geṭ par āie",
+    "ja": "門のところに来てください",
+    "en": "Please come to the gate",
+    "speaker_forms": {
+      "m": {
+        "hi": "गेट पर आइए।",
+        "iast": "geṭ par āie",
+        "kana": "ゲート パル アーイエー"
+      },
+      "f": {
+        "hi": "गेट पर आइए।",
+        "iast": "geṭ par āie",
+        "kana": "ゲート パル アーイエー"
+      }
+    },
+    "scene": "car",
+    "priority": 18,
+    "swaps": [
+      {
+        "ja": "1番ゲートに来てください",
+        "en": "Please come to gate number one",
+        "hi": "गेट नंबर एक पर आइए।",
+        "iast": "geṭ nambar ek par āie",
+        "speaker_forms": {
+          "m": {
+            "hi": "गेट नंबर एक पर आइए।",
+            "iast": "geṭ nambar ek par āie",
+            "kana": "ゲート ナンバル エーク パル アーイエー"
+          },
+          "f": {
+            "hi": "गेट नंबर एक पर आइए।",
+            "iast": "geṭ nambar ek par āie",
+            "kana": "ゲート ナンバル エーク パル アーイエー"
+          }
+        }
+      },
+      {
+        "ja": "6時に来てください",
+        "en": "Please come at six",
+        "hi": "छह बजे आइए।",
+        "iast": "chah baje āie",
+        "speaker_forms": {
+          "m": {
+            "hi": "छह बजे आइए।",
+            "iast": "chah baje āie",
+            "kana": "チェ バジェー アーイエー"
+          },
+          "f": {
+            "hi": "छह बजे आइए।",
+            "iast": "chah baje āie",
+            "kana": "チェ バジェー アーイエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "how-much",
+    "hi": "यह कितने का है?",
+    "iast": "yah kitne kā hai",
+    "ja": "これはいくらですか",
+    "en": "How much is this?",
+    "speaker_forms": {
+      "m": {
+        "hi": "यह कितने का है?",
+        "iast": "yah kitne kā hai",
+        "kana": "イェ キトネー カー ハェ"
+      },
+      "f": {
+        "hi": "यह कितने का है?",
+        "iast": "yah kitne kā hai",
+        "kana": "イェ キトネー カー ハェ"
+      }
+    },
+    "scene": "shopping",
+    "priority": 19,
+    "swaps": [
+      {
+        "ja": "あれはいくらですか",
+        "en": "How much is that?",
+        "hi": "वह कितने का है?",
+        "iast": "vah kitne kā hai",
+        "speaker_forms": {
+          "m": {
+            "hi": "वह कितने का है?",
+            "iast": "vah kitne kā hai",
+            "kana": "ヴォ キトネー カー ハェ"
+          },
+          "f": {
+            "hi": "वह कितने का है?",
+            "iast": "vah kitne kā hai",
+            "kana": "ヴォ キトネー カー ハェ"
+          }
+        }
+      },
+      {
+        "ja": "これらはいくらですか",
+        "en": "How much are these?",
+        "hi": "ये कितने के हैं?",
+        "iast": "ye kitne ke haiṃ",
+        "speaker_forms": {
+          "m": {
+            "hi": "ये कितने के हैं?",
+            "iast": "ye kitne ke haiṃ",
+            "kana": "イェー キトネー ケー ハェン"
+          },
+          "f": {
+            "hi": "ये कितने के हैं?",
+            "iast": "ye kitne ke haiṃ",
+            "kana": "イェー キトネー ケー ハェン"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": null,
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "discount",
+    "hi": "थोड़ा कम कीजिए।",
+    "iast": "thoṛā kam kījie",
+    "ja": "少し安くしてください",
+    "en": "Please reduce the price a little",
+    "speaker_forms": {
+      "m": {
+        "hi": "थोड़ा कम कीजिए।",
+        "iast": "thoṛā kam kījie",
+        "kana": "トーラー カム キージエー"
+      },
+      "f": {
+        "hi": "थोड़ा कम कीजिए।",
+        "iast": "thoṛā kam kījie",
+        "kana": "トーラー カム キージエー"
+      }
+    },
+    "scene": "shopping",
+    "priority": 20,
+    "swaps": [
+      {
+        "ja": "20ルピー安くしてください",
+        "en": "Please take off twenty rupees",
+        "hi": "बीस रुपये कम कीजिए।",
+        "iast": "bīs rupaye kam kījie",
+        "speaker_forms": {
+          "m": {
+            "hi": "बीस रुपये कम कीजिए।",
+            "iast": "bīs rupaye kam kījie",
+            "kana": "ビース ルパイェー カム キージエー"
+          },
+          "f": {
+            "hi": "बीस रुपये कम कीजिए।",
+            "iast": "bīs rupaye kam kījie",
+            "kana": "ビース ルパイェー カム キージエー"
+          }
+        }
+      },
+      {
+        "ja": "値段を下げてください",
+        "en": "Please lower the price",
+        "hi": "दाम कम कीजिए।",
+        "iast": "dām kam kījie",
+        "speaker_forms": {
+          "m": {
+            "hi": "दाम कम कीजिए।",
+            "iast": "dām kam kījie",
+            "kana": "ダーム カム キージエー"
+          },
+          "f": {
+            "hi": "दाम कम कीजिए।",
+            "iast": "dām kam kījie",
+            "kana": "ダーム カム キージエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": null,
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "need-water",
+    "hi": "मुझे पानी चाहिए।",
+    "iast": "mujhe pānī cāhie",
+    "ja": "水がほしいです",
+    "en": "I'd like some water",
+    "speaker_forms": {
+      "m": {
+        "hi": "मुझे पानी चाहिए।",
+        "iast": "mujhe pānī cāhie",
+        "kana": "ムジェー パーニー チャーヒエー"
+      },
+      "f": {
+        "hi": "मुझे पानी चाहिए।",
+        "iast": "mujhe pānī cāhie",
+        "kana": "ムジェー パーニー チャーヒエー"
+      }
+    },
+    "scene": "order",
+    "priority": 21,
+    "swaps": [
+      {
+        "ja": "お茶がほしいです",
+        "en": "I'd like some tea",
+        "hi": "मुझे चाय चाहिए।",
+        "iast": "mujhe cāy cāhie",
+        "speaker_forms": {
+          "m": {
+            "hi": "मुझे चाय चाहिए।",
+            "iast": "mujhe cāy cāhie",
+            "kana": "ムジェー チャーイ チャーヒエー"
+          },
+          "f": {
+            "hi": "मुझे चाय चाहिए।",
+            "iast": "mujhe cāy cāhie",
+            "kana": "ムジェー チャーイ チャーヒエー"
+          }
+        }
+      },
+      {
+        "ja": "会計をお願いします（伝票がほしい）",
+        "en": "I need the bill",
+        "hi": "मुझे बिल चाहिए।",
+        "iast": "mujhe bil cāhie",
+        "speaker_forms": {
+          "m": {
+            "hi": "मुझे बिल चाहिए।",
+            "iast": "mujhe bil cāhie",
+            "kana": "ムジェー ビル チャーヒエー"
+          },
+          "f": {
+            "hi": "मुझे बिल चाहिए।",
+            "iast": "mujhe bil cāhie",
+            "kana": "ムジェー ビル チャーヒエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "मुझे は「私に」。\n「私は」ではなく「私には」の形で文を作ります。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "bill",
+    "hi": "बिल दीजिए।",
+    "iast": "bil dījie",
+    "ja": "お会計をください",
+    "en": "The bill, please",
+    "speaker_forms": {
+      "m": {
+        "hi": "बिल दीजिए।",
+        "iast": "bil dījie",
+        "kana": "ビル ディージエー"
+      },
+      "f": {
+        "hi": "बिल दीजिए।",
+        "iast": "bil dījie",
+        "kana": "ビル ディージエー"
+      }
+    },
+    "scene": "order",
+    "priority": 22,
+    "swaps": [
+      {
+        "ja": "水をください",
+        "en": "Water, please",
+        "hi": "पानी दीजिए।",
+        "iast": "pānī dījie",
+        "speaker_forms": {
+          "m": {
+            "hi": "पानी दीजिए।",
+            "iast": "pānī dījie",
+            "kana": "パーニー ディージエー"
+          },
+          "f": {
+            "hi": "पानी दीजिए।",
+            "iast": "pānī dījie",
+            "kana": "パーニー ディージエー"
+          }
+        }
+      },
+      {
+        "ja": "ロティを3枚ください",
+        "en": "Three rotis, please",
+        "hi": "तीन रोटी दीजिए।",
+        "iast": "tīn roṭī dījie",
+        "speaker_forms": {
+          "m": {
+            "hi": "तीन रोटी दीजिए।",
+            "iast": "tīn roṭī dījie",
+            "kana": "ティーン ローティー ディージエー"
+          },
+          "f": {
+            "hi": "तीन रोटी दीजिए।",
+            "iast": "tīn roṭī dījie",
+            "kana": "ティーン ローティー ディージエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "दीजिए は「ください」。\nほしい物や金額を前に置いて頼めます。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "upi",
+    "hi": "यूपीआई चलता है?",
+    "iast": "yūpīāī caltā hai",
+    "ja": "UPI（スマホ決済）は使えますか",
+    "en": "Do you accept UPI?",
+    "speaker_forms": {
+      "m": {
+        "hi": "यूपीआई चलता है?",
+        "iast": "yūpīāī caltā hai",
+        "kana": "ユーピーアーイー チャルター ハェ"
+      },
+      "f": {
+        "hi": "यूपीआई चलता है?",
+        "iast": "yūpīāī caltā hai",
+        "kana": "ユーピーアーイー チャルター ハェ"
+      }
+    },
+    "scene": "shopping",
+    "priority": 23,
+    "swaps": [
+      {
+        "ja": "カードは使えますか",
+        "en": "Do you accept cards?",
+        "hi": "कार्ड चलता है?",
+        "iast": "kārḍ caltā hai",
+        "speaker_forms": {
+          "m": {
+            "hi": "कार्ड चलता है?",
+            "iast": "kārḍ caltā hai",
+            "kana": "カールド チャルター ハェ"
+          },
+          "f": {
+            "hi": "कार्ड चलता है?",
+            "iast": "kārḍ caltā hai",
+            "kana": "カールド チャルター ハェ"
+          }
+        }
+      },
+      {
+        "ja": "500ルピー札は使えますか",
+        "en": "Is a 500-rupee note OK?",
+        "hi": "पाँच सौ का नोट चलेगा?",
+        "iast": "pāṃc sau kā noṭ calegā",
+        "speaker_forms": {
+          "m": {
+            "hi": "पाँच सौ का नोट चलेगा?",
+            "iast": "pāṃc sau kā noṭ calegā",
+            "kana": "パーンチ サォ カー ノート チャレーガー"
+          },
+          "f": {
+            "hi": "पाँच सौ का नोट चलेगा?",
+            "iast": "pāṃc sau kā noṭ calegā",
+            "kana": "パーンチ サォ カー ノート チャレーガー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": null,
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "this-one",
+    "hi": "यह वाला दीजिए।",
+    "iast": "yah vālā dījie",
+    "ja": "これをください",
+    "en": "This one, please",
+    "speaker_forms": {
+      "m": {
+        "hi": "यह वाला दीजिए।",
+        "iast": "yah vālā dījie",
+        "kana": "イェ ワーラー ディージエー"
+      },
+      "f": {
+        "hi": "यह वाला दीजिए।",
+        "iast": "yah vālā dījie",
+        "kana": "イェ ワーラー ディージエー"
+      }
+    },
+    "scene": "shopping",
+    "priority": 24,
+    "swaps": [
+      {
+        "ja": "あれをください",
+        "en": "That one, please",
+        "hi": "वह वाला दीजिए।",
+        "iast": "vah vālā dījie",
+        "speaker_forms": {
+          "m": {
+            "hi": "वह वाला दीजिए।",
+            "iast": "vah vālā dījie",
+            "kana": "ヴォ ワーラー ディージエー"
+          },
+          "f": {
+            "hi": "वह वाला दीजिए।",
+            "iast": "vah vālā dījie",
+            "kana": "ヴォ ワーラー ディージエー"
+          }
+        }
+      },
+      {
+        "ja": "サモサを4つください",
+        "en": "Four samosas, please",
+        "hi": "चार समोसे दीजिए।",
+        "iast": "cār samose dījie",
+        "speaker_forms": {
+          "m": {
+            "hi": "चार समोसे दीजिए।",
+            "iast": "cār samose dījie",
+            "kana": "チャール サモーセー ディージエー"
+          },
+          "f": {
+            "hi": "चार समोसे दीजिए।",
+            "iast": "cār samose dījie",
+            "kana": "チャール サモーセー ディージエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "दीजिए は「ください」。\nほしい物や金額を前に置いて頼めます。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "worth-100",
+    "hi": "सौ रुपये का दीजिए।",
+    "iast": "sau rupaye kā dījie",
+    "ja": "100ルピー分ください",
+    "en": "A hundred rupees' worth, please",
+    "speaker_forms": {
+      "m": {
+        "hi": "सौ रुपये का दीजिए।",
+        "iast": "sau rupaye kā dījie",
+        "kana": "サォ ルパイェー カー ディージエー"
+      },
+      "f": {
+        "hi": "सौ रुपये का दीजिए।",
+        "iast": "sau rupaye kā dījie",
+        "kana": "サォ ルパイェー カー ディージエー"
+      }
+    },
+    "scene": "shopping",
+    "priority": 25,
+    "swaps": [
+      {
+        "ja": "50ルピー分ください",
+        "en": "Fifty rupees' worth, please",
+        "hi": "पचास रुपये का दीजिए।",
+        "iast": "pacās rupaye kā dījie",
+        "speaker_forms": {
+          "m": {
+            "hi": "पचास रुपये का दीजिए।",
+            "iast": "pacās rupaye kā dījie",
+            "kana": "パチャース ルパイェー カー ディージエー"
+          },
+          "f": {
+            "hi": "पचास रुपये का दीजिए।",
+            "iast": "pacās rupaye kā dījie",
+            "kana": "パチャース ルパイェー カー ディージエー"
+          }
+        }
+      },
+      {
+        "ja": "200ルピー分ください",
+        "en": "Two hundred rupees' worth, please",
+        "hi": "दो सौ रुपये का दीजिए।",
+        "iast": "do sau rupaye kā dījie",
+        "speaker_forms": {
+          "m": {
+            "hi": "दो सौ रुपये का दीजिए।",
+            "iast": "do sau rupaye kā dījie",
+            "kana": "ドー サォ ルパイェー カー ディージエー"
+          },
+          "f": {
+            "hi": "दो सौ रुपये का दीजिए।",
+            "iast": "do sau rupaye kā dījie",
+            "kana": "ドー サォ ルパイェー カー ディージエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "दीजिए は「ください」。\nほしい物や金額を前に置いて頼めます。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "no-bag",
+    "hi": "मुझे बैग नहीं चाहिए।",
+    "iast": "mujhe baig nahīṃ cāhie",
+    "ja": "袋はいりません",
+    "en": "I don't need a bag",
+    "speaker_forms": {
+      "m": {
+        "hi": "मुझे बैग नहीं चाहिए।",
+        "iast": "mujhe baig nahīṃ cāhie",
+        "kana": "ムジェー バェーグ ナヒーン チャーヒエー"
+      },
+      "f": {
+        "hi": "मुझे बैग नहीं चाहिए।",
+        "iast": "mujhe baig nahīṃ cāhie",
+        "kana": "ムジェー バェーグ ナヒーン チャーヒエー"
+      }
+    },
+    "scene": "shopping",
+    "priority": 26,
+    "swaps": [
+      {
+        "ja": "砂糖はいりません",
+        "en": "I don't want sugar",
+        "hi": "मुझे चीनी नहीं चाहिए।",
+        "iast": "mujhe cīnī nahīṃ cāhie",
+        "speaker_forms": {
+          "m": {
+            "hi": "मुझे चीनी नहीं चाहिए।",
+            "iast": "mujhe cīnī nahīṃ cāhie",
+            "kana": "ムジェー チーニー ナヒーン チャーヒエー"
+          },
+          "f": {
+            "hi": "मुझे चीनी नहीं चाहिए।",
+            "iast": "mujhe cīnī nahīṃ cāhie",
+            "kana": "ムジェー チーニー ナヒーン チャーヒエー"
+          }
+        }
+      },
+      {
+        "ja": "氷はいりません",
+        "en": "I don't want ice",
+        "hi": "मुझे बर्फ़ नहीं चाहिए।",
+        "iast": "mujhe barf nahīṃ cāhie",
+        "speaker_forms": {
+          "m": {
+            "hi": "मुझे बर्फ़ नहीं चाहिए।",
+            "iast": "mujhe barf nahīṃ cāhie",
+            "kana": "ムジェー バルフ ナヒーン チャーヒエー"
+          },
+          "f": {
+            "hi": "मुझे बर्फ़ नहीं चाहिए।",
+            "iast": "mujhe barf nahīṃ cāhie",
+            "kana": "ムジェー バルフ ナヒーン チャーヒエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "मुझे は「私に」。\n「私は」ではなく「私には」の形で文を作ります。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "less-chili",
+    "hi": "मिर्च कम डालिए।",
+    "iast": "mirc kam ḍālie",
+    "ja": "辛さは控えめにしてください",
+    "en": "Less chilli, please",
+    "speaker_forms": {
+      "m": {
+        "hi": "मिर्च कम डालिए।",
+        "iast": "mirc kam ḍālie",
+        "kana": "ミルチ カム ダーリエー"
+      },
+      "f": {
+        "hi": "मिर्च कम डालिए।",
+        "iast": "mirc kam ḍālie",
+        "kana": "ミルチ カム ダーリエー"
+      }
+    },
+    "scene": "order",
+    "priority": 27,
+    "swaps": [
+      {
+        "ja": "砂糖は控えめにしてください",
+        "en": "Less sugar, please",
+        "hi": "चीनी कम डालिए।",
+        "iast": "cīnī kam ḍālie",
+        "speaker_forms": {
+          "m": {
+            "hi": "चीनी कम डालिए।",
+            "iast": "cīnī kam ḍālie",
+            "kana": "チーニー カム ダーリエー"
+          },
+          "f": {
+            "hi": "चीनी कम डालिए।",
+            "iast": "cīnī kam ḍālie",
+            "kana": "チーニー カム ダーリエー"
+          }
+        }
+      },
+      {
+        "ja": "油は控えめにしてください",
+        "en": "Less oil, please",
+        "hi": "तेल कम डालिए।",
+        "iast": "tel kam ḍālie",
+        "speaker_forms": {
+          "m": {
+            "hi": "तेल कम डालिए।",
+            "iast": "tel kam ḍālie",
+            "kana": "テール カム ダーリエー"
+          },
+          "f": {
+            "hi": "तेल कम डालिए।",
+            "iast": "tel kam ḍālie",
+            "kana": "テール カム ダーリエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "come-tomorrow",
+    "hi": "कल नौ बजे आइए।",
+    "iast": "kal nau baje āie",
+    "ja": "明日9時に来てください",
+    "en": "Please come at nine tomorrow",
+    "speaker_forms": {
+      "m": {
+        "hi": "कल नौ बजे आइए।",
+        "iast": "kal nau baje āie",
+        "kana": "カル ナォ バジェー アーイエー"
+      },
+      "f": {
+        "hi": "कल नौ बजे आइए।",
+        "iast": "kal nau baje āie",
+        "kana": "カル ナォ バジェー アーイエー"
+      }
+    },
+    "scene": "time",
+    "priority": 28,
+    "swaps": [
+      {
+        "ja": "明日8時に来てください",
+        "en": "Please come at eight tomorrow",
+        "hi": "कल आठ बजे आइए।",
+        "iast": "kal āṭh baje āie",
+        "speaker_forms": {
+          "m": {
+            "hi": "कल आठ बजे आइए।",
+            "iast": "kal āṭh baje āie",
+            "kana": "カル アート バジェー アーイエー"
+          },
+          "f": {
+            "hi": "कल आठ बजे आइए।",
+            "iast": "kal āṭh baje āie",
+            "kana": "カル アート バジェー アーイエー"
+          }
+        }
+      },
+      {
+        "ja": "今日の夕方に来てください",
+        "en": "Please come this evening",
+        "hi": "आज शाम को आइए।",
+        "iast": "āj śām ko āie",
+        "speaker_forms": {
+          "m": {
+            "hi": "आज शाम को आइए।",
+            "iast": "āj śām ko āie",
+            "kana": "アージ シャーム コー アーイエー"
+          },
+          "f": {
+            "hi": "आज शाम को आइए।",
+            "iast": "āj śām ko āie",
+            "kana": "アージ シャーム コー アーイエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "leave-outside",
+    "hi": "बाहर रख दीजिए।",
+    "iast": "bāhar rakh dījie",
+    "ja": "外に置いておいてください",
+    "en": "Please leave it outside",
+    "speaker_forms": {
+      "m": {
+        "hi": "बाहर रख दीजिए।",
+        "iast": "bāhar rakh dījie",
+        "kana": "バーハル ラク ディージエー"
+      },
+      "f": {
+        "hi": "बाहर रख दीजिए।",
+        "iast": "bāhar rakh dījie",
+        "kana": "バーハル ラク ディージエー"
+      }
+    },
+    "scene": "home",
+    "priority": 29,
+    "swaps": [
+      {
+        "ja": "門のところに置いてください",
+        "en": "Please leave it at the gate",
+        "hi": "गेट पर रख दीजिए।",
+        "iast": "geṭ par rakh dījie",
+        "speaker_forms": {
+          "m": {
+            "hi": "गेट पर रख दीजिए।",
+            "iast": "geṭ par rakh dījie",
+            "kana": "ゲート パル ラク ディージエー"
+          },
+          "f": {
+            "hi": "गेट पर रख दीजिए।",
+            "iast": "geṭ par rakh dījie",
+            "kana": "ゲート パル ラク ディージエー"
+          }
+        }
+      },
+      {
+        "ja": "ここに置いてください",
+        "en": "Please put it here",
+        "hi": "यहाँ रख दीजिए।",
+        "iast": "yahāṃ rakh dījie",
+        "speaker_forms": {
+          "m": {
+            "hi": "यहाँ रख दीजिए।",
+            "iast": "yahāṃ rakh dījie",
+            "kana": "ヤハーン ラク ディージエー"
+          },
+          "f": {
+            "hi": "यहाँ रख दीजिए।",
+            "iast": "yahāṃ rakh dījie",
+            "kana": "ヤハーン ラク ディージエー"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": null,
+    "review_status": "ai_checked"
+  },
+  {
+    "id": "broken",
+    "hi": "यह खराब है।",
+    "iast": "yah kharāb hai",
+    "ja": "これは壊れています",
+    "en": "This is broken",
+    "speaker_forms": {
+      "m": {
+        "hi": "यह खराब है।",
+        "iast": "yah kharāb hai",
+        "kana": "イェ カラーブ ハェ"
+      },
+      "f": {
+        "hi": "यह खराब है।",
+        "iast": "yah kharāb hai",
+        "kana": "イェ カラーブ ハェ"
+      }
+    },
+    "scene": "home",
+    "priority": 30,
+    "swaps": [
+      {
+        "ja": "エアコンが壊れています",
+        "en": "The AC is broken",
+        "hi": "एसी खराब है।",
+        "iast": "esī kharāb hai",
+        "speaker_forms": {
+          "m": {
+            "hi": "एसी खराब है।",
+            "iast": "esī kharāb hai",
+            "kana": "エースィー カラーブ ハェ"
+          },
+          "f": {
+            "hi": "एसी खराब है।",
+            "iast": "esī kharāb hai",
+            "kana": "エースィー カラーブ ハェ"
+          }
+        }
+      },
+      {
+        "ja": "扇風機が壊れています",
+        "en": "The fan is broken",
+        "hi": "पंखा खराब है।",
+        "iast": "paṅkhā kharāb hai",
+        "speaker_forms": {
+          "m": {
+            "hi": "पंखा खराब है।",
+            "iast": "paṅkhā kharāb hai",
+            "kana": "パンカー カラーブ ハェ"
+          },
+          "f": {
+            "hi": "पंखा खराब है।",
+            "iast": "paṅkhā kharāb hai",
+            "kana": "パンカー カラーブ ハェ"
+          }
+        }
+      }
+    ],
+    "pattern_note_ja": null,
+    "review_status": "ai_checked"
+  }
+]

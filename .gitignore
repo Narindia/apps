@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+screenshots/
+review/
+*.tsbuildinfo
+# 学習記録の書き出しファイルと録音は公開リポジトリに入れない
+hindi-record*.json
+*.webm
+*.m4a
