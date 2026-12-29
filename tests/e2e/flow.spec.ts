@@ -24,6 +24,10 @@ test('初回起動から2タップで声に出す場面に進み、1日の流れ
   await expect(page.locator('.total')).toHaveText('通算 1 日目');
   await expect(page.getByText('今日 声に出した回数 4 回（累計 4 回）')).toBeVisible();
   await expect(page.getByText('覚え始めたフレーズが 0 → 1 になりました')).toBeVisible();
+  // 終わったあとでも、移動中に耳だけモードを使える。
+  await page.reload();
+  await button(page, '🎧 耳だけ').click();
+  await expect(button(page, '再生する')).toBeEnabled();
 });
 
 test('1枚だけで閉じても保存され、達成扱いになり、続きから再開できる', async ({ page, context }) => {
@@ -73,7 +77,8 @@ test('ヒンディー語の声がなくても行き止まりにならない', as
   await expect(page.locator('.total')).toBeVisible();
   await button(page, '記録・設定').click();
   await button(page, '今日').click();
-  await button(page, '🎧 耳だけ').count();
+  await button(page, '🎧 耳だけ').click();
+  await expect(button(page, '再生する')).toBeDisabled();
 });
 
 test('マイクを拒否しても先に進める', async ({ page }) => {
@@ -143,4 +148,34 @@ test('会話練習の文をコピーできる', async ({ page, context }) => {
   const text = await page.evaluate(() => navigator.clipboard.readText());
   expect(text).toContain('私が覚えたフレーズ：धीरे बोलिए।');
   expect(text).toContain('私の動詞は男性形が正しい');
+});
+
+test('ヒンディー語の声がなくても、自分の録音は最後まで再生される', async ({ page }) => {
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      if (!this.muted) this.addEventListener('ended', () => Object.assign(window, { heard: true }));
+      return play.call(this);
+    };
+  });
+  await start(page);
+  await button(page, 'まねる').click();
+  await button(page, '● 録音（任意）').click();
+  await page.waitForTimeout(500);
+  await button(page, '■ 録音を止める').click();
+  await button(page, '▶ 模範→自分').click();
+  await page.waitForFunction(() => (window as unknown as { heard?: boolean }).heard);
+});
+
+test('聞き分けにも「変だと思う」がある', async ({ page }) => {
+  await fakeVoices(page);
+  await start(page);
+  await finishNewPhrase(page);
+  for (let i = 0; i < 3; i++) {
+    await button(page, '答え合わせ').click();
+    await button(page, '言い終えた').click();
+  }
+  await button(page, '変だと思う').click();
+  await openRecords(page);
+  await expect(page.getByText(/聞き分け：/)).toBeVisible();
 });

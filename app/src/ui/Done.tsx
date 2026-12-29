@@ -5,7 +5,7 @@ import { ConversationCopy, ExportReminder, WeeklyPhrase } from './Extras';
 import { useStore } from './store';
 
 /** その日の終わりの画面。タップなしで読める1画面。 */
-export function Done({ onContinue }: { onContinue?: () => void }) {
+export function Done({ onContinue, onListen }: { onContinue?: () => void; onListen: () => void }) {
   const { events, today, add } = useStore();
   const stats = computeStats(events, today);
   const milestone = pendingMilestone(events, stats, today);
@@ -39,11 +39,12 @@ export function Done({ onContinue }: { onContinue?: () => void }) {
         </details>
         <ExportReminder />
       </div>
-      {onContinue && (
-        <div className="actions">
-          <button onClick={onContinue}>もう少し続ける</button>
+      <div className="actions">
+        <div className="row tight">
+          <button onClick={onListen}>🎧 耳だけ</button>
+          {onContinue && <button onClick={onContinue}>もう少し続ける</button>}
         </div>
-      )}
+      </div>
     </>
   );
 }

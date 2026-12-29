@@ -55,6 +55,7 @@ button.recording { background: var(--warn); }
 button.link { background: none; border: none; text-decoration: underline; color: var(--accent); padding: 8px; }
 .row { display: flex; gap: 10px; margin: 8px 0; flex-wrap: wrap; }
 .row > button { flex: 1; }
+.row.tight { margin: 0; }
 
 .tabs { display: flex; padding: env(safe-area-inset-top) 12px 0; border-bottom: 1px solid var(--line); }
 .tabs button { flex: 1; border: none; border-radius: 0; background: none; color: var(--muted); border-bottom: 3px solid transparent; }

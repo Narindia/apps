@@ -3,7 +3,7 @@ import { canRecord, preparePlayer, startRecording, type ActiveRecording } from '
 import { RATE_NORMAL, RATE_SLOW, speak, stopSpeaking } from '../audio/speech';
 import { phrases } from '../core/content';
 import { cardStates } from '../core/schedule';
-import type { Phrase, Utterance } from '../core/types';
+import type { Phrase, ReviewStatus, Utterance } from '../core/types';
 import { addRecording, latestRecording, type Recording } from '../data/db';
 import { useStore } from './store';
 
@@ -139,14 +139,15 @@ export function Recorder({ phraseId, model }: { phraseId: string; model: string 
 }
 
 /** 人の確認が済んでいない教材の印と報告ボタン。 */
-export function ReviewMark({ phrase }: { phrase: Phrase }) {
+export function ReviewMark({ item }: { item: { id: string; review_status: ReviewStatus } }) {
   const { events, add } = useStore();
-  if (phrase.review_status === 'native_checked') return null;
-  const flagged = events.some((e) => e.type === 'flag' && e.phraseId === phrase.id);
+  if (item.review_status === 'native_checked') return null;
+  // flag の phraseId には聞き分けの組のIDも入る。
+  const flagged = events.some((e) => e.type === 'flag' && e.phraseId === item.id);
   return (
     <div className="mark">
-      <span>{phrase.review_status === 'draft' ? '◇ 未確認' : '◇ AI確認のみ'}</span>
-      <button className="link" disabled={flagged} onClick={() => add({ type: 'flag', phraseId: phrase.id })}>
+      <span>{item.review_status === 'draft' ? '◇ 未確認' : '◇ AI確認のみ'}</span>
+      <button className="link" disabled={flagged} onClick={() => add({ type: 'flag', phraseId: item.id })}>
         {flagged ? '記録しました' : '変だと思う'}
       </button>
     </div>

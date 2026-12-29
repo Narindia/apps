@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { phraseById, phrases } from '../core/content';
+import { phraseById, phrases, soundPairs } from '../core/content';
 import { addDays, weekStart } from '../core/day';
 import { exportSchema, parseExport, type ExportFile, type Settings } from '../core/events';
 import { PHRASE_GOAL, computeStats, studyDays, type Stats } from '../core/stats';
@@ -51,20 +51,47 @@ export function Records() {
           <section className="card">
             <h2>「変だと思う」の記録</h2>
             <ul>
-              {flagged.map((id) => (
-                <li key={id}>
-                  <span lang="hi" className="deva">
-                    {phraseById.get(id)?.hi ?? id}
-                  </span>{' '}
-                  {phraseById.get(id)?.ja}
-                </li>
-              ))}
+              {flagged.map((id) => {
+                const phrase = phraseById.get(id);
+                const pair = soundPairs.find((p) => p.id === id);
+                return (
+                  <li key={id}>
+                    <span lang="hi" className="deva">
+                      {phrase?.hi ?? (pair ? `${pair.a.hi} / ${pair.b.hi}` : id)}
+                    </span>{' '}
+                    {phrase?.ja ?? (pair && `聞き分け：${pair.a.ja} / ${pair.b.ja}`)}
+                  </li>
+                );
+              })}
             </ul>
           </section>
         )}
       </div>
     </main>
   );
+}
+
+/**
+ * 共有シートで渡せたら true。AndroidのChromeは canShare が true でもJSONの共有を拒むことがあるので、
+ * 利用者が取り消した場合以外の失敗はダウンロードに回す。
+ */
+async function share(file: File): Promise<boolean> {
+  if (!navigator.canShare?.({ files: [file] })) return false;
+  try {
+    await navigator.share({ files: [file] });
+    return true;
+  } catch (error) {
+    if ((error as Error).name === 'AbortError') throw error;
+    return false;
+  }
+}
+
+function download(file: File) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = file.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
 }
 
 export function formatDuration(ms: number) {
@@ -186,15 +213,7 @@ function DataSection() {
     const file = new File([JSON.stringify(data)], name, { type: 'application/json' });
     try {
       // ホーム画面に追加したiPhoneではダウンロードしにくいので、共有シートを使う。
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file] });
-      } else {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(file);
-        a.download = name;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-      }
+      if (!(await share(file))) download(file);
       markExported(now);
       setMessage('書き出しました。');
     } catch (error) {

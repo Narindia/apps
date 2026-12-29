@@ -110,3 +110,16 @@ test('以前からのページは同じ場所に残る', async ({ page }) => {
   await page.goto('http://localhost:4173/india-trip-prep.html');
   await expect(page).toHaveTitle('インド出張準備チェックリスト');
 });
+
+test('共有シートが拒否されたらダウンロードで書き出す', async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.canShare = () => true;
+    navigator.share = () => Promise.reject(new DOMException('no', 'NotAllowedError'));
+  });
+  await start(page);
+  await openRecords(page);
+  const download = page.waitForEvent('download');
+  await button(page, '書き出す').click();
+  expect((await download).suggestedFilename()).toMatch(/^hindi-record-.*\.json$/);
+  await expect(page.getByText('書き出しました。')).toBeVisible();
+});

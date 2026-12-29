@@ -5,6 +5,7 @@ import { soundPairs } from '../core/content';
 import type { SoundQuestion } from '../core/plan';
 import type { SoundWord } from '../core/types';
 import { deleteVoice, getVoice, putVoice } from '../data/db';
+import { ReviewMark } from './common';
 import { useStore } from './store';
 
 type Voice = { data: ArrayBuffer; mime: string } | null;
@@ -37,7 +38,10 @@ export function Sound({ question, position, total }: { question: SoundQuestion; 
     };
   }, [pair.id]);
 
-  const playable = voice !== 'none' || Boolean(voices[target]);
+  // 片方だけだと声の違いで答えが分かるので、登録した声は2語そろってから使う。
+  const useRegistered = Boolean(voices.a && voices.b);
+  const registered = useRegistered ? voices[target] : null;
+  const playable = voice !== 'none' || useRegistered;
   const correct = chosen === target;
   // 画面を進めるまで記録しない（答えの確認中に次の問題へ切り替わらないように）。
   const answer = () => add({ type: 'sound', pairId: pair.id, correct });
@@ -57,14 +61,14 @@ export function Sound({ question, position, total }: { question: SoundQuestion; 
           <button
             className="soft big"
             onClick={() =>
-              play(voices[target], pair[target].hi, () => setError('再生できませんでした。もう一度押してください。'))
+              play(registered, pair[target].hi, () => setError('再生できませんでした。もう一度押してください。'))
             }
           >
-            ▶ 音を聞く{voices[target] ? '（登録した声）' : ''}
+            ▶ 音を聞く{registered ? '（登録した声）' : ''}
           </button>
         ) : (
           <p className="notice">
-            ヒンディー語の声がないため、この問題は出せません。知り合いの声を下で登録するか、とばしてください。
+            ヒンディー語の声がないため、この問題は出せません。知り合いの声を下で2語とも登録するか、とばしてください。
           </p>
         )}
         {error && <p className="notice">{error}</p>}
@@ -87,9 +91,10 @@ export function Sound({ question, position, total }: { question: SoundQuestion; 
             {correct ? '聞き分けられました' : '聞き比べてみてください'}
           </p>
         )}
+        <ReviewMark item={pair} />
         <details>
           <summary>知り合いの声を登録する</summary>
-          <p className="muted">ヒンディー語を話す人に読んでもらいます。声はこの端末にだけ保存します。</p>
+          <p className="muted">ヒンディー語を話す人に読んでもらいます。声はこの端末にだけ保存し、2語そろうと端末の声の代わりに使います。</p>
           {(['a', 'b'] as const).map((key) => (
             <Register
               key={key}

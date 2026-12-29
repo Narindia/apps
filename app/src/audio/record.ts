@@ -44,7 +44,10 @@ export function preparePlayer(data: ArrayBuffer, mime: string) {
   const audio = new Audio(url);
   audio.muted = true;
   audio.play().then(
-    () => audio.pause(),
+    // 解決が本番の再生より後になることがある。その場合は止めない。
+    () => {
+      if (audio.muted) audio.pause();
+    },
     () => {},
   );
   return async () => {

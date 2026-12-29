@@ -35,6 +35,11 @@ export function Today() {
 
   if (listening) return <Listen onClose={() => setListening(false)} />;
 
+  const listen = () => {
+    stopSpeaking();
+    setListening(true);
+  };
+
   const showDone = finished || step.kind === 'done';
 
   return (
@@ -45,7 +50,7 @@ export function Today() {
       }}
     >
       {showDone ? (
-        <Done onContinue={step.kind === 'done' ? undefined : () => setFinished(false)} />
+        <Done onListen={listen} onContinue={step.kind === 'done' ? undefined : () => setFinished(false)} />
       ) : (
         <>
           <header className="toolbar">
@@ -56,13 +61,7 @@ export function Today() {
             >
               {settings.silent ? '✓ ' : ''}心の中で言う
             </button>
-            <button
-              className="chip"
-              onClick={() => {
-                stopSpeaking();
-                setListening(true);
-              }}
-            >
+            <button className="chip" onClick={listen}>
               🎧 耳だけ
             </button>
           </header>
@@ -146,7 +145,7 @@ function Review({ phrase, label }: { phrase: Phrase; label: string }) {
             <PlayButtons text={model} />
             <Recorder phraseId={phrase.id} model={model} />
             <PatternNote phrase={phrase} />
-            <ReviewMark phrase={phrase} />
+            <ReviewMark item={phrase} />
           </>
         ) : (
           <p className="instruction">
@@ -206,7 +205,7 @@ function NewPhrase({ phrase }: { phrase: Phrase }) {
           </>
         )}
         {shown && <PatternNote phrase={phrase} />}
-        {stage !== 'recall' && <ReviewMark phrase={phrase} />}
+        {stage !== 'recall' && <ReviewMark item={phrase} />}
       </div>
       <div className="actions">
         {stage === 'listen' && (
@@ -261,7 +260,7 @@ function Swap({ phrase, index }: { phrase: Phrase; index: number }) {
           <>
             <Hindi u={item} />
             <PlayButtons text={model} />
-            <ReviewMark phrase={phrase} />
+            <ReviewMark item={phrase} />
           </>
         ) : (
           <p className="instruction">
