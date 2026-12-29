@@ -1,4 +1,4 @@
-// dist/ をそのまま配信する（GitHub Pagesと同じ配置でe2eを走らせる）。
+// dist/ をそのまま配信する（公開時と同じ /hindi/ の下でe2eを走らせる）。
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';

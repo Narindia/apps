@@ -1,21 +1,22 @@
 name: GitHub Pages に公開
 
+# このリポジトリのPagesは gh-pages ブランチから配信していて、ほかのアプリも同じブランチにある。
+# そのため gh-pages の hindi/ だけを入れ替え、ほかのファイルには触れない。
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-hindi
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -29,15 +30,23 @@ jobs:
         env:
           CHROME_PATH: /usr/bin/google-chrome
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/checkout@v7
         with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v5
+          ref: gh-pages
+          path: site
+      - name: gh-pages の hindi/ を更新
+        working-directory: site
+        run: |
+          rm -rf hindi
+          cp -r ../dist/hindi hindi
+          git add -A hindi
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish hindi app from ${GITHUB_SHA}"
+          git pull --rebase origin gh-pages
+          git push origin HEAD:gh-pages
+      - name: Pages の再ビルドを依頼
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}

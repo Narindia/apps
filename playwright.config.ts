@@ -18,7 +18,7 @@ export default defineConfig({
     },
   },
   webServer: {
-    // 公開時と同じ /hindi/ の下で配信する。
+    // 公開時と同じく /hindi/ の下で配信する。
     command: 'npm run build && node scripts/serve.mjs',
     url: 'http://localhost:4173/hindi/',
     reuseExistingServer: false,

@@ -104,13 +104,6 @@ test('機内モードで開けて、外部への通信がない', async ({ page,
   expect(external).toEqual([]);
 });
 
-test('以前からのページは同じ場所に残る', async ({ page }) => {
-  await page.goto('http://localhost:4173/');
-  await expect(page).toHaveTitle('Life Goal Tracker');
-  await page.goto('http://localhost:4173/india-trip-prep.html');
-  await expect(page).toHaveTitle('インド出張準備チェックリスト');
-});
-
 test('共有シートが拒否されたらダウンロードで書き出す', async ({ page }) => {
   await page.addInitScript(() => {
     navigator.canShare = () => true;
