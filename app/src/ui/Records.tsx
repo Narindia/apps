@@ -5,6 +5,7 @@ import { exportSchema, parseExport, type ExportFile, type Settings } from '../co
 import { PHRASE_GOAL, computeStats, studyDays, type Stats } from '../core/stats';
 import { replaceAll } from '../data/db';
 import { ConversationCopy, ExportReminder, WeeklyPhrase } from './Extras';
+import { Roadmap } from './Overview';
 import { useStore } from './store';
 
 export function Records() {
@@ -14,6 +15,7 @@ export function Records() {
   return (
     <main className="screen">
       <div className="body records">
+        <Roadmap stats={stats} />
         <Numbers stats={stats} />
         <Calendar stats={stats} />
         <section className="card">

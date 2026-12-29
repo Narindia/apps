@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { phrases } from '../core/content';
 import { computeStats, pendingMilestone, todaysChange } from '../core/stats';
-import { ConversationCopy, ExportReminder, WeeklyPhrase } from './Extras';
+import { ExportReminder, WeeklyPhrase } from './Extras';
+import { NextGoal, tomorrowText } from './Overview';
 import { useStore } from './store';
 
 /** その日の終わりの画面。タップなしで読める1画面。 */
@@ -21,9 +22,7 @@ export function Done({ onContinue, onListen }: { onContinue?: () => void; onList
   return (
     <>
       <div className="body done">
-        <p className="muted">
-          {onContinue ? '今日の分は保存しました。' : '今日はこれで終わりです。また明日開いてください。'}
-        </p>
+        <p className="muted">{onContinue ? '今日はここまで（記録ずみ）' : '今日は全部終わりです'}</p>
         <p className="total">
           通算 <strong>{stats.totalDays}</strong> 日目
         </p>
@@ -34,12 +33,10 @@ export function Done({ onContinue, onListen }: { onContinue?: () => void; onList
           今日 声に出した回数 {stats.utterancesToday} 回（累計 {stats.utterancesTotal} 回）
         </p>
         <p className="change">{todaysChange(events, today)}</p>
+        <NextGoal stats={stats} />
+        <p>{tomorrowText(events, today)}</p>
         {milestone && <p className="milestone">{milestone.message}</p>}
         <WeeklyPhrase phrases={phrases} />
-        <details>
-          <summary>時間がある日に：AIと会話練習</summary>
-          <ConversationCopy />
-        </details>
         <ExportReminder />
       </div>
       <div className="actions">

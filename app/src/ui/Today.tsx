@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { speak, stopSpeaking } from '../audio/speech';
 import { phraseById, phrases, sceneById, soundPairs } from '../core/content';
-import { nextStep, planToday, swapItems, type Plan, type Step } from '../core/plan';
+import { SWAP_COUNT, nextStep, planToday, swapItems, type Plan, type Step } from '../core/plan';
 import type { Grade, Phrase } from '../core/types';
 import { Done } from './Done';
 import { Hindi, PatternNote, PlayButtons, Recorder, ReviewMark, formOf } from './common';
 import { Help, Todo } from './Help';
+import { Start, minutesLeft } from './Overview';
 import { Listen } from './Listen';
 import { Sound } from './Sound';
 import { useStore } from './store';
 
 export function Today() {
-  const { events, settings, today, add, setSettings } = useStore();
+  const { events, today, add } = useStore();
   const [listening, setListening] = useState(false);
   const [finished, setFinished] = useState(false);
   const [help, setHelp] = useState(false);
+  const [begun, setBegun] = useState(false);
   const [session] = useState(() => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
   const started = useRef(false);
   const hidden = useRef(0);
@@ -43,6 +45,7 @@ export function Today() {
   };
 
   const showDone = finished || step.kind === 'done';
+  const touched = events.some((e) => e.day === today && ['review', 'new', 'swap', 'sound'].includes(e.type));
 
   return (
     <main
@@ -55,32 +58,19 @@ export function Today() {
         <Help onClose={() => setHelp(false)} />
       ) : showDone ? (
         <Done onListen={listen} onContinue={step.kind === 'done' ? undefined : () => setFinished(false)} />
+      ) : !begun && !touched ? (
+        <Start plan={plan} onStart={() => setBegun(true)} onListen={listen} onHelp={() => setHelp(true)} />
       ) : (
         <>
-          <header className="toolbar">
-            <button className="chip" onClick={() => setHelp(true)}>
-              ？使い方
-            </button>
-            <button
-              className="chip"
-              aria-pressed={settings.silent}
-              onClick={() => setSettings({ silent: !settings.silent })}
-            >
-              {settings.silent ? '✓ ' : ''}心の中で言う
-            </button>
-            <button className="chip" onClick={listen}>
-              🎧 耳だけ
-            </button>
-          </header>
+          <Progress plan={plan} step={step} onHelp={() => setHelp(true)} />
           {achieved && (
             <div className="achieved" role="status">
-              <span>✓ 今日の分は完了</span>
+              <span>今日の記録はつきました。いつでもやめられます。</span>
               <button className="link" onClick={() => setFinished(true)}>
-                今日は終わる
+                やめる
               </button>
             </div>
           )}
-          <Progress plan={plan} step={step} />
           <StepCard key={stepKey(step)} step={step} />
         </>
       )}
@@ -88,24 +78,38 @@ export function Today() {
   );
 }
 
-/** 今日の4つのうち、どこにいるか。 */
-function Progress({ plan, step }: { plan: Plan; step: Step }) {
-  const parts = [
-    ...(plan.reviews.length ? [['review', '復習']] : []),
-    ...(plan.newPhrase ? [['new', '新しい']] : []),
-    ['swap', '入れ替え'],
-    ['sound', '聞き分け'],
-  ] as [Step['kind'], string][];
-  const now = parts.findIndex(([kind]) => kind === step.kind);
+/** 今どこにいるか：何番目か、残り時間、それぞれの件数。 */
+function Progress({ plan, step, onHelp }: { plan: Plan; step: Step; onHelp: () => void }) {
+  const count = (done: number, total: number) => `${Math.min(done + 1, total)}/${total}`;
+  const parts: { kind: Step['kind']; name: string; done: number; total: number }[] = [
+    { kind: 'review', name: '復習', done: plan.reviews.filter((r) => r.done).length, total: plan.reviews.length },
+    { kind: 'new', name: '新しい', done: plan.newPhrase?.done ? 1 : 0, total: plan.newPhrase ? 1 : 0 },
+    { kind: 'swap', name: '入れ替え', done: plan.swap?.done ?? 0, total: plan.swap ? SWAP_COUNT : 0 },
+    { kind: 'sound', name: '聞き分け', done: plan.sounds.filter((s) => s.done).length, total: plan.sounds.length },
+  ];
+  const shown = parts.filter((p) => p.total > 0);
+  const now = shown.findIndex((p) => p.kind === step.kind);
   return (
-    <ol className="progress" aria-label="今日の進み具合（全部で約5分）">
-      {parts.map(([kind, name], i) => (
-        <li key={kind} aria-current={i === now ? 'step' : undefined}>
-          {i < now ? '✓ ' : ''}
-          {name}
-        </li>
-      ))}
-    </ol>
+    <header className="where">
+      <div className="where-line">
+        <b>
+          {shown.length}つ中{now + 1}つ目
+        </b>
+        <span>あと約{minutesLeft(plan)}分</span>
+        <button className="link" aria-label="使い方" onClick={onHelp}>
+          ？使い方
+        </button>
+      </div>
+      <ol className="progress" aria-label="今日の進み具合">
+        {shown.map((p, i) => (
+          <li key={p.kind} className={p.done >= p.total ? 'done' : ''} aria-current={i === now ? 'step' : undefined}>
+            {p.done >= p.total ? '✓ ' : ''}
+            {p.name}
+            {p.kind !== 'new' && ` ${i === now ? count(p.done, p.total) : p.total}`}
+          </li>
+        ))}
+      </ol>
+    </header>
   );
 }
 
@@ -121,16 +125,17 @@ function StepCard({ step }: { step: Step }) {
   if (step.kind === 'sound') return <Sound {...step} />;
   if (step.kind === 'done') return null;
   const phrase = phraseById.get(step.phraseId)!;
-  if (step.kind === 'review') return <Review phrase={phrase} label={`復習 ${step.position}/${step.total}`} />;
+  if (step.kind === 'review') return <Review phrase={phrase} />;
   if (step.kind === 'new') return <NewPhrase phrase={phrase} />;
   return <Swap phrase={phrase} index={step.index} />;
 }
 
-function Prompt({ phrase, ja, label }: { phrase: Phrase; ja: string; label: string }) {
+function Prompt({ phrase, ja, label }: { phrase: Phrase; ja: string; label?: string }) {
   return (
     <>
       <p className="label">
-        {label}・{sceneById.get(phrase.scene)?.name_ja}
+        {label && `${label}・`}
+        {sceneById.get(phrase.scene)?.name_ja}
       </p>
       <p className="ja">{ja}</p>
     </>
@@ -140,7 +145,7 @@ function Prompt({ phrase, ja, label }: { phrase: Phrase; ja: string; label: stri
 function GradeButtons({ onGrade }: { onGrade: (g: Grade) => void }) {
   return (
     <>
-      <p className="ask">自分で言えましたか？ 押すと次へ進みます（「言えない」は明日また出ます）</p>
+      <p className="ask">自分で判定（「言えない」は明日また）</p>
       <div className="grades">
       <button onClick={() => onGrade('again')}>言えない</button>
       <button onClick={() => onGrade('hard')}>迷った</button>
@@ -163,19 +168,17 @@ function useAnswer(phrase: Phrase) {
   return [shown, show] as const;
 }
 
-function Review({ phrase, label }: { phrase: Phrase; label: string }) {
+function Review({ phrase }: { phrase: Phrase }) {
   const { add, settings } = useStore();
   const [shown, show] = useAnswer(phrase);
   const model = formOf(phrase, settings.gender).hi;
   return (
     <>
       <div className="body">
-        <Todo>
-          {shown
-            ? '正しい言い方です。聞いて確かめたら、下の3つから選びます。'
-            : `下の日本語を、ヒンディー語で${settings.silent ? '心の中で' : '声に出して'}言います。そのあと「答え合わせ」を押します。`}
+        <Todo speaking>
+          {shown ? '聞いて確かめて、下の3つから選ぶ' : `${settings.silent ? '心の中で' : '声に出して'}言う → 答え合わせ`}
         </Todo>
-        <Prompt phrase={phrase} ja={phrase.ja} label={label} />
+        <Prompt phrase={phrase} ja={phrase.ja} />
         {shown ? (
           <>
             <Hindi u={phrase} />
@@ -213,17 +216,15 @@ function NewPhrase({ phrase }: { phrase: Phrase }) {
 
   const aloud = settings.silent ? '心の中で' : '声に出して';
   const todo = {
-    listen: '新しい言葉を1つ覚えます。「▶ 聞く」を押して音を聞き、下の緑のボタンで次へ。',
-    mimic: `聞いた音をまねて、${aloud}2回言います。言えたら下の緑のボタンへ。`,
-    recall: shown
-      ? '正しい言い方です。聞いて確かめたら、下の3つから選びます。'
-      : `今度は見ないで、${aloud}言います。そのあと「答え合わせ」を押します。`,
+    listen: '「▶ 聞く」で音を聞く',
+    mimic: `まねて、${aloud}2回言う`,
+    recall: shown ? '聞いて確かめて、下の3つから選ぶ' : `見ないで、${aloud}言う → 答え合わせ`,
   }[stage];
 
   return (
     <>
       <div className="body">
-        <Todo>{todo}</Todo>
+        <Todo speaking>{todo}</Todo>
         <Prompt
           phrase={phrase}
           ja={phrase.ja}
@@ -286,15 +287,17 @@ function Swap({ phrase, index }: { phrase: Phrase; index: number }) {
   return (
     <>
       <div className="body">
-        <Todo>
+        <Todo speaking>
           {shown
-            ? `正しい言い方を、まねてもう一度言います。言えたら「言い終えた」。`
-            : `覚えた文の一部を変えます。下の日本語をヒンディー語で${settings.silent ? '心の中で' : '声に出して'}言い、「答え合わせ」を押します。`}
+            ? 'まねてもう一度言う →「言い終えた」'
+            : `${item === phrase ? '覚えた文を' : '一部を変えて'}${settings.silent ? '心の中で' : '声に出して'}言う → 答え合わせ`}
         </Todo>
-        <Prompt phrase={phrase} ja={item.ja} label={`入れ替え ${index + 1}/3`} />
-        <p className="muted">
-          ヒント（覚えた文）：{formOf(phrase, settings.gender).iast}＝{phrase.ja}
-        </p>
+        <Prompt phrase={phrase} ja={item.ja} />
+        {item !== phrase && (
+          <p className="muted">
+            ヒント（覚えた文）：{formOf(phrase, settings.gender).iast}＝{phrase.ja}
+          </p>
+        )}
         {shown && (
           <>
             <Hindi u={item} />

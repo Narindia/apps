@@ -54,13 +54,9 @@ export function Sound({ question, position, total }: { question: SoundQuestion; 
   return (
     <>
       <div className="body">
-        <Todo>
-          {chosen === null
-            ? '耳の練習です。「▶ 音を聞く」を押して、聞こえた方の言葉を下から選びます。'
-            : '下の「次へ」を押します。'}
-        </Todo>
+        <Todo>{chosen === null ? '音を聞いて、聞こえた方を選ぶ' : '確かめて「次へ」'}</Todo>
         <p className="label">
-          聞き分け {position}/{total} <span className="badge">試験版</span>
+          耳の練習 <span className="badge">試験版</span>
         </p>
         <p className="muted">端末の声は、似た音を正しく出し分けないことがあります。</p>
         {playable ? (
