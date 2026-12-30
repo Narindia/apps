@@ -31,6 +31,8 @@ export const settingsSchema = z.object({
   fontSize: z.enum(['normal', 'large', 'xlarge']),
   theme: z.enum(['auto', 'light', 'dark']),
   silent: z.boolean(),
+  /** いつ練習するか。古い書き出しファイルにはないので既定値を持つ。 */
+  anchor: z.enum(['', 'morning', 'commute', 'night']).default(''),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 
@@ -40,6 +42,7 @@ export const defaultSettings: Settings = {
   fontSize: 'normal',
   theme: 'auto',
   silent: false,
+  anchor: '',
 };
 
 export const exportSchema = z.object({

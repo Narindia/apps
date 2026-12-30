@@ -27,7 +27,7 @@ body {
 }
 :lang(ja) { line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere; }
 [lang='hi'], .deva { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 1.25rem; line-height: 1.8; }
-h1 { font-size: 1.5rem; margin: 0 0 8px; }
+h1 { font-size: 1.375rem; margin: 0 0 8px; }
 h2 { font-size: 1rem; margin: 0 0 8px; }
 p { margin: 8px 0; }
 
@@ -92,19 +92,35 @@ details.notice summary { padding: 4px 0; min-height: 40px; }
 .todo { display: flex; align-items: center; gap: 8px; background: var(--soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 6px 8px 6px 12px; margin: 4px 0 8px; font-weight: 600; min-height: 52px; }
 .todo p { flex: 1; margin: 0; }
 .where { padding: 2px 16px 0; }
-.where-line { display: flex; align-items: center; gap: 12px; }
-.where-line span { color: var(--muted); font-size: 0.875rem; }
-.where-line button { margin-left: auto; min-height: 40px; }
+.where-line { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 0.8125rem; }
+.where-line span { color: var(--muted); }
+.where-line button { min-height: 40px; padding: 4px; }
 .progress { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
 .progress li { flex: 1; text-align: center; font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 0; }
 .progress li.done { background: var(--soft); color: var(--text); border-color: var(--accent); }
 .progress li[aria-current] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); font-weight: 700; }
-.start { text-align: center; }
-.start h1 { font-size: 2rem; }
 .day { color: var(--muted); margin-bottom: 0; }
-.menu { list-style: none; padding: 0; margin: 12px 0; counter-reset: n; text-align: left; }
-.menu li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: 1.125rem; counter-increment: n; }
-.menu li span::before { content: counter(n) '　'; color: var(--muted); }
+.menu { list-style: none; padding: 0; margin: 8px 0; }
+.menu li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 6px; }
+.menu li div { flex: 1; display: flex; flex-direction: column; }
+.menu li span { font-size: 0.75rem; color: var(--muted); }
+.menu li em { font-style: normal; font-weight: 700; font-size: 0.875rem; white-space: nowrap; }
+.menu li[aria-current] { border: 3px solid var(--accent); background: var(--soft); }
+.menu li.empty { opacity: 0.6; }
+h1 + .menu { margin-top: 4px; }
+.parts { width: 100%; margin: 8px 0; }
+.parts caption { text-align: left; font-size: 0.8125rem; color: var(--muted); }
+.parts th, .parts td { padding: 4px; vertical-align: middle; }
+.parts th { width: 46%; font-weight: 600; }
+.parts th span { display: block; }
+.parts th .deva { font-size: 1.125rem; color: var(--muted); font-weight: 400; line-height: 1.6; }
+.parts small { display: block; color: var(--muted); font-size: 0.75rem; }
+.parts tr.changed { background: var(--warn); }
+.basics { padding-left: 1.2em; }
+.basics li { margin-bottom: 20px; }
+.example { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin: 6px 0; }
+.example p { margin: 0; }
+.where-line .push { margin-left: auto; }
 .goal p { margin: 4px 0; }
 .goal progress { width: 100%; height: 12px; accent-color: var(--accent); }
 .roadmap { list-style: none; padding: 0; margin: 8px 0 0; }

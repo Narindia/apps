@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { validateContent } from './content-schema';
 
 const read = (name: string) => JSON.parse(readFileSync(`content/${name}.json`, 'utf8')) as unknown;
-const data = { phrases: read('phrases'), scenes: read('scenes'), sounds: read('sounds') };
+const data = { phrases: read('phrases'), scenes: read('scenes'), sounds: read('sounds'), basics: read('basics') };
 const errors = validateContent(data);
 if (errors.length) {
   console.error(errors.join('\n'));

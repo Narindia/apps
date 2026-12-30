@@ -7,6 +7,7 @@ import { Done } from './Done';
 import { Hindi, PatternNote, PlayButtons, Recorder, ReviewMark, formOf } from './common';
 import { Help, Todo } from './Help';
 import { Start, minutesLeft } from './Overview';
+import { FirstBasics, Grammar, Parts } from './Sentence';
 import { Listen } from './Listen';
 import { Sound } from './Sound';
 import { useStore } from './store';
@@ -15,7 +16,8 @@ export function Today() {
   const { events, today, add } = useStore();
   const [listening, setListening] = useState(false);
   const [finished, setFinished] = useState(false);
-  const [help, setHelp] = useState(false);
+  const [sheet, setSheet] = useState<'help' | 'grammar' | null>(null);
+  const [basicsSeen, setBasicsSeen] = useState(false);
   const [begun, setBegun] = useState(false);
   const [session] = useState(() => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
   const started = useRef(false);
@@ -45,7 +47,8 @@ export function Today() {
   };
 
   const showDone = finished || step.kind === 'done';
-  const touched = events.some((e) => e.day === today && ['review', 'new', 'swap', 'sound'].includes(e.type));
+  // まだ1つも覚えていない人には、最初の単語の前に文のしくみを見せる。
+  const beginner = !events.some((e) => e.type === 'new');
 
   return (
     <main
@@ -54,15 +57,26 @@ export function Today() {
         if ((e.target as HTMLElement).closest('button')) add({ type: 'tap', session: `${session}-${hidden.current}` });
       }}
     >
-      {help ? (
-        <Help onClose={() => setHelp(false)} />
+      {sheet === 'help' ? (
+        <Help onClose={() => setSheet(null)} />
+      ) : sheet === 'grammar' ? (
+        <Grammar onClose={() => setSheet(null)} />
       ) : showDone ? (
         <Done onListen={listen} onContinue={step.kind === 'done' ? undefined : () => setFinished(false)} />
-      ) : !begun && !touched ? (
-        <Start plan={plan} onStart={() => setBegun(true)} onListen={listen} onHelp={() => setHelp(true)} />
+      ) : !begun ? (
+        <Start
+          plan={plan}
+          step={step}
+          onStart={() => setBegun(true)}
+          onListen={listen}
+          onHelp={() => setSheet('help')}
+          onGrammar={() => setSheet('grammar')}
+        />
+      ) : beginner && !basicsSeen ? (
+        <FirstBasics onDone={() => setBasicsSeen(true)} />
       ) : (
         <>
-          <Progress plan={plan} step={step} onHelp={() => setHelp(true)} />
+          <Progress plan={plan} step={step} onOverview={() => setBegun(false)} onGrammar={() => setSheet('grammar')} />
           {achieved && (
             <div className="achieved" role="status">
               <span>今日の記録はつきました。いつでもやめられます。</span>
@@ -79,7 +93,8 @@ export function Today() {
 }
 
 /** 今どこにいるか：何番目か、残り時間、それぞれの件数。 */
-function Progress({ plan, step, onHelp }: { plan: Plan; step: Step; onHelp: () => void }) {
+function Progress(props: { plan: Plan; step: Step; onOverview: () => void; onGrammar: () => void }) {
+  const { plan, step } = props;
   const count = (done: number, total: number) => `${Math.min(done + 1, total)}/${total}`;
   const parts: { kind: Step['kind']; name: string; done: number; total: number }[] = [
     { kind: 'review', name: '復習', done: plan.reviews.filter((r) => r.done).length, total: plan.reviews.length },
@@ -96,8 +111,11 @@ function Progress({ plan, step, onHelp }: { plan: Plan; step: Step; onHelp: () =
           {shown.length}つ中{now + 1}つ目
         </b>
         <span>あと約{minutesLeft(plan)}分</span>
-        <button className="link" aria-label="使い方" onClick={onHelp}>
-          ？使い方
+        <button className="link push" onClick={props.onGrammar}>
+          文のしくみ
+        </button>
+        <button className="link" onClick={props.onOverview}>
+          全体を見る
         </button>
       </div>
       <ol className="progress" aria-label="今日の進み具合">
@@ -183,8 +201,9 @@ function Review({ phrase }: { phrase: Phrase }) {
           <>
             <Hindi u={phrase} />
             <PlayButtons text={model} />
-            <Recorder phraseId={phrase.id} model={model} />
+            <Parts u={phrase} />
             <PatternNote phrase={phrase} />
+            <Recorder phraseId={phrase.id} model={model} />
             <ReviewMark item={phrase} />
           </>
         ) : null}
@@ -234,10 +253,11 @@ function NewPhrase({ phrase }: { phrase: Phrase }) {
           <>
             <Hindi u={phrase} />
             <PlayButtons text={model} />
+            {stage === 'mimic' && <Recorder phraseId={phrase.id} model={model} />}
+            <Parts u={phrase} />
+            <PatternNote phrase={phrase} />
           </>
         )}
-        {stage === 'mimic' && <Recorder phraseId={phrase.id} model={model} />}
-        {shown && <PatternNote phrase={phrase} />}
         {stage !== 'recall' && <ReviewMark item={phrase} />}
       </div>
       <div className="actions">
@@ -302,6 +322,7 @@ function Swap({ phrase, index }: { phrase: Phrase; index: number }) {
           <>
             <Hindi u={item} />
             <PlayButtons text={model} />
+            <Parts u={item} base={phrase} />
             <ReviewMark item={phrase} />
           </>
         )}

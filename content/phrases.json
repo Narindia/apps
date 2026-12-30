@@ -36,7 +36,21 @@
             "iast": "dhīre calie",
             "kana": "ディーレー チャリエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "धीरे",
+            "iast": "dhīre",
+            "ja": "ゆっくり",
+            "role": "様子"
+          },
+          {
+            "hi": "चलिए",
+            "iast": "calie",
+            "ja": "行ってください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "大きい声で話してください",
@@ -54,11 +68,45 @@
             "iast": "zor se bolie",
             "kana": "ゾール セ ボーリエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "ज़ोर",
+            "iast": "zor",
+            "ja": "強さ・声の大きさ",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "से",
+            "iast": "se",
+            "ja": "〜で（大きく）",
+            "role": "助詞"
+          },
+          {
+            "hi": "बोलिए",
+            "iast": "bolie",
+            "ja": "話してください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "धीरे",
+        "iast": "dhīre",
+        "ja": "ゆっくり",
+        "role": "様子"
+      },
+      {
+        "hi": "बोलिए",
+        "iast": "bolie",
+        "ja": "話してください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "again",
@@ -97,7 +145,21 @@
             "iast": "phir se dikhāie",
             "kana": "フィル セ ディカーイエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "फिर से",
+            "iast": "phir se",
+            "ja": "もう一度",
+            "role": "様子"
+          },
+          {
+            "hi": "दिखाइए",
+            "iast": "dikhāie",
+            "ja": "見せてください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "また来てください",
@@ -115,11 +177,39 @@
             "iast": "phir se āie",
             "kana": "フィル セ アーイエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "फिर से",
+            "iast": "phir se",
+            "ja": "また（もう一度）",
+            "role": "様子"
+          },
+          {
+            "hi": "आइए",
+            "iast": "āie",
+            "ja": "来てください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "फिर से",
+        "iast": "phir se",
+        "ja": "もう一度",
+        "role": "様子"
+      },
+      {
+        "hi": "बोलिए",
+        "iast": "bolie",
+        "ja": "言ってください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "not-understood",
@@ -158,7 +248,27 @@
             "iast": "maiṃne sunā nahīṃ",
             "kana": "マェンネ スナー ナヒーン"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "मैंने",
+            "iast": "maiṃne",
+            "ja": "私は（過去の文の形）",
+            "role": "だれ"
+          },
+          {
+            "hi": "सुना",
+            "iast": "sunā",
+            "ja": "聞いた",
+            "role": "動詞"
+          },
+          {
+            "hi": "नहीं",
+            "iast": "nahīṃ",
+            "ja": "〜ない",
+            "role": "打ち消し"
+          }
+        ]
       },
       {
         "ja": "見ていません",
@@ -176,11 +286,53 @@
             "iast": "maiṃne dekhā nahīṃ",
             "kana": "マェンネ デーカー ナヒーン"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "मैंने",
+            "iast": "maiṃne",
+            "ja": "私は（過去の文の形）",
+            "role": "だれ"
+          },
+          {
+            "hi": "देखा",
+            "iast": "dekhā",
+            "ja": "見た",
+            "role": "動詞"
+          },
+          {
+            "hi": "नहीं",
+            "iast": "nahīṃ",
+            "ja": "〜ない",
+            "role": "打ち消し"
+          }
+        ]
       }
     ],
     "pattern_note_ja": null,
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "मैं",
+        "iast": "maiṃ",
+        "ja": "私は",
+        "role": "だれ"
+      },
+      {
+        "hi": "समझा",
+        "iast": "samjhā",
+        "ja": "分かった",
+        "role": "動詞",
+        "hi_f": "समझी",
+        "iast_f": "samjhī"
+      },
+      {
+        "hi": "नहीं",
+        "iast": "nahīṃ",
+        "ja": "〜ない",
+        "role": "打ち消し"
+      }
+    ]
   },
   {
     "id": "no-hindi",
@@ -219,7 +371,39 @@
             "iast": "mujhe thoṛī hindī ātī hai",
             "kana": "ムジェー トーリー ヒンディー アーティー ハェ"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "मुझे",
+            "iast": "mujhe",
+            "ja": "私には",
+            "role": "だれ"
+          },
+          {
+            "hi": "थोड़ी",
+            "iast": "thoṛī",
+            "ja": "少し",
+            "role": "数・量"
+          },
+          {
+            "hi": "हिंदी",
+            "iast": "hindī",
+            "ja": "ヒンディー語",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "आती",
+            "iast": "ātī",
+            "ja": "できる（身についている）",
+            "role": "動詞"
+          },
+          {
+            "hi": "है",
+            "iast": "hai",
+            "ja": "です",
+            "role": "です・ます"
+          }
+        ]
       },
       {
         "ja": "マラーティー語はできません",
@@ -237,11 +421,63 @@
             "iast": "mujhe marāṭhī nahīṃ ātī",
             "kana": "ムジェー マラーティー ナヒーン アーティー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "मुझे",
+            "iast": "mujhe",
+            "ja": "私には",
+            "role": "だれ"
+          },
+          {
+            "hi": "मराठी",
+            "iast": "marāṭhī",
+            "ja": "マラーティー語",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "नहीं",
+            "iast": "nahīṃ",
+            "ja": "〜ない",
+            "role": "打ち消し"
+          },
+          {
+            "hi": "आती",
+            "iast": "ātī",
+            "ja": "できる（身についている）",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "मुझे は「私に」。\n「私は」ではなく「私には」の形で文を作ります。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "मुझे",
+        "iast": "mujhe",
+        "ja": "私には",
+        "role": "だれ"
+      },
+      {
+        "hi": "हिंदी",
+        "iast": "hindī",
+        "ja": "ヒンディー語",
+        "role": "もの・こと"
+      },
+      {
+        "hi": "नहीं",
+        "iast": "nahīṃ",
+        "ja": "〜ない",
+        "role": "打ち消し"
+      },
+      {
+        "hi": "आती",
+        "iast": "ātī",
+        "ja": "できる（身についている）",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "what-in-hindi",
@@ -280,7 +516,45 @@
             "iast": "ise iṅgliś meṃ kyā kahte haiṃ",
             "kana": "イセー イングリシュ メン キャー ケヘテー ハェン"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "इसे",
+            "iast": "ise",
+            "ja": "これを",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "इंग्लिश",
+            "iast": "iṅgliś",
+            "ja": "英語",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "में",
+            "iast": "meṃ",
+            "ja": "〜で",
+            "role": "助詞"
+          },
+          {
+            "hi": "क्या",
+            "iast": "kyā",
+            "ja": "何と",
+            "role": "たずねる語"
+          },
+          {
+            "hi": "कहते",
+            "iast": "kahte",
+            "ja": "言う",
+            "role": "動詞"
+          },
+          {
+            "hi": "हैं",
+            "iast": "haiṃ",
+            "ja": "〜ます",
+            "role": "です・ます"
+          }
+        ]
       },
       {
         "ja": "あれはヒンディー語で何と言いますか",
@@ -298,11 +572,87 @@
             "iast": "use hindī meṃ kyā kahte haiṃ",
             "kana": "ウセー ヒンディー メン キャー ケヘテー ハェン"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "उसे",
+            "iast": "use",
+            "ja": "あれを",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "हिंदी",
+            "iast": "hindī",
+            "ja": "ヒンディー語",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "में",
+            "iast": "meṃ",
+            "ja": "〜で",
+            "role": "助詞"
+          },
+          {
+            "hi": "क्या",
+            "iast": "kyā",
+            "ja": "何と",
+            "role": "たずねる語"
+          },
+          {
+            "hi": "कहते",
+            "iast": "kahte",
+            "ja": "言う",
+            "role": "動詞"
+          },
+          {
+            "hi": "हैं",
+            "iast": "haiṃ",
+            "ja": "〜ます",
+            "role": "です・ます"
+          }
+        ]
       }
     ],
     "pattern_note_ja": null,
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "इसे",
+        "iast": "ise",
+        "ja": "これを",
+        "role": "もの・こと"
+      },
+      {
+        "hi": "हिंदी",
+        "iast": "hindī",
+        "ja": "ヒンディー語",
+        "role": "もの・こと"
+      },
+      {
+        "hi": "में",
+        "iast": "meṃ",
+        "ja": "〜で",
+        "role": "助詞"
+      },
+      {
+        "hi": "क्या",
+        "iast": "kyā",
+        "ja": "何と",
+        "role": "たずねる語"
+      },
+      {
+        "hi": "कहते",
+        "iast": "kahte",
+        "ja": "言う",
+        "role": "動詞"
+      },
+      {
+        "hi": "हैं",
+        "iast": "haiṃ",
+        "ja": "〜ます",
+        "role": "です・ます"
+      }
+    ]
   },
   {
     "id": "namaste",
@@ -341,7 +691,21 @@
             "iast": "namaste sar",
             "kana": "ナマステー サル"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "नमस्ते",
+            "iast": "namaste",
+            "ja": "こんにちは",
+            "role": "あいさつ"
+          },
+          {
+            "hi": "सर",
+            "iast": "sar",
+            "ja": "男性への敬称",
+            "role": "だれ"
+          }
+        ]
       },
       {
         "ja": "こんにちは（女性の目上の人に）",
@@ -359,11 +723,39 @@
             "iast": "namaste maiḍam",
             "kana": "ナマステー マェダム"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "नमस्ते",
+            "iast": "namaste",
+            "ja": "こんにちは",
+            "role": "あいさつ"
+          },
+          {
+            "hi": "मैडम",
+            "iast": "maiḍam",
+            "ja": "女性への敬称",
+            "role": "だれ"
+          }
+        ]
       }
     ],
     "pattern_note_ja": null,
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "नमस्ते",
+        "iast": "namaste",
+        "ja": "こんにちは",
+        "role": "あいさつ"
+      },
+      {
+        "hi": "जी",
+        "iast": "jī",
+        "ja": "ていねいに添える語（〜さん）",
+        "role": "つなぎ・強め"
+      }
+    ]
   },
   {
     "id": "thanks",
@@ -402,7 +794,21 @@
             "iast": "thaiṅk yū jī",
             "kana": "テェーンク ユー ジー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "थैंक यू",
+            "iast": "thaiṅk yū",
+            "ja": "ありがとう（英語の thank you）",
+            "role": "あいさつ"
+          },
+          {
+            "hi": "जी",
+            "iast": "jī",
+            "ja": "ていねいに添える語",
+            "role": "つなぎ・強め"
+          }
+        ]
       },
       {
         "ja": "お兄さん、ありがとう（運転手や店員に）",
@@ -420,11 +826,39 @@
             "iast": "śukriyā bhaiyā",
             "kana": "シュクリヤー バェヤー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "शुक्रिया",
+            "iast": "śukriyā",
+            "ja": "ありがとう",
+            "role": "あいさつ"
+          },
+          {
+            "hi": "भैया",
+            "iast": "bhaiyā",
+            "ja": "お兄さん（呼びかけ）",
+            "role": "だれ"
+          }
+        ]
       }
     ],
     "pattern_note_ja": null,
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "बहुत-बहुत",
+        "iast": "bahut-bahut",
+        "ja": "本当に（とても×2）",
+        "role": "様子"
+      },
+      {
+        "hi": "शुक्रिया",
+        "iast": "śukriyā",
+        "ja": "ありがとう",
+        "role": "あいさつ"
+      }
+    ]
   },
   {
     "id": "no-problem",
@@ -463,7 +897,27 @@
             "iast": "koī dikkat nahīṃ",
             "kana": "コーイー ディッカト ナヒーン"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "कोई",
+            "iast": "koī",
+            "ja": "何の〜も（打ち消しと一緒に）",
+            "role": "数・量"
+          },
+          {
+            "hi": "दिक्कत",
+            "iast": "dikkat",
+            "ja": "問題",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "नहीं",
+            "iast": "nahīṃ",
+            "ja": "〜ない",
+            "role": "打ち消し"
+          }
+        ]
       },
       {
         "ja": "急ぎません",
@@ -481,11 +935,51 @@
             "iast": "koī jaldī nahīṃ",
             "kana": "コーイー ジャルディー ナヒーン"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "कोई",
+            "iast": "koī",
+            "ja": "何の〜も（打ち消しと一緒に）",
+            "role": "数・量"
+          },
+          {
+            "hi": "जल्दी",
+            "iast": "jaldī",
+            "ja": "急ぎ",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "नहीं",
+            "iast": "nahīṃ",
+            "ja": "〜ない",
+            "role": "打ち消し"
+          }
+        ]
       }
     ],
     "pattern_note_ja": null,
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "कोई",
+        "iast": "koī",
+        "ja": "何の〜も（打ち消しと一緒に）",
+        "role": "数・量"
+      },
+      {
+        "hi": "बात",
+        "iast": "bāt",
+        "ja": "話・こと",
+        "role": "もの・こと"
+      },
+      {
+        "hi": "नहीं",
+        "iast": "nahīṃ",
+        "ja": "〜ない",
+        "role": "打ち消し"
+      }
+    ]
   },
   {
     "id": "how-are-you",
@@ -524,7 +1018,27 @@
             "iast": "āp kaisī haiṃ",
             "kana": "アープ カェシー ハェン"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "आप",
+            "iast": "āp",
+            "ja": "あなたは",
+            "role": "だれ"
+          },
+          {
+            "hi": "कैसी",
+            "iast": "kaisī",
+            "ja": "どのように（女性に）",
+            "role": "たずねる語"
+          },
+          {
+            "hi": "हैं",
+            "iast": "haiṃ",
+            "ja": "です（この文では「ですか」になる）",
+            "role": "です・ます"
+          }
+        ]
       },
       {
         "ja": "ご家族の皆さんはお元気ですか",
@@ -542,11 +1056,63 @@
             "iast": "ghar par sab kaise haiṃ",
             "kana": "ガル パル サブ カェセー ハェン"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "घर",
+            "iast": "ghar",
+            "ja": "家",
+            "role": "場所"
+          },
+          {
+            "hi": "पर",
+            "iast": "par",
+            "ja": "〜で",
+            "role": "助詞"
+          },
+          {
+            "hi": "सब",
+            "iast": "sab",
+            "ja": "みんな",
+            "role": "だれ"
+          },
+          {
+            "hi": "कैसे",
+            "iast": "kaise",
+            "ja": "どのように",
+            "role": "たずねる語"
+          },
+          {
+            "hi": "हैं",
+            "iast": "haiṃ",
+            "ja": "です（この文では「ですか」になる）",
+            "role": "です・ます"
+          }
+        ]
       }
     ],
     "pattern_note_ja": null,
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "आप",
+        "iast": "āp",
+        "ja": "あなたは",
+        "role": "だれ"
+      },
+      {
+        "hi": "कैसे",
+        "iast": "kaise",
+        "ja": "どのように（元気？）",
+        "role": "たずねる語"
+      },
+      {
+        "hi": "हैं",
+        "iast": "haiṃ",
+        "ja": "です（この文では「ですか」になる）",
+        "role": "です・ます"
+      }
+    ]
   },
   {
     "id": "i-am-fine",
@@ -585,7 +1151,27 @@
             "iast": "maiṃ taiyār hūṃ",
             "kana": "マェン タェヤール フーン"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "मैं",
+            "iast": "maiṃ",
+            "ja": "私は",
+            "role": "だれ"
+          },
+          {
+            "hi": "तैयार",
+            "iast": "taiyār",
+            "ja": "準備ができた",
+            "role": "様子"
+          },
+          {
+            "hi": "हूँ",
+            "iast": "hūṃ",
+            "ja": "です",
+            "role": "です・ます"
+          }
+        ]
       },
       {
         "ja": "今行きます",
@@ -603,11 +1189,59 @@
             "iast": "maiṃ abhī ātī hūṃ",
             "kana": "マェン アビー アーティー フーン"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "मैं",
+            "iast": "maiṃ",
+            "ja": "私は",
+            "role": "だれ"
+          },
+          {
+            "hi": "अभी",
+            "iast": "abhī",
+            "ja": "今すぐ",
+            "role": "時"
+          },
+          {
+            "hi": "आता",
+            "iast": "ātā",
+            "ja": "来る（日本語の「今行きます」はこの語を使う）",
+            "role": "動詞",
+            "hi_f": "आती",
+            "iast_f": "ātī"
+          },
+          {
+            "hi": "हूँ",
+            "iast": "hūṃ",
+            "ja": "〜ます",
+            "role": "です・ます"
+          }
+        ]
       }
     ],
     "pattern_note_ja": null,
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "मैं",
+        "iast": "maiṃ",
+        "ja": "私は",
+        "role": "だれ"
+      },
+      {
+        "hi": "ठीक",
+        "iast": "ṭhīk",
+        "ja": "元気・大丈夫",
+        "role": "様子"
+      },
+      {
+        "hi": "हूँ",
+        "iast": "hūṃ",
+        "ja": "です",
+        "role": "です・ます"
+      }
+    ]
   },
   {
     "id": "see-you",
@@ -646,7 +1280,21 @@
             "iast": "kal milenge",
             "kana": "カル ミレーンゲー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "कल",
+            "iast": "kal",
+            "ja": "明日",
+            "role": "時"
+          },
+          {
+            "hi": "मिलेंगे",
+            "iast": "milenge",
+            "ja": "会いましょう",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "7時に会いましょう",
@@ -664,11 +1312,45 @@
             "iast": "sāt baje milenge",
             "kana": "サート バジェー ミレーンゲー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "सात",
+            "iast": "sāt",
+            "ja": "7",
+            "role": "数・量"
+          },
+          {
+            "hi": "बजे",
+            "iast": "baje",
+            "ja": "時に",
+            "role": "時"
+          },
+          {
+            "hi": "मिलेंगे",
+            "iast": "milenge",
+            "ja": "会いましょう",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": null,
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "फिर",
+        "iast": "phir",
+        "ja": "また",
+        "role": "時"
+      },
+      {
+        "hi": "मिलेंगे",
+        "iast": "milenge",
+        "ja": "会いましょう",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "stop-here",
@@ -707,7 +1389,21 @@
             "iast": "vahāṃ rokie",
             "kana": "ヴァハーン ローキエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "वहाँ",
+            "iast": "vahāṃ",
+            "ja": "あそこで",
+            "role": "場所"
+          },
+          {
+            "hi": "रोकिए",
+            "iast": "rokie",
+            "ja": "止めてください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "門のところで止めてください",
@@ -725,11 +1421,45 @@
             "iast": "geṭ par rokie",
             "kana": "ゲート パル ローキエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "गेट",
+            "iast": "geṭ",
+            "ja": "門",
+            "role": "場所"
+          },
+          {
+            "hi": "पर",
+            "iast": "par",
+            "ja": "〜のところで",
+            "role": "助詞"
+          },
+          {
+            "hi": "रोकिए",
+            "iast": "rokie",
+            "ja": "止めてください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "यहाँ",
+        "iast": "yahāṃ",
+        "ja": "ここで",
+        "role": "場所"
+      },
+      {
+        "hi": "रोकिए",
+        "iast": "rokie",
+        "ja": "止めてください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "go-straight",
@@ -768,7 +1498,27 @@
             "iast": "thoṛā āge calie",
             "kana": "トーラー アーゲー チャリエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "थोड़ा",
+            "iast": "thoṛā",
+            "ja": "少し",
+            "role": "数・量"
+          },
+          {
+            "hi": "आगे",
+            "iast": "āge",
+            "ja": "先へ",
+            "role": "場所"
+          },
+          {
+            "hi": "चलिए",
+            "iast": "calie",
+            "ja": "行ってください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "戻ってください",
@@ -786,11 +1536,39 @@
             "iast": "vāpas calie",
             "kana": "ヴァーパス チャリエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "वापस",
+            "iast": "vāpas",
+            "ja": "戻って",
+            "role": "様子"
+          },
+          {
+            "hi": "चलिए",
+            "iast": "calie",
+            "ja": "行ってください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "सीधे",
+        "iast": "sīdhe",
+        "ja": "まっすぐ",
+        "role": "様子"
+      },
+      {
+        "hi": "चलिए",
+        "iast": "calie",
+        "ja": "行ってください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "turn-left",
@@ -829,7 +1607,21 @@
             "iast": "dāeṃ muṛie",
             "kana": "ダーエーン ムリエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "दाएँ",
+            "iast": "dāeṃ",
+            "ja": "右へ",
+            "role": "場所"
+          },
+          {
+            "hi": "मुड़िए",
+            "iast": "muṛie",
+            "ja": "曲がってください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "ここから曲がってください",
@@ -847,11 +1639,45 @@
             "iast": "yahāṃ se muṛie",
             "kana": "ヤハーン セ ムリエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "यहाँ",
+            "iast": "yahāṃ",
+            "ja": "ここ",
+            "role": "場所"
+          },
+          {
+            "hi": "से",
+            "iast": "se",
+            "ja": "〜から",
+            "role": "助詞"
+          },
+          {
+            "hi": "मुड़िए",
+            "iast": "muṛie",
+            "ja": "曲がってください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "बाएँ",
+        "iast": "bāeṃ",
+        "ja": "左へ",
+        "role": "場所"
+      },
+      {
+        "hi": "मुड़िए",
+        "iast": "muṛie",
+        "ja": "曲がってください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "wait-two",
@@ -890,7 +1716,27 @@
             "iast": "pāṃc minaṭ rukie",
             "kana": "パーンチ ミナト ルキエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "पाँच",
+            "iast": "pāṃc",
+            "ja": "5",
+            "role": "数・量"
+          },
+          {
+            "hi": "मिनट",
+            "iast": "minaṭ",
+            "ja": "分",
+            "role": "時"
+          },
+          {
+            "hi": "रुकिए",
+            "iast": "rukie",
+            "ja": "待ってください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "10分待ってください",
@@ -908,11 +1754,51 @@
             "iast": "das minaṭ rukie",
             "kana": "ダス ミナト ルキエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "दस",
+            "iast": "das",
+            "ja": "10",
+            "role": "数・量"
+          },
+          {
+            "hi": "मिनट",
+            "iast": "minaṭ",
+            "ja": "分",
+            "role": "時"
+          },
+          {
+            "hi": "रुकिए",
+            "iast": "rukie",
+            "ja": "待ってください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "दो",
+        "iast": "do",
+        "ja": "2",
+        "role": "数・量"
+      },
+      {
+        "hi": "मिनट",
+        "iast": "minaṭ",
+        "ja": "分",
+        "role": "時"
+      },
+      {
+        "hi": "रुकिए",
+        "iast": "rukie",
+        "ja": "待ってください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "go-home",
@@ -951,7 +1837,33 @@
             "iast": "mujhe ôfis jānā hai",
             "kana": "ムジェー オーフィス ジャーナー ハェ"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "मुझे",
+            "iast": "mujhe",
+            "ja": "私は（しないといけない人）",
+            "role": "だれ"
+          },
+          {
+            "hi": "ऑफ़िस",
+            "iast": "ôfis",
+            "ja": "会社へ",
+            "role": "場所"
+          },
+          {
+            "hi": "जाना",
+            "iast": "jānā",
+            "ja": "行くこと",
+            "role": "動詞"
+          },
+          {
+            "hi": "है",
+            "iast": "hai",
+            "ja": "ある（必要だ）",
+            "role": "です・ます"
+          }
+        ]
       },
       {
         "ja": "市場に行かないといけません",
@@ -969,11 +1881,63 @@
             "iast": "mujhe mārkeṭ jānā hai",
             "kana": "ムジェー マールケート ジャーナー ハェ"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "मुझे",
+            "iast": "mujhe",
+            "ja": "私は（しないといけない人）",
+            "role": "だれ"
+          },
+          {
+            "hi": "मार्केट",
+            "iast": "mārkeṭ",
+            "ja": "市場へ",
+            "role": "場所"
+          },
+          {
+            "hi": "जाना",
+            "iast": "jānā",
+            "ja": "行くこと",
+            "role": "動詞"
+          },
+          {
+            "hi": "है",
+            "iast": "hai",
+            "ja": "ある（必要だ）",
+            "role": "です・ます"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "मुझे は「私に」。\n「私は」ではなく「私には」の形で文を作ります。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "मुझे",
+        "iast": "mujhe",
+        "ja": "私は（しないといけない人）",
+        "role": "だれ"
+      },
+      {
+        "hi": "घर",
+        "iast": "ghar",
+        "ja": "家へ",
+        "role": "場所"
+      },
+      {
+        "hi": "जाना",
+        "iast": "jānā",
+        "ja": "行くこと",
+        "role": "動詞"
+      },
+      {
+        "hi": "है",
+        "iast": "hai",
+        "ja": "ある（必要だ）",
+        "role": "です・ます"
+      }
+    ]
   },
   {
     "id": "ac-on",
@@ -1012,7 +1976,21 @@
             "iast": "esī band kar dījie",
             "kana": "エースィー バンド カル ディージエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "एसी",
+            "iast": "esī",
+            "ja": "エアコン",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "बंद कर दीजिए",
+            "iast": "band kar dījie",
+            "ja": "消してください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "エアコンを弱くしてください",
@@ -1030,11 +2008,45 @@
             "iast": "esī kam kar dījie",
             "kana": "エースィー カム カル ディージエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "एसी",
+            "iast": "esī",
+            "ja": "エアコン",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "कम",
+            "iast": "kam",
+            "ja": "少なく（弱く）",
+            "role": "様子"
+          },
+          {
+            "hi": "कर दीजिए",
+            "iast": "kar dījie",
+            "ja": "してください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": null,
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "एसी",
+        "iast": "esī",
+        "ja": "エアコン",
+        "role": "もの・こと"
+      },
+      {
+        "hi": "चला दीजिए",
+        "iast": "calā dījie",
+        "ja": "つけてください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "come-gate",
@@ -1073,7 +2085,39 @@
             "iast": "geṭ nambar ek par āie",
             "kana": "ゲート ナンバル エーク パル アーイエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "गेट",
+            "iast": "geṭ",
+            "ja": "門",
+            "role": "場所"
+          },
+          {
+            "hi": "नंबर",
+            "iast": "nambar",
+            "ja": "番号",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "एक",
+            "iast": "ek",
+            "ja": "1",
+            "role": "数・量"
+          },
+          {
+            "hi": "पर",
+            "iast": "par",
+            "ja": "〜のところに",
+            "role": "助詞"
+          },
+          {
+            "hi": "आइए",
+            "iast": "āie",
+            "ja": "来てください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "6時に来てください",
@@ -1091,11 +2135,51 @@
             "iast": "chah baje āie",
             "kana": "チェ バジェー アーイエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "छह",
+            "iast": "chah",
+            "ja": "6",
+            "role": "数・量"
+          },
+          {
+            "hi": "बजे",
+            "iast": "baje",
+            "ja": "時に",
+            "role": "時"
+          },
+          {
+            "hi": "आइए",
+            "iast": "āie",
+            "ja": "来てください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "गेट",
+        "iast": "geṭ",
+        "ja": "門",
+        "role": "場所"
+      },
+      {
+        "hi": "पर",
+        "iast": "par",
+        "ja": "〜のところに",
+        "role": "助詞"
+      },
+      {
+        "hi": "आइए",
+        "iast": "āie",
+        "ja": "来てください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "how-much",
@@ -1134,7 +2218,33 @@
             "iast": "vah kitne kā hai",
             "kana": "ヴォ キトネー カー ハェ"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "वह",
+            "iast": "vah",
+            "ja": "あれは",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "कितने",
+            "iast": "kitne",
+            "ja": "いくら",
+            "role": "たずねる語"
+          },
+          {
+            "hi": "का",
+            "iast": "kā",
+            "ja": "〜の（値段）",
+            "role": "助詞"
+          },
+          {
+            "hi": "है",
+            "iast": "hai",
+            "ja": "です",
+            "role": "です・ます"
+          }
+        ]
       },
       {
         "ja": "これらはいくらですか",
@@ -1152,11 +2262,63 @@
             "iast": "ye kitne ke haiṃ",
             "kana": "イェー キトネー ケー ハェン"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "ये",
+            "iast": "ye",
+            "ja": "これらは",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "कितने",
+            "iast": "kitne",
+            "ja": "いくら",
+            "role": "たずねる語"
+          },
+          {
+            "hi": "के",
+            "iast": "ke",
+            "ja": "〜の（値段・複数）",
+            "role": "助詞"
+          },
+          {
+            "hi": "हैं",
+            "iast": "haiṃ",
+            "ja": "です（複数）",
+            "role": "です・ます"
+          }
+        ]
       }
     ],
     "pattern_note_ja": null,
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "यह",
+        "iast": "yah",
+        "ja": "これは",
+        "role": "もの・こと"
+      },
+      {
+        "hi": "कितने",
+        "iast": "kitne",
+        "ja": "いくら",
+        "role": "たずねる語"
+      },
+      {
+        "hi": "का",
+        "iast": "kā",
+        "ja": "〜の（値段）",
+        "role": "助詞"
+      },
+      {
+        "hi": "है",
+        "iast": "hai",
+        "ja": "です",
+        "role": "です・ます"
+      }
+    ]
   },
   {
     "id": "discount",
@@ -1195,7 +2357,33 @@
             "iast": "bīs rupaye kam kījie",
             "kana": "ビース ルパイェー カム キージエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "बीस",
+            "iast": "bīs",
+            "ja": "20",
+            "role": "数・量"
+          },
+          {
+            "hi": "रुपये",
+            "iast": "rupaye",
+            "ja": "ルピー",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "कम",
+            "iast": "kam",
+            "ja": "少なく（安く）",
+            "role": "様子"
+          },
+          {
+            "hi": "कीजिए",
+            "iast": "kījie",
+            "ja": "してください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "値段を下げてください",
@@ -1213,11 +2401,51 @@
             "iast": "dām kam kījie",
             "kana": "ダーム カム キージエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "दाम",
+            "iast": "dām",
+            "ja": "値段",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "कम",
+            "iast": "kam",
+            "ja": "少なく（安く）",
+            "role": "様子"
+          },
+          {
+            "hi": "कीजिए",
+            "iast": "kījie",
+            "ja": "してください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": null,
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "थोड़ा",
+        "iast": "thoṛā",
+        "ja": "少し",
+        "role": "数・量"
+      },
+      {
+        "hi": "कम",
+        "iast": "kam",
+        "ja": "少なく（安く）",
+        "role": "様子"
+      },
+      {
+        "hi": "कीजिए",
+        "iast": "kījie",
+        "ja": "してください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "need-water",
@@ -1256,7 +2484,27 @@
             "iast": "mujhe cāy cāhie",
             "kana": "ムジェー チャーイ チャーヒエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "मुझे",
+            "iast": "mujhe",
+            "ja": "私には",
+            "role": "だれ"
+          },
+          {
+            "hi": "चाय",
+            "iast": "cāy",
+            "ja": "お茶",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "चाहिए",
+            "iast": "cāhie",
+            "ja": "必要だ（ほしい）",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "会計をお願いします（伝票がほしい）",
@@ -1274,11 +2522,51 @@
             "iast": "mujhe bil cāhie",
             "kana": "ムジェー ビル チャーヒエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "मुझे",
+            "iast": "mujhe",
+            "ja": "私には",
+            "role": "だれ"
+          },
+          {
+            "hi": "बिल",
+            "iast": "bil",
+            "ja": "伝票・会計",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "चाहिए",
+            "iast": "cāhie",
+            "ja": "必要だ（ほしい）",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "मुझे は「私に」。\n「私は」ではなく「私には」の形で文を作ります。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "मुझे",
+        "iast": "mujhe",
+        "ja": "私には",
+        "role": "だれ"
+      },
+      {
+        "hi": "पानी",
+        "iast": "pānī",
+        "ja": "水",
+        "role": "もの・こと"
+      },
+      {
+        "hi": "चाहिए",
+        "iast": "cāhie",
+        "ja": "必要だ（ほしい）",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "bill",
@@ -1317,7 +2605,21 @@
             "iast": "pānī dījie",
             "kana": "パーニー ディージエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "पानी",
+            "iast": "pānī",
+            "ja": "水",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "दीजिए",
+            "iast": "dījie",
+            "ja": "ください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "ロティを3枚ください",
@@ -1335,11 +2637,45 @@
             "iast": "tīn roṭī dījie",
             "kana": "ティーン ローティー ディージエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "तीन",
+            "iast": "tīn",
+            "ja": "3",
+            "role": "数・量"
+          },
+          {
+            "hi": "रोटी",
+            "iast": "roṭī",
+            "ja": "ロティ（薄焼きパン）",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "दीजिए",
+            "iast": "dījie",
+            "ja": "ください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "दीजिए は「ください」。\nほしい物や金額を前に置いて頼めます。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "बिल",
+        "iast": "bil",
+        "ja": "伝票・会計",
+        "role": "もの・こと"
+      },
+      {
+        "hi": "दीजिए",
+        "iast": "dījie",
+        "ja": "ください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "upi",
@@ -1378,7 +2714,27 @@
             "iast": "kārḍ caltā hai",
             "kana": "カールド チャルター ハェ"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "कार्ड",
+            "iast": "kārḍ",
+            "ja": "カード",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "चलता",
+            "iast": "caltā",
+            "ja": "使える（通る）",
+            "role": "動詞"
+          },
+          {
+            "hi": "है",
+            "iast": "hai",
+            "ja": "〜ます",
+            "role": "です・ます"
+          }
+        ]
       },
       {
         "ja": "500ルピー札は使えますか",
@@ -1396,11 +2752,57 @@
             "iast": "pāṃc sau kā noṭ calegā",
             "kana": "パーンチ サォ カー ノート チャレーガー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "पाँच सौ",
+            "iast": "pāṃc sau",
+            "ja": "500",
+            "role": "数・量"
+          },
+          {
+            "hi": "का",
+            "iast": "kā",
+            "ja": "〜の",
+            "role": "助詞"
+          },
+          {
+            "hi": "नोट",
+            "iast": "noṭ",
+            "ja": "お札",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "चलेगा",
+            "iast": "calegā",
+            "ja": "使える（通るだろう）",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": null,
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "यूपीआई",
+        "iast": "yūpīāī",
+        "ja": "UPI（スマホ決済）",
+        "role": "もの・こと"
+      },
+      {
+        "hi": "चलता",
+        "iast": "caltā",
+        "ja": "使える（通る）",
+        "role": "動詞"
+      },
+      {
+        "hi": "है",
+        "iast": "hai",
+        "ja": "〜ます",
+        "role": "です・ます"
+      }
+    ]
   },
   {
     "id": "this-one",
@@ -1439,7 +2841,21 @@
             "iast": "vah vālā dījie",
             "kana": "ヴォ ワーラー ディージエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "वह वाला",
+            "iast": "vah vālā",
+            "ja": "あれ（あの方）",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "दीजिए",
+            "iast": "dījie",
+            "ja": "ください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "サモサを4つください",
@@ -1457,11 +2873,45 @@
             "iast": "cār samose dījie",
             "kana": "チャール サモーセー ディージエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "चार",
+            "iast": "cār",
+            "ja": "4",
+            "role": "数・量"
+          },
+          {
+            "hi": "समोसे",
+            "iast": "samose",
+            "ja": "サモサ",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "दीजिए",
+            "iast": "dījie",
+            "ja": "ください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "दीजिए は「ください」。\nほしい物や金額を前に置いて頼めます。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "यह वाला",
+        "iast": "yah vālā",
+        "ja": "これ（この方）",
+        "role": "もの・こと"
+      },
+      {
+        "hi": "दीजिए",
+        "iast": "dījie",
+        "ja": "ください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "worth-100",
@@ -1500,7 +2950,33 @@
             "iast": "pacās rupaye kā dījie",
             "kana": "パチャース ルパイェー カー ディージエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "पचास",
+            "iast": "pacās",
+            "ja": "50",
+            "role": "数・量"
+          },
+          {
+            "hi": "रुपये",
+            "iast": "rupaye",
+            "ja": "ルピー",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "का",
+            "iast": "kā",
+            "ja": "〜分の",
+            "role": "助詞"
+          },
+          {
+            "hi": "दीजिए",
+            "iast": "dījie",
+            "ja": "ください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "200ルピー分ください",
@@ -1518,11 +2994,63 @@
             "iast": "do sau rupaye kā dījie",
             "kana": "ドー サォ ルパイェー カー ディージエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "दो सौ",
+            "iast": "do sau",
+            "ja": "200",
+            "role": "数・量"
+          },
+          {
+            "hi": "रुपये",
+            "iast": "rupaye",
+            "ja": "ルピー",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "का",
+            "iast": "kā",
+            "ja": "〜分の",
+            "role": "助詞"
+          },
+          {
+            "hi": "दीजिए",
+            "iast": "dījie",
+            "ja": "ください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "दीजिए は「ください」。\nほしい物や金額を前に置いて頼めます。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "सौ",
+        "iast": "sau",
+        "ja": "100",
+        "role": "数・量"
+      },
+      {
+        "hi": "रुपये",
+        "iast": "rupaye",
+        "ja": "ルピー",
+        "role": "もの・こと"
+      },
+      {
+        "hi": "का",
+        "iast": "kā",
+        "ja": "〜分の",
+        "role": "助詞"
+      },
+      {
+        "hi": "दीजिए",
+        "iast": "dījie",
+        "ja": "ください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "no-bag",
@@ -1561,7 +3089,33 @@
             "iast": "mujhe cīnī nahīṃ cāhie",
             "kana": "ムジェー チーニー ナヒーン チャーヒエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "मुझे",
+            "iast": "mujhe",
+            "ja": "私には",
+            "role": "だれ"
+          },
+          {
+            "hi": "चीनी",
+            "iast": "cīnī",
+            "ja": "砂糖",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "नहीं",
+            "iast": "nahīṃ",
+            "ja": "〜ない",
+            "role": "打ち消し"
+          },
+          {
+            "hi": "चाहिए",
+            "iast": "cāhie",
+            "ja": "必要だ",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "氷はいりません",
@@ -1579,11 +3133,63 @@
             "iast": "mujhe barf nahīṃ cāhie",
             "kana": "ムジェー バルフ ナヒーン チャーヒエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "मुझे",
+            "iast": "mujhe",
+            "ja": "私には",
+            "role": "だれ"
+          },
+          {
+            "hi": "बर्फ़",
+            "iast": "barf",
+            "ja": "氷",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "नहीं",
+            "iast": "nahīṃ",
+            "ja": "〜ない",
+            "role": "打ち消し"
+          },
+          {
+            "hi": "चाहिए",
+            "iast": "cāhie",
+            "ja": "必要だ",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "मुझे は「私に」。\n「私は」ではなく「私には」の形で文を作ります。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "मुझे",
+        "iast": "mujhe",
+        "ja": "私には",
+        "role": "だれ"
+      },
+      {
+        "hi": "बैग",
+        "iast": "baig",
+        "ja": "袋",
+        "role": "もの・こと"
+      },
+      {
+        "hi": "नहीं",
+        "iast": "nahīṃ",
+        "ja": "〜ない",
+        "role": "打ち消し"
+      },
+      {
+        "hi": "चाहिए",
+        "iast": "cāhie",
+        "ja": "必要だ",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "less-chili",
@@ -1622,7 +3228,27 @@
             "iast": "cīnī kam ḍālie",
             "kana": "チーニー カム ダーリエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "चीनी",
+            "iast": "cīnī",
+            "ja": "砂糖",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "कम",
+            "iast": "kam",
+            "ja": "少なく",
+            "role": "様子"
+          },
+          {
+            "hi": "डालिए",
+            "iast": "ḍālie",
+            "ja": "入れてください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "油は控えめにしてください",
@@ -1640,11 +3266,51 @@
             "iast": "tel kam ḍālie",
             "kana": "テール カム ダーリエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "तेल",
+            "iast": "tel",
+            "ja": "油",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "कम",
+            "iast": "kam",
+            "ja": "少なく",
+            "role": "様子"
+          },
+          {
+            "hi": "डालिए",
+            "iast": "ḍālie",
+            "ja": "入れてください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "मिर्च",
+        "iast": "mirc",
+        "ja": "唐辛子",
+        "role": "もの・こと"
+      },
+      {
+        "hi": "कम",
+        "iast": "kam",
+        "ja": "少なく",
+        "role": "様子"
+      },
+      {
+        "hi": "डालिए",
+        "iast": "ḍālie",
+        "ja": "入れてください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "come-tomorrow",
@@ -1683,7 +3349,33 @@
             "iast": "kal āṭh baje āie",
             "kana": "カル アート バジェー アーイエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "कल",
+            "iast": "kal",
+            "ja": "明日",
+            "role": "時"
+          },
+          {
+            "hi": "आठ",
+            "iast": "āṭh",
+            "ja": "8",
+            "role": "数・量"
+          },
+          {
+            "hi": "बजे",
+            "iast": "baje",
+            "ja": "時に",
+            "role": "時"
+          },
+          {
+            "hi": "आइए",
+            "iast": "āie",
+            "ja": "来てください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "今日の夕方に来てください",
@@ -1701,11 +3393,63 @@
             "iast": "āj śām ko āie",
             "kana": "アージ シャーム コー アーイエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "आज",
+            "iast": "āj",
+            "ja": "今日",
+            "role": "時"
+          },
+          {
+            "hi": "शाम",
+            "iast": "śām",
+            "ja": "夕方",
+            "role": "時"
+          },
+          {
+            "hi": "को",
+            "iast": "ko",
+            "ja": "〜に",
+            "role": "助詞"
+          },
+          {
+            "hi": "आइए",
+            "iast": "āie",
+            "ja": "来てください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": "「〜イエ」で終わると、ていねいなお願いです。\nबोलिए（話して）、रोकिए（止めて）も同じ形。",
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "कल",
+        "iast": "kal",
+        "ja": "明日",
+        "role": "時"
+      },
+      {
+        "hi": "नौ",
+        "iast": "nau",
+        "ja": "9",
+        "role": "数・量"
+      },
+      {
+        "hi": "बजे",
+        "iast": "baje",
+        "ja": "時に",
+        "role": "時"
+      },
+      {
+        "hi": "आइए",
+        "iast": "āie",
+        "ja": "来てください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "leave-outside",
@@ -1744,7 +3488,27 @@
             "iast": "geṭ par rakh dījie",
             "kana": "ゲート パル ラク ディージエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "गेट",
+            "iast": "geṭ",
+            "ja": "門",
+            "role": "場所"
+          },
+          {
+            "hi": "पर",
+            "iast": "par",
+            "ja": "〜のところに",
+            "role": "助詞"
+          },
+          {
+            "hi": "रख दीजिए",
+            "iast": "rakh dījie",
+            "ja": "置いておいてください",
+            "role": "動詞"
+          }
+        ]
       },
       {
         "ja": "ここに置いてください",
@@ -1762,11 +3526,39 @@
             "iast": "yahāṃ rakh dījie",
             "kana": "ヤハーン ラク ディージエー"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "यहाँ",
+            "iast": "yahāṃ",
+            "ja": "ここに",
+            "role": "場所"
+          },
+          {
+            "hi": "रख दीजिए",
+            "iast": "rakh dījie",
+            "ja": "置いてください",
+            "role": "動詞"
+          }
+        ]
       }
     ],
     "pattern_note_ja": null,
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "बाहर",
+        "iast": "bāhar",
+        "ja": "外に",
+        "role": "場所"
+      },
+      {
+        "hi": "रख दीजिए",
+        "iast": "rakh dījie",
+        "ja": "置いておいてください",
+        "role": "動詞"
+      }
+    ]
   },
   {
     "id": "broken",
@@ -1805,7 +3597,27 @@
             "iast": "esī kharāb hai",
             "kana": "エースィー カラーブ ハェ"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "एसी",
+            "iast": "esī",
+            "ja": "エアコン",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "खराब",
+            "iast": "kharāb",
+            "ja": "壊れている",
+            "role": "様子"
+          },
+          {
+            "hi": "है",
+            "iast": "hai",
+            "ja": "です",
+            "role": "です・ます"
+          }
+        ]
       },
       {
         "ja": "扇風機が壊れています",
@@ -1823,10 +3635,50 @@
             "iast": "paṅkhā kharāb hai",
             "kana": "パンカー カラーブ ハェ"
           }
-        }
+        },
+        "parts": [
+          {
+            "hi": "पंखा",
+            "iast": "paṅkhā",
+            "ja": "扇風機",
+            "role": "もの・こと"
+          },
+          {
+            "hi": "खराब",
+            "iast": "kharāb",
+            "ja": "壊れている",
+            "role": "様子"
+          },
+          {
+            "hi": "है",
+            "iast": "hai",
+            "ja": "です",
+            "role": "です・ます"
+          }
+        ]
       }
     ],
     "pattern_note_ja": null,
-    "review_status": "ai_checked"
+    "review_status": "ai_checked",
+    "parts": [
+      {
+        "hi": "यह",
+        "iast": "yah",
+        "ja": "これは",
+        "role": "もの・こと"
+      },
+      {
+        "hi": "खराब",
+        "iast": "kharāb",
+        "ja": "壊れている",
+        "role": "様子"
+      },
+      {
+        "hi": "है",
+        "iast": "hai",
+        "ja": "です",
+        "role": "です・ます"
+      }
+    ]
   }
 ]

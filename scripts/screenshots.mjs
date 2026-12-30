@@ -65,6 +65,7 @@ async function open({ events, theme = 'light', fontSize = 'normal', voice = true
   return page;
 }
 
+const resume = (page) => page.getByRole('button', { name: /^(はじめる|つづきから)：/ }).click();
 const click = (page, name) => page.getByRole('button', { name, exact: true }).click();
 async function shot(page, name) {
   await page.evaluate(() => document.fonts.ready);
@@ -88,14 +89,16 @@ let page = await open();
 await shot(page, '01-welcome');
 await click(page, '男性の形');
 await shot(page, '01b-start');
-await click(page, 'はじめる');
+await resume(page);
+await shot(page, '01c-basics');
+await click(page, '最初の文へ');
 await shot(page, '02-new-listen');
 await click(page, '次へ：まねして言う');
 await shot(page, '03-new-mimic');
 
 page = await open({ events: sample() });
 await shot(page, '03b-start-day36');
-await click(page, 'はじめる');
+await resume(page);
 await shot(page, '04-review-question');
 await click(page, '答え合わせ');
 await shot(page, '05-review-answer');
@@ -127,7 +130,7 @@ await click(page, '今日');
 await click(page, 'やめる').catch(() => {});
 
 page = await open({ events: sample(), theme: 'dark', fontSize: 'xlarge' });
-await click(page, 'はじめる');
+await resume(page);
 await shot(page, '12-dark-xlarge');
 await click(page, '答え合わせ');
 await shot(page, '13-dark-xlarge-answer');
@@ -137,7 +140,8 @@ await shot(page, '14-listen');
 
 page = await open({ voice: false });
 await click(page, '男性の形');
-await click(page, 'はじめる');
+await resume(page);
+await click(page, '最初の文へ');
 await page.waitForTimeout(1800);
 await page.getByText('ヒンディー語の声がありません').click();
 await shot(page, '15-no-voice');

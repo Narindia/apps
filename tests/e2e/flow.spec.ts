@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { button, fakeVoices, finishNewPhrase, finishSwapAndSound, number, openRecords, start, type FakeSpeech } from './helpers';
+import { button, fakeVoices, finishNewPhrase, finishSwapAndSound, number, openRecords, resume, start, type FakeSpeech } from './helpers';
 
 const DAY1 = new Date('2026-03-02T09:00:00+05:30');
 
@@ -39,6 +39,8 @@ test('1枚だけで閉じても保存され、達成扱いになり、続きか�
   const again = await context.newPage();
   await again.clock.setFixedTime(DAY1);
   await again.goto('./');
+  await expect(again.locator('.menu [aria-current]')).toContainText('入れ替え');
+  await resume(again);
   await expect(again.getByText('今日の記録はつきました。いつでもやめられます。')).toBeVisible();
   await expect(again.getByText('入れ替え 1/3')).toBeVisible();
   await openRecords(again);
@@ -52,13 +54,14 @@ test('日付を進めると予定どおり復習が出る。午前3時が区切�
 
   await page.clock.setFixedTime(new Date('2026-03-03T02:50:00+05:30'));
   await page.reload();
+  await resume(page);
   await expect(page.getByText('入れ替え 1/3')).toBeVisible();
 
   await page.clock.setFixedTime(new Date('2026-03-03T03:10:00+05:30'));
   await page.reload();
-  await expect(page.getByRole('heading', { name: /今日は約/ })).toBeVisible();
-  await expect(page.locator('.menu')).toContainText('復習1つ');
-  await button(page, 'はじめる').click();
+  await expect(page.getByRole('heading', { name: '毎日5分、この順にやります' })).toBeVisible();
+  await expect(page.locator('.menu')).toContainText('次はここ 1つ');
+  await resume(page);
   await expect(page.getByText('復習 1/1')).toBeVisible();
   await button(page, '答え合わせ').click();
   await button(page, '言えた').click();
@@ -184,15 +187,22 @@ test('聞き分けにも「変だと思う」がある', async ({ page }) => {
   await expect(page.getByText(/聞き分け：/)).toBeVisible();
 });
 
-test('何をすればいいかが画面に出て、使い方を開いて戻れる', async ({ page }) => {
-  await start(page);
-  await expect(page.locator('.todo')).toContainText('「▶ 聞く」で音を聞く');
-  await expect(page.locator('.progress [aria-current]')).toHaveText('新しい');
-  await expect(page.locator('.where')).toContainText('3つ中1つ目');
+test('全体像、文のしくみ、組み立てが分かる', async ({ page }) => {
+  await page.goto('./');
+  await button(page, '男性の形').click();
+  await expect(page.locator('.menu li')).toHaveCount(4);
+  await expect(page.locator('.menu [aria-current]')).toContainText('新しい文');
+  await button(page, '移動中').click();
+  await resume(page);
+  await expect(page.getByRole('heading', { name: '始める前に、3つだけ' })).toBeVisible();
+  await button(page, '最初の文へ').click();
+  await expect(page.locator('.parts tbody tr')).toHaveCount(2);
+  await expect(page.locator('.parts tbody tr').first()).toContainText('ゆっくり');
+  await button(page, '文のしくみ').click();
+  await expect(page.locator('.basics > li')).toHaveCount(7);
+  await button(page, '戻る').click();
+  await button(page, '全体を見る').click();
+  await expect(button(page, '✓ 移動中')).toBeVisible();
   await button(page, '使い方').click();
-  await expect(page.getByRole('heading', { name: '使い方' })).toBeVisible();
   await button(page, '練習に戻る').click();
-  await expect(page.getByText('新しいフレーズ：1/3 聞く')).toBeVisible();
-  await openRecords(page);
-  await expect(page.getByRole('heading', { name: 'どこまで進むか' })).toBeVisible();
 });

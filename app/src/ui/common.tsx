@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { canRecord, preparePlayer, startRecording, type ActiveRecording } from '../audio/record';
 import { RATE_NORMAL, RATE_SLOW, speak, stopSpeaking } from '../audio/speech';
-import { phrases } from '../core/content';
-import { cardStates } from '../core/schedule';
 import type { Phrase, ReviewStatus, Utterance } from '../core/types';
 import { addRecording, latestRecording, type Recording } from '../data/db';
 import { useStore } from './store';
@@ -154,14 +152,8 @@ export function ReviewMark({ item }: { item: { id: string; review_status: Review
   );
 }
 
-/** 同じ共通点のフレーズを3つ覚えたら、2行で見せる。 */
+/** この文の形のポイント（2行）。 */
 export function PatternNote({ phrase }: { phrase: Phrase }) {
-  const { events } = useStore();
   if (!phrase.pattern_note_ja) return null;
-  const states = cardStates(events);
-  const known = phrases.filter(
-    (p) => p.pattern_note_ja === phrase.pattern_note_ja && (states.has(p.id) || p.id === phrase.id),
-  );
-  if (known.length < 3) return null;
   return <p className="pattern">{phrase.pattern_note_ja}</p>;
 }

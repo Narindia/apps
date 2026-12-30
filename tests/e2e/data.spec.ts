@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import phrases from '../../content/phrases.json' with { type: 'json' };
-import { button, finishNewPhrase, number, openRecords, start } from './helpers';
+import { button, finishNewPhrase, number, openRecords, resume, start } from './helpers';
 
 test('2週間空けて開いても復習は10枚まで', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-04-10T09:00:00+05:30'));
@@ -32,7 +32,7 @@ test('2週間空けて開いても復習は10枚まで', async ({ page }) => {
   await button(page, '置き換える').click();
   await expect(page.getByText('読み込みました。')).toBeVisible();
   await button(page, '今日').click();
-  await button(page, 'はじめる').click();
+  await resume(page);
   await expect(page.getByText('復習 1/10')).toBeVisible();
 });
 
@@ -97,7 +97,8 @@ test('機内モードで開けて、外部への通信がない', async ({ page,
   await page.reload();
   await context.setOffline(true);
   await page.reload();
-  await button(page, 'はじめる').click();
+  await resume(page);
+  await button(page, '最初の文へ').click();
   await expect(page.getByText('新しいフレーズ：1/3 聞く')).toBeVisible();
   await finishNewPhrase(page);
   await button(page, '答え合わせ').click();

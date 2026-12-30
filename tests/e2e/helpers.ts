@@ -43,8 +43,11 @@ export const button = (page: Page, name: string | RegExp) =>
 export async function start(page: Page) {
   await page.goto('./');
   await button(page, '男性の形').click();
-  await button(page, 'はじめる').click();
+  await resume(page);
+  await button(page, '最初の文へ').click();
 }
+
+export const resume = (page: Page) => button(page, /^(はじめる|つづきから)：/).click();
 
 export async function finishNewPhrase(page: Page) {
   await button(page, '次へ：まねして言う').click();

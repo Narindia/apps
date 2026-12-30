@@ -1,6 +1,7 @@
 import { phrases, soundPairs } from '../core/content';
 import { addDays } from '../core/day';
-import { SWAP_COUNT, planToday, type Plan } from '../core/plan';
+import type { Settings } from '../core/events';
+import { SWAP_COUNT, planToday, type Plan, type Step } from '../core/plan';
 import { PHRASE_GOAL, computeStats, type Stats } from '../core/stats';
 import { useStore } from './store';
 
@@ -68,44 +69,93 @@ export function tomorrowText(events: Parameters<typeof planToday>[2], today: str
   return `明日：${parts.join('と') || '練習'}`;
 }
 
-/** その日の最初に、今日の分量と目標を見せる。 */
-export function Start({ plan, onStart, onListen, onHelp }: {
+const ROUTINE: { kind: Step['kind']; name: string; what: string }[] = [
+  { kind: 'review', name: '復習', what: '前に覚えた文を、日本語を見て言う' },
+  { kind: 'new', name: '新しい文', what: '1つだけ。意味と組み立てを見て、まねる' },
+  { kind: 'swap', name: '入れ替え', what: '覚えた文の語を替えて、別の文を作る' },
+  { kind: 'sound', name: '聞き分け', what: '日本語にない音の違いに耳を慣らす' },
+];
+
+const ANCHORS: [Settings['anchor'], string][] = [
+  ['morning', '朝の飲み物のあと'],
+  ['commute', '移動中'],
+  ['night', '寝る前'],
+];
+
+/** 全体像：毎日やること、今日の状況、次にやること、目標。 */
+export function Start({ plan, step, onStart, onListen, onHelp, onGrammar }: {
   plan: Plan;
+  step: Step;
   onStart: () => void;
   onListen: () => void;
   onHelp: () => void;
+  onGrammar: () => void;
 }) {
-  const { events, today } = useStore();
+  const { events, today, settings, setSettings } = useStore();
   const stats = computeStats(events, today);
-  const rows: [string, string][] = [
-    ...(plan.reviews.length ? [['復習', `${plan.reviews.length}つ`] as [string, string]] : []),
-    ...(plan.newPhrase ? [['新しい言葉', '1つ'] as [string, string]] : []),
-    ['入れ替え', `${SWAP_COUNT}回`],
-    ['聞き分け', `${plan.sounds.length}問`],
-  ];
+  const studied = stats.days.has(today);
+  const started = events.some((e) => e.day === today && ['review', 'new', 'swap', 'sound'].includes(e.type));
+  const status: Record<string, { amount: string; done: boolean }> = {
+    review: { amount: plan.reviews.length ? `${plan.reviews.length}つ` : 'なし', done: plan.reviews.every((r) => r.done) },
+    new: { amount: plan.newPhrase ? '1つ' : 'お休み', done: plan.newPhrase?.done ?? true },
+    swap: { amount: `${SWAP_COUNT}回`, done: (plan.swap?.done ?? 0) >= SWAP_COUNT },
+    sound: { amount: `${plan.sounds.length}問`, done: plan.sounds.every((s) => s.done) },
+  };
+  const next = ROUTINE.find((r) => r.kind === step.kind);
   return (
     <>
-      <div className="body start">
-        <p className="day">{stats.totalDays + 1}日目</p>
-        <h1>今日は約{minutesLeft(plan)}分</h1>
+      <div className="body">
+        <p className="day">
+          {stats.totalDays + (studied ? 0 : 1)}日目・あと約{minutesLeft(plan)}分
+        </p>
+        <h1>毎日5分、この順にやります</h1>
         <ol className="menu">
-          {rows.map(([name, amount]) => (
-            <li key={name}>
-              <span>{name}</span>
-              <b>{amount}</b>
-            </li>
-          ))}
+          {ROUTINE.map((r) => {
+            const s = status[r.kind]!;
+            const empty = s.amount === 'なし' || s.amount === 'お休み';
+            const now = r.kind === step.kind;
+            return (
+              <li key={r.kind} aria-current={now ? 'step' : undefined} className={empty ? 'empty' : ''}>
+                <div>
+                  <b>{r.name}</b>
+                  <span>{r.what}</span>
+                </div>
+                <em>{empty ? s.amount : s.done ? '✓ 済' : now ? `次はここ ${s.amount}` : s.amount}</em>
+              </li>
+            );
+          })}
         </ol>
-        <p className="muted">最初の1つができれば、今日の記録がつきます。途中でやめても大丈夫です。</p>
+        <p className="muted">最初の1つで今日の記録がつきます。途中でやめても続きから始まります。</p>
+        <fieldset>
+          <legend>いつやるか決めておくと続きます</legend>
+          <div className="row">
+            {ANCHORS.map(([value, label]) => (
+              <button
+                key={value}
+                className="chip"
+                aria-pressed={settings.anchor === value}
+                onClick={() => setSettings({ anchor: settings.anchor === value ? '' : value })}
+              >
+                {settings.anchor === value ? '✓ ' : ''}
+                {label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <div className="row">
+          <button className="soft" onClick={onGrammar}>
+            文のしくみ
+          </button>
+          <button className="soft" onClick={onHelp}>
+            使い方
+          </button>
+        </div>
         <NextGoal stats={stats} />
-        <button className="link" onClick={onHelp}>
-          使い方を見る
-        </button>
       </div>
       <div className="actions">
         <button onClick={onListen}>🎧 耳だけで聞く</button>
         <button className="primary" onClick={onStart}>
-          はじめる
+          {started ? `つづきから：${next?.name}` : `はじめる：${next?.name}`}
         </button>
       </div>
     </>
