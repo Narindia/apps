@@ -15,6 +15,8 @@ const part = z.strictObject({
   iast: text,
   hi_f: text.regex(DEVANAGARI).optional(),
   iast_f: text.optional(),
+  kana: text,
+  kana_f: text.optional(),
   ja: text,
   role: text,
 });
@@ -41,6 +43,12 @@ function checkUtterance(u: Utterance, ctx: z.RefinementCtx) {
     m: [u.parts.map((p) => p.hi), u.parts.map((p) => p.iast)],
     f: [u.parts.map((p) => p.hi_f ?? p.hi), u.parts.map((p) => p.iast_f ?? p.iast)],
   };
+  for (const g of ['m', 'f'] as const) {
+    const kana = u.parts.map((p) => (g === 'f' ? (p.kana_f ?? p.kana) : p.kana)).join(' ');
+    if (kana !== words(u.speaker_forms[g].kana).replace(/[。、？！.]/g, '')) {
+      ctx.addIssue({ code: 'custom', message: `parts のカタカナが全文と一致しません（${g}）：${u.speaker_forms[g].kana}` });
+    }
+  }
   for (const g of ['m', 'f'] as const) {
     const [hi, iast] = joined[g].map((list) => list!.join(' '));
     if (hi !== words(u.speaker_forms[g].hi) || iast !== words(u.speaker_forms[g].iast)) {
@@ -78,7 +86,7 @@ const basic = z.strictObject({
   title_ja: text,
   body_ja: text,
   review_status: status,
-  examples: z.array(z.strictObject({ hi: text, iast: text, ja: text })).min(1),
+  examples: z.array(z.strictObject({ hi: text, iast: text, kana: text, ja: text })).min(1),
 });
 
 export const schemas = {

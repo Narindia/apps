@@ -119,8 +119,8 @@ export function todaysChange(events: AppEvent[], today: string): string {
   );
   const now = computeStats(events, today);
   const line = (label: string, a: number, b: number) => `${label}が ${a} → ${b} になりました`;
-  if (now.mastered > before.mastered) return line('迷わず言えるフレーズ', before.mastered, now.mastered);
-  if (now.learned > before.learned) return line('覚え始めたフレーズ', before.learned, now.learned);
+  if (now.mastered > before.mastered) return line('定着した文', before.mastered, now.mastered);
+  if (now.learned > before.learned) return line('習った文', before.learned, now.learned);
   if (now.realUse > before.realUse) return line('現実で使った回数', before.realUse, now.realUse);
   if (now.utterancesTotal > before.utterancesTotal) {
     return line('声に出した累計回数', before.utterancesTotal, now.utterancesTotal);

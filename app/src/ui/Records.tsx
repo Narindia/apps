@@ -109,7 +109,7 @@ function Numbers({ stats }: { stats: Stats }) {
     ['声に出した累計', `${stats.utterancesTotal}回`],
     ['累計学習時間', formatDuration(stats.studyMs)],
     ['聞いた時間', formatDuration(stats.listenMs)],
-    ['迷わず言えるフレーズ', `${stats.mastered} / ${PHRASE_GOAL}`],
+    ['定着した文', `${stats.mastered} / ${PHRASE_GOAL}`],
     ['現実で使った回数', `${stats.realUse}回`],
   ];
   return (
@@ -195,7 +195,7 @@ function SettingsSection() {
       <h2>設定</h2>
       <Choice name="gender" label="話し手の形" options={[['m', '男性'], ['f', '女性']]} />
       <Choice name="silent" label="声を出せない場所" options={[[false, '声に出す'], [true, '心の中で言う']]} />
-      <Choice name="kana" label="カタカナ（音の目安）" options={[[false, '出さない'], [true, '出す']]} />
+      <Choice name="romaji" label="ローマ字" options={[[false, '出さない'], [true, '出す']]} />
       <Choice name="fontSize" label="文字の大きさ" options={[['normal', '標準'], ['large', '大'], ['xlarge', '特大']]} />
       <Choice name="theme" label="画面の色" options={[['auto', '端末に合わせる'], ['light', '明るい'], ['dark', '暗い']]} />
     </section>
@@ -249,7 +249,7 @@ function DataSection() {
   return (
     <section className="card">
       <h2>記録の書き出しと読み込み</h2>
-      <p className="muted">記録はこの端末の中だけにあります。機種変更や万一に備えて書き出してください。録音は含みません。</p>
+      <p className="muted">記録はこの端末の中だけにあります。機種変更や万一に備えて書き出してください。</p>
       <ExportReminder />
       <button className="soft big" onClick={() => void exportData()}>
         書き出す

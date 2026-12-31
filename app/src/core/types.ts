@@ -14,6 +14,8 @@ export interface Part {
   iast: string;
   hi_f?: string;
   iast_f?: string;
+  kana: string;
+  kana_f?: string;
   ja: string;
   role: string;
 }
@@ -63,5 +65,5 @@ export interface Basic {
   title_ja: string;
   body_ja: string;
   review_status: ReviewStatus;
-  examples: { hi: string; iast: string; ja: string }[];
+  examples: { hi: string; iast: string; kana: string; ja: string }[];
 }

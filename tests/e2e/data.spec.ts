@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import phrases from '../../content/phrases.json' with { type: 'json' };
-import { button, finishNewPhrase, number, openRecords, resume, start } from './helpers';
+import { build, button, finishNewPhrase, number, openRecords, phrases, resume, start } from './helpers';
 
 test('2週間空けて開いても復習は10枚まで', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-04-10T09:00:00+05:30'));
@@ -31,7 +30,7 @@ test('2週間空けて開いても復習は10枚まで', async ({ page }) => {
   });
   await button(page, '置き換える').click();
   await expect(page.getByText('読み込みました。')).toBeVisible();
-  await button(page, '今日').click();
+  await button(page, 'レッスン').click();
   await resume(page);
   await expect(page.getByText('復習 1/10')).toBeVisible();
 });
@@ -39,8 +38,7 @@ test('2週間空けて開いても復習は10枚まで', async ({ page }) => {
 test('書き出したデータを空の端末に読み込むと、数字が一致する', async ({ page, browser }, info) => {
   await start(page);
   await finishNewPhrase(page);
-  await button(page, '答え合わせ').click();
-  await button(page, '言い終えた').click();
+  await build(page, phrases[0]!.swaps[0]!);
   await openRecords(page);
   await button(page, '使えた').click();
   const before = await page.locator('.numbers').innerText();
@@ -98,10 +96,8 @@ test('機内モードで開けて、外部への通信がない', async ({ page,
   await context.setOffline(true);
   await page.reload();
   await resume(page);
-  await button(page, '最初の文へ').click();
-  await expect(page.getByText('新しいフレーズ：1/3 聞く')).toBeVisible();
   await finishNewPhrase(page);
-  await button(page, '答え合わせ').click();
+  await build(page, phrases[0]!.swaps[0]!);
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.fonts.check('400 20px "Noto Sans Devanagari"', 'ह'))).toBe(true);
   expect(external).toEqual([]);
