@@ -17,6 +17,9 @@ export function App() {
   const [today, setToday] = useState(() => learningDay(Date.now()));
   const [tab, setTab] = useState<'today' | 'records'>('today');
   const [saveFailed, setSaveFailed] = useState(false);
+  const [inLesson, setInLesson] = useState(false);
+  const [first, setFirst] = useState(false);
+  const [introduced, setIntroduced] = useState(false);
   const unsaved = useRef<AppEvent[]>([]);
   const settingsRef = useRef(settings);
   const voice = useHindiVoice();
@@ -117,26 +120,41 @@ export function App() {
     <StoreContext.Provider value={store}>
       <div className="app">
         {settings.gender === null ? (
-          <Welcome
-            onChoose={(gender) => setSettings({ gender })}
-          />
+          introduced ? (
+            <Gender
+              onChoose={(gender) => {
+                setFirst(true);
+                setSettings({ gender });
+              }}
+            />
+          ) : (
+            <Welcome onStart={() => setIntroduced(true)} />
+          )
         ) : (
           <>
-            <nav className="tabs">
-              <button aria-current={tab === 'today' ? 'page' : undefined} onClick={() => setTab('today')}>
-                今日
-              </button>
-              <button aria-current={tab === 'records' ? 'page' : undefined} onClick={() => setTab('records')}>
-                記録・設定
-              </button>
-            </nav>
+            {!inLesson && (
+              <nav className="tabs">
+                <button aria-current={tab === 'today' ? 'page' : undefined} onClick={() => setTab('today')}>
+                  レッスン
+                </button>
+                <button
+                  aria-current={tab === 'records' ? 'page' : undefined}
+                  onClick={() => {
+                    setFirst(false);
+                    setTab('records');
+                  }}
+                >
+                  記録・設定
+                </button>
+              </nav>
+            )}
             {saveFailed && (
               <div className="alert" role="alert">
                 保存できませんでした。空き容量を確認してください。
                 <button onClick={flush}>保存し直す</button>
               </div>
             )}
-            {tab === 'today' ? <Today key={today} /> : <Records />}
+            {tab === 'today' ? <Today key={today} first={first} onLesson={setInLesson} /> : <Records />}
           </>
         )}
       </div>
@@ -146,21 +164,36 @@ export function App() {
 
 const newId = () => crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
-function Welcome({ onChoose }: { onChoose: (g: 'm' | 'f') => void }) {
+function Welcome({ onStart }: { onStart: () => void }) {
   return (
     <main className="screen">
       <div className="body welcome">
-        <h1>ひとこと ヒンディー</h1>
-        <p>1日5分。インドでよく使う一言を、声に出して覚えます。</p>
-        <p className="question">あなたが話すときの形はどちらですか？</p>
-        <p className="muted">ヒンディー語は話し手の性別で動詞が変わります。あとで変更できます。</p>
+        <h1>ヒンディー語で、ひとこと話せるようになる</h1>
+        <p>1日1回、約5分。ことばを覚えて、並べて文を作り、声に出します。</p>
+        <p>ヒンディー語は日本語と同じように、動詞があとに来ます。</p>
+      </div>
+      <div className="actions">
+        <button className="primary" onClick={onStart}>
+          はじめる
+        </button>
+      </div>
+    </main>
+  );
+}
+
+function Gender({ onChoose }: { onChoose: (g: 'm' | 'f') => void }) {
+  return (
+    <main className="screen">
+      <div className="body welcome">
+        <h1>どちらの話し方で覚えますか</h1>
+        <p>ヒンディー語は、話す人の性別で少し変わります。あとで変更できます。</p>
       </div>
       <div className="actions">
         <button className="primary" onClick={() => onChoose('m')}>
-          男性の形
+          男性
         </button>
         <button className="primary" onClick={() => onChoose('f')}>
-          女性の形
+          女性
         </button>
       </div>
     </main>

@@ -18,7 +18,7 @@ export function WeeklyPhrase({ phrases }: { phrases: Phrase[] }) {
   return (
     <section className="card">
       <h2>今週、誰かに使ってみる</h2>
-      <p className="weekly">{form.iast}</p>
+      <p className="weekly">{form.kana}</p>
       <p className="deva" lang="hi">
         {form.hi}
       </p>

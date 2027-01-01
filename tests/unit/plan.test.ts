@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { conversationPrompt } from '../../app/src/core/conversation';
-import { phrases, sceneById, soundPairs } from '../../app/src/core/content';
+import { phrases, sceneById } from '../../app/src/core/content';
 import { addDays } from '../../app/src/core/day';
 import { parseExport, type AppEvent } from '../../app/src/core/events';
 import { nextStep, planToday, swapItems } from '../../app/src/core/plan';
@@ -13,7 +13,7 @@ const learn = (day: string, i: number): AppEvent =>
   ({ ...base(day), type: 'new', phraseId: phrases[i]!.id, grade: 'good', silent: false });
 const review = (day: string, i: number, grade: 'good' | 'hard' | 'again' = 'good'): AppEvent =>
   ({ ...base(day), type: 'review', phraseId: phrases[i]!.id, grade, silent: false });
-const plan = (events: AppEvent[], today: string) => planToday(phrases, soundPairs, events, today);
+const plan = (events: AppEvent[], today: string) => planToday(phrases, events, today);
 
 const D = '2026-03-02';
 
@@ -21,7 +21,6 @@ describe('今日のメニュー', () => {
   it('初日は新しいフレーズから', () => {
     expect(nextStep(plan([], D))).toEqual({ kind: 'new', phraseId: phrases[0]!.id });
     expect(plan([], D).swap?.phraseId).toBe(phrases[0]!.id); // 初日は今日のフレーズで入れ替え
-    expect(plan([], D).sounds).toHaveLength(5);
   });
 
   it('覚えた翌日に復習し、言えたら間隔が延びて予定日に出る', () => {
@@ -79,8 +78,8 @@ describe('今日のメニュー', () => {
     expect(p.reviews.length).toBeGreaterThan(0);
   });
 
-  it('入れ替えは3文', () => {
-    for (const p of phrases) expect(swapItems(p)).toHaveLength(3);
+  it('ことばを替える文は2つ', () => {
+    for (const p of phrases) expect(swapItems(p)).toHaveLength(2);
   });
 
   it('今週のフレーズは週の中で変わらない', () => {

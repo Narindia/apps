@@ -10,7 +10,21 @@ const form = z.strictObject({
 
 export const wordCount = (s: string) => s.replace(/[,?!।.]/g, ' ').trim().split(/\s+/).length;
 
+const part = z.strictObject({
+  hi: text.regex(DEVANAGARI),
+  iast: text,
+  hi_f: text.regex(DEVANAGARI).optional(),
+  iast_f: text.optional(),
+  kana: text,
+  kana_f: text.optional(),
+  ja: text,
+  role: text,
+});
+
+const words = (s: string) => s.replace(/[,?!।]/g, '').trim();
+
 const utteranceShape = {
+  parts: z.array(part).min(1),
   hi: text,
   iast: text,
   ja: text,
@@ -23,6 +37,23 @@ type Utterance = z.infer<z.ZodObject<typeof utteranceShape>>;
 function checkUtterance(u: Utterance, ctx: z.RefinementCtx) {
   if (u.hi !== u.speaker_forms.m.hi || u.iast !== u.speaker_forms.m.iast) {
     ctx.addIssue({ code: 'custom', message: 'hi と iast は男性形と同じにします' });
+  }
+  // 組み立ての語を順に並べると、男女それぞれの全文になること。
+  const joined = {
+    m: [u.parts.map((p) => p.hi), u.parts.map((p) => p.iast)],
+    f: [u.parts.map((p) => p.hi_f ?? p.hi), u.parts.map((p) => p.iast_f ?? p.iast)],
+  };
+  for (const g of ['m', 'f'] as const) {
+    const kana = u.parts.map((p) => (g === 'f' ? (p.kana_f ?? p.kana) : p.kana)).join(' ');
+    if (kana !== words(u.speaker_forms[g].kana).replace(/[。、？！.]/g, '')) {
+      ctx.addIssue({ code: 'custom', message: `parts のカタカナが全文と一致しません（${g}）：${u.speaker_forms[g].kana}` });
+    }
+  }
+  for (const g of ['m', 'f'] as const) {
+    const [hi, iast] = joined[g].map((list) => list!.join(' '));
+    if (hi !== words(u.speaker_forms[g].hi) || iast !== words(u.speaker_forms[g].iast)) {
+      ctx.addIssue({ code: 'custom', message: `parts が全文と一致しません（${g}）：${u.speaker_forms[g].hi}` });
+    }
   }
   for (const g of ['m', 'f'] as const) {
     const n = wordCount(u.speaker_forms[g].hi);
@@ -50,7 +81,16 @@ const phrase = z
 
 const word = z.strictObject({ hi: text.regex(DEVANAGARI), iast: text, ja: text, en: text });
 
+const basic = z.strictObject({
+  id: text,
+  title_ja: text,
+  body_ja: text,
+  review_status: status,
+  examples: z.array(z.strictObject({ hi: text, iast: text, kana: text, ja: text })).min(1),
+});
+
 export const schemas = {
+  basics: z.array(basic),
   phrases: z.array(phrase),
   scenes: z.array(z.strictObject({ id: text, name_ja: text, role_ja: text, goal_ja: text })),
   sounds: z.array(
@@ -67,9 +107,14 @@ function nonNfc(value: unknown, path: string, out: string[]) {
 }
 
 /** 教材の問題点を文章で返す。空なら合格。 */
-export function validateContent(data: { phrases: unknown; scenes: unknown; sounds: unknown }): string[] {
+export function validateContent(data: {
+  phrases: unknown;
+  scenes: unknown;
+  sounds: unknown;
+  basics: unknown;
+}): string[] {
   const errors: string[] = [];
-  for (const name of ['phrases', 'scenes', 'sounds'] as const) {
+  for (const name of ['phrases', 'scenes', 'sounds', 'basics'] as const) {
     nonNfc(data[name], name, errors);
     const result = schemas[name].safeParse(data[name]);
     if (!result.success) {
@@ -81,7 +126,8 @@ export function validateContent(data: { phrases: unknown; scenes: unknown; sound
   const phrases = schemas.phrases.parse(data.phrases);
   const scenes = schemas.scenes.parse(data.scenes);
   const sounds = schemas.sounds.parse(data.sounds);
-  for (const [name, list] of Object.entries({ phrases, scenes, sounds })) {
+  const basics = schemas.basics.parse(data.basics);
+  for (const [name, list] of Object.entries({ phrases, scenes, sounds, basics })) {
     const seen = new Set<string>();
     for (const item of list) {
       if (seen.has(item.id)) errors.push(`${name}: IDが重複しています：${item.id}`);

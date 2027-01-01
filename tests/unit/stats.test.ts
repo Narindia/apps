@@ -125,7 +125,7 @@ describe('回数と時間', () => {
       review(addDays(MON, 4)),
     ];
     expect(computeStats(events, addDays(MON, 4)).mastered).toBe(1);
-    expect(todaysChange(events, addDays(MON, 4))).toBe('迷わず言えるフレーズが 0 → 1 になりました');
+    expect(todaysChange(events, addDays(MON, 4))).toBe('定着した文が 0 → 1 になりました');
     events.push(review(addDays(MON, 20), 'again'));
     expect(computeStats(events, addDays(MON, 20)).mastered).toBe(0);
     expect(todaysChange(events, addDays(MON, 20))).not.toContain('迷わず');

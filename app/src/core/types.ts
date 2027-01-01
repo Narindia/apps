@@ -8,7 +8,20 @@ export interface Form {
   kana: string;
 }
 
+/** 文を組み立てている語（またはまとまり）。女性形が違うときだけ _f を持つ。 */
+export interface Part {
+  hi: string;
+  iast: string;
+  hi_f?: string;
+  iast_f?: string;
+  kana: string;
+  kana_f?: string;
+  ja: string;
+  role: string;
+}
+
 export interface Utterance {
+  parts: Part[];
   hi: string;
   iast: string;
   ja: string;
@@ -45,4 +58,12 @@ export interface SoundPair {
   review_status: ReviewStatus;
   a: SoundWord;
   b: SoundWord;
+}
+
+export interface Basic {
+  id: string;
+  title_ja: string;
+  body_ja: string;
+  review_status: ReviewStatus;
+  examples: { hi: string; iast: string; kana: string; ja: string }[];
 }

@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import basics from '../../content/basics.json';
 import phrases from '../../content/phrases.json';
 import scenes from '../../content/scenes.json';
 import sounds from '../../content/sounds.json';
 import { validateContent } from '../../scripts/content-schema';
 
-const copy = () => structuredClone({ phrases, scenes, sounds });
+const copy = () => structuredClone({ phrases, scenes, sounds, basics });
 
 describe('教材の検証', () => {
   it('同梱の教材は合格し、30フレーズある', () => {
@@ -33,5 +34,13 @@ describe('教材の検証', () => {
     d.phrases[0]!.hi = long;
     d.phrases[0]!.speaker_forms.m.hi = long;
     expect(validateContent(d).join()).toContain('語数');
+  });
+});
+
+describe('組み立て', () => {
+  it('語を並べて全文にならなければ失敗する', () => {
+    const d = copy();
+    d.phrases[0]!.parts.reverse();
+    expect(validateContent(d).join()).toContain('parts');
   });
 });

@@ -27,7 +27,7 @@ body {
 }
 :lang(ja) { line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere; }
 [lang='hi'], .deva { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 1.25rem; line-height: 1.8; }
-h1 { font-size: 1.5rem; margin: 0 0 8px; }
+h1 { font-size: 1.375rem; margin: 0 0 8px; }
 h2 { font-size: 1rem; margin: 0 0 8px; }
 p { margin: 8px 0; }
 
@@ -81,36 +81,22 @@ button.link { background: none; border: none; text-decoration: underline; color:
 .badge { border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; margin-left: 6px; }
 summary { min-height: 48px; padding: 12px 0; cursor: pointer; }
 details.notice summary { padding: 4px 0; min-height: 40px; }
-.grades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.grades button { min-height: 64px; padding: 4px; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .choices button { display: flex; flex-direction: column; align-items: center; min-height: 120px; justify-content: center; }
 .choices button:disabled { opacity: 1; }
 .choices button.answer { border: 3px solid var(--accent); }
 .choices .iast { font-size: 1.5rem; font-weight: 600; }
 .register { margin-bottom: 12px; }
-.todo { display: flex; align-items: center; gap: 8px; background: var(--soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 6px 8px 6px 12px; margin: 4px 0 8px; font-weight: 600; min-height: 52px; }
-.todo p { flex: 1; margin: 0; }
-.where { padding: 2px 16px 0; }
-.where-line { display: flex; align-items: center; gap: 12px; }
-.where-line span { color: var(--muted); font-size: 0.875rem; }
-.where-line button { margin-left: auto; min-height: 40px; }
-.progress { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-.progress li { flex: 1; text-align: center; font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 0; }
-.progress li.done { background: var(--soft); color: var(--text); border-color: var(--accent); }
-.progress li[aria-current] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); font-weight: 700; }
-.start { text-align: center; }
-.start h1 { font-size: 2rem; }
 .day { color: var(--muted); margin-bottom: 0; }
-.menu { list-style: none; padding: 0; margin: 12px 0; counter-reset: n; text-align: left; }
-.menu li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: 1.125rem; counter-increment: n; }
-.menu li span::before { content: counter(n) '　'; color: var(--muted); }
+.basics { padding-left: 1.2em; }
+.basics li { margin-bottom: 20px; }
+.example { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin: 6px 0; }
+.example p { margin: 0; }
 .goal p { margin: 4px 0; }
 .goal progress { width: 100%; height: 12px; accent-color: var(--accent); }
 .roadmap { list-style: none; padding: 0; margin: 8px 0 0; }
 .roadmap li { display: flex; flex-direction: column; padding: 6px 10px; border-left: 4px solid var(--line); font-size: 0.875rem; }
 .roadmap li[aria-current] { border-left-color: var(--accent); background: var(--soft); }
-.ask { font-size: 0.8125rem; color: var(--muted); margin: 0; text-align: center; }
 .help h2 { margin-top: 16px; }
 .welcome { display: flex; flex-direction: column; justify-content: center; }
 .question { font-size: 1.25rem; font-weight: 700; margin-top: 32px; }
@@ -147,3 +133,45 @@ textarea { width: 100%; font: inherit; font-size: 1.125rem; line-height: 1.7; ba
 .file { display: block; margin: 8px 0; text-align: center; line-height: 30px; position: relative; cursor: pointer; }
 .file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
 .file:focus-within { outline: 3px solid var(--accent); }
+
+/* レッスン */
+.lesson-head { display: flex; align-items: center; gap: 12px; padding: 8px 16px 0; }
+.lesson-head progress { flex: 1; height: 14px; }
+.lesson-head .close { min-width: 48px; min-height: 48px; font-size: 1.5rem; border: 0; background: none; }
+progress { accent-color: var(--accent); }
+.tile { min-height: 52px; padding: 8px 14px; font-size: 1.125rem; font-weight: 700; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 12px; background: var(--card); }
+.tile:disabled { opacity: 0.3; }
+.tile[aria-pressed='true'] { border-color: var(--accent); opacity: 1; }
+.answer, .bank { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+.answer { min-height: 72px; padding: 8px 0 12px; border-bottom: 2px solid var(--line); margin-bottom: 20px; }
+.choices { display: flex; flex-direction: column; gap: 10px; }
+.word { text-align: center; padding: 24px 0 8px; }
+.word p { margin: 4px 0; }
+.kana-big { font-size: 1.75rem; font-weight: 700; margin: 8px 0; line-height: 1.5; }
+.word .kana-big { font-size: 2.5rem; }
+.meaning { font-size: 1.25rem; }
+.blocks { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.blocks button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); max-width: 100%; }
+.blocks b { font-size: 1.125rem; }
+.blocks .meaning { font-size: 0.875rem; }
+.blocks .deva { font-size: 0.875rem; color: var(--muted); }
+.blocks small { font-size: 0.75rem; }
+.blocks .changed button { background: var(--warn); }
+.feedback { border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; border: 2px solid var(--accent); background: var(--soft); }
+.feedback.ng { border-color: #b3261e; background: var(--warn); }
+.feedback p { margin: 0; font-weight: 700; font-size: 1.125rem; }
+/* 道のり */
+.path details { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; background: var(--card); }
+.path summary { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 12px; font-weight: 700; }
+.path ol { list-style: none; padding: 0 8px 8px; margin: 0; }
+.path li p, .path li button { width: 100%; min-height: 48px; margin: 0; padding: 8px 10px; display: flex; align-items: center; gap: 6px; text-align: left; border: 0; background: none; }
+.path li.later p { color: var(--muted); }
+.path li.now p { border: 3px solid var(--accent); border-radius: 10px; font-weight: 700; flex-wrap: wrap; }
+.path li.now b { margin-left: auto; font-size: 0.8125rem; color: var(--accent); }
+.menu-row button { font-size: 0.8125rem; padding: 4px; white-space: nowrap; }
+.question-card { border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; margin: 4px 0 12px; background: var(--card); }
+.question-card span { font-size: 0.75rem; color: var(--muted); }
+.question-card .ja { margin: 2px 0 0; }
+.body h1 { font-size: 1.125rem; }
+.welcome h1 { font-size: 1.375rem; }
+.feedback .say { font-size: 1rem; }
