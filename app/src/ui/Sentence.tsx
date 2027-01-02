@@ -1,6 +1,6 @@
 import { basics } from '../core/content';
 import { partKana } from '../core/lesson';
-import type { Utterance } from '../core/types';
+import type { Phrase, Utterance } from '../core/types';
 import { speak } from '../audio/speech';
 import { useStore } from './store';
 
@@ -17,6 +17,7 @@ export function Blocks({ u, base }: { u: Utterance; base?: Utterance }) {
         return (
           <li key={i} className={changed ? 'changed' : ''}>
             <button onClick={() => void speak(hi)}>
+              <small className="pos">{p.pos}</small>
               <b>{partKana(p, settings.gender)}</b>
               <span className="meaning">{p.ja}</span>
               <span className="deva" lang="hi">
@@ -28,6 +29,31 @@ export function Blocks({ u, base }: { u: Utterance; base?: Utterance }) {
         );
       })}
     </ol>
+  );
+}
+
+/** この文の文法：組み立ての型と、語ごとの説明。 */
+export function Explain({ phrase, u = phrase }: { phrase: Phrase; u?: Utterance }) {
+  const { settings } = useStore();
+  const notes = u.parts.filter((p) => p.note);
+  return (
+    <section className="explain" aria-label="文法">
+      <h2>文法</h2>
+      {u === phrase && phrase.pattern_note_ja && <p className="pattern">{phrase.pattern_note_ja}</p>}
+      {notes.length > 0 && (
+        <dl>
+          {notes.map((p, i) => (
+            <div key={i}>
+              <dt>
+                {partKana(p, settings.gender)}
+                <span>{p.pos}</span>
+              </dt>
+              <dd>{p.note}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </section>
   );
 }
 

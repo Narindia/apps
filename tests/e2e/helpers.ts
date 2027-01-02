@@ -94,7 +94,7 @@ export async function finishSwaps(page: Page, index = 0) {
 }
 
 export async function openRecords(page: Page) {
-  const close = button(page, '中断してもどる');
+  const close = button(page, '× やめる');
   if (await close.isVisible()) await close.click();
   await button(page, '記録・設定').click();
   await expect(page.locator('.numbers')).toBeVisible();

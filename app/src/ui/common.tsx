@@ -1,5 +1,5 @@
 import { RATE_NORMAL, RATE_SLOW, speak } from '../audio/speech';
-import type { Phrase, ReviewStatus, Utterance } from '../core/types';
+import type { ReviewStatus, Utterance } from '../core/types';
 import { useStore } from './store';
 
 export const formOf = (u: Utterance, gender: 'm' | 'f' | null) => u.speaker_forms[gender ?? 'm'];
@@ -65,10 +65,4 @@ export function ReviewMark({ item }: { item: { id: string; review_status: Review
       </button>
     </div>
   );
-}
-
-/** この文の形のポイント（2行）。 */
-export function PatternNote({ phrase }: { phrase: Phrase }) {
-  if (!phrase.pattern_note_ja) return null;
-  return <p className="pattern">{phrase.pattern_note_ja}</p>;
 }

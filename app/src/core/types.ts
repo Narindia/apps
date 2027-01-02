@@ -17,7 +17,10 @@ export interface Part {
   kana: string;
   kana_f?: string;
   ja: string;
-  role: string;
+  /** 品詞。 */
+  pos: string;
+  /** もとの形や使い方の短い説明。 */
+  note?: string;
 }
 
 export interface Utterance {

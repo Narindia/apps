@@ -28,7 +28,7 @@ export function newWords(phrase: Utterance, known: Utterance[]): Part[] {
 }
 
 /** 文法の働きをする語は、意味当てクイズにしない（意味が1つに決まらないため）。 */
-export const isQuizzable = (p: Part) => !['助詞', 'です・ます', 'つなぎ・強め'].includes(p.role);
+export const isQuizzable = (p: Part) => !['後置詞', 'です・ます', '添える語'].includes(p.pos);
 
 /** ほかの文の語から、カタカナも意味も重ならないものを選ぶ。 */
 export function distractors(
