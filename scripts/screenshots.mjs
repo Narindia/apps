@@ -52,7 +52,7 @@ async function open({ events, theme = 'light', fontSize = 'normal', voice = true
   if (events) {
     await page.getByRole('button', { name: 'はじめる' }).click();
     await page.getByRole('button', { name: '男性', exact: true }).click();
-    await page.getByRole('button', { name: '中断してもどる' }).click();
+    await page.getByRole('button', { name: '× やめる' }).click();
     await page.getByRole('button', { name: '記録・設定' }).click();
     await page.locator('input[type=file]').setInputFiles({
       name: 'a.json', mimeType: 'application/json',
@@ -120,7 +120,7 @@ await click(page, '言えた');
 await shot(page, '09-swap-word');
 await click(page, '次へ');
 await shot(page, '09-swap');
-await click(page, '中断してもどる');
+await click(page, '× やめる');
 await shot(page, '10-path-resume');
 await resume(page);
 for (const [i, swap] of phrases[0].swaps.entries()) {
@@ -138,7 +138,7 @@ await resume(page);
 await tap(page, [(await page.locator('.bank button').first().innerText())]);
 await click(page, '答え合わせ');
 await shot(page, '13-review-wrong');
-await click(page, '中断してもどる');
+await click(page, '× やめる');
 await click(page, '記録・設定');
 await shot(page, '14-records');
 

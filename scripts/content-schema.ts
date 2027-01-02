@@ -18,7 +18,8 @@ const part = z.strictObject({
   kana: text,
   kana_f: text.optional(),
   ja: text,
-  role: text,
+  pos: text,
+  note: text.optional(),
 });
 
 const words = (s: string) => s.replace(/[,?!।]/g, '').trim();
@@ -73,7 +74,7 @@ const phrase = z
     swaps: z.array(utterance).refine((a) => a.length === 0 || a.length >= 2, '差し替えは0個か2個以上'),
     pattern_note_ja: z
       .string()
-      .refine((s) => s.split('\n').length <= 2, '共通点の説明は2行まで')
+      .refine((s) => s.split('\n').length <= 2, '文法の説明は2行まで')
       .nullable(),
     review_status: status,
   })

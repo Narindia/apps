@@ -7,7 +7,7 @@ import { computeStats } from '../core/stats';
 import type { Phrase } from '../core/types';
 import { PlayButtons, formOf } from './common';
 import { minutesLeft } from './Overview';
-import { Blocks } from './Sentence';
+import { Blocks, Explain } from './Sentence';
 import { useStore } from './store';
 
 /** 道のり：全部の文を場面ごとに並べ、済んだもの・次にやるものを示す。 */
@@ -41,6 +41,7 @@ export function Path({ plan, onStart, onDone, onListen, onHelp, onGrammar }: {
           <p className="kana-big">{formOf(opened, settings.gender).kana}</p>
           <PlayButtons text={formOf(opened, settings.gender).hi} />
           <Blocks u={opened} />
+          <Explain phrase={opened} />
         </div>
         <div className="actions">
           <button className="primary" onClick={() => setOpened(null)}>

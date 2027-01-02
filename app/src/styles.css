@@ -175,3 +175,13 @@ progress { accent-color: var(--accent); }
 .body h1 { font-size: 1.125rem; }
 .welcome h1 { font-size: 1.375rem; }
 .feedback .say { font-size: 1rem; }
+.lesson-head .close { font-size: 0.875rem; white-space: nowrap; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
+.blocks .pos { color: var(--accent); font-weight: 700; }
+.pos-line span { display: inline-block; border: 1px solid var(--accent); color: var(--accent); border-radius: 8px; padding: 0 8px; margin-right: 6px; font-size: 0.875rem; font-weight: 700; }
+.explain { border-top: 2px solid var(--line); margin-top: 16px; }
+.explain h2 { font-size: 1rem; }
+.explain .pattern { white-space: pre-line; }
+.explain dl div { margin-bottom: 10px; }
+.explain dt { font-weight: 700; }
+.explain dt span { margin-left: 8px; font-size: 0.75rem; color: var(--accent); }
+.explain dd { margin: 0; color: var(--muted); font-size: 0.875rem; }

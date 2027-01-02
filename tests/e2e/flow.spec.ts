@@ -40,6 +40,23 @@ test('並べ間違えたら正しい形を見せて、もう一度作る', async
   await expect(button(page, '答えを見る')).toBeVisible();
 });
 
+test('正解できなくても先へ進めて、途中でやめられる', async ({ page }) => {
+  await start(page);
+  await button(page, '次へ').click();
+  await button(page, '次へ').click();
+  await page.locator('.choices button').first().click();
+  await button(page, '次へ').click();
+  await page.locator('.choices button').first().click();
+  await button(page, '次へ').click();
+  await button(page, 'わからないので答えを見る').click();
+  await expect(page.getByText('答え：「ディーレー ボーリエー」')).toBeVisible();
+  await expect(page.locator('.explain')).toContainText('副詞＋動詞');
+  await button(page, '次へ').click();
+  await expect(button(page, '答えを見る')).toBeVisible();
+  await button(page, '× やめる').click();
+  await expect(button(page, /^レッスンをはじめる/)).toBeVisible();
+});
+
 test('1枚だけで閉じても保存され、達成扱いになり、続きから再開できる', async ({ page, context }) => {
   await page.clock.setFixedTime(DAY1);
   await start(page);
@@ -92,7 +109,7 @@ test('耳だけモード：日本語のあとヒンディー語を2回流し、�
   await page.goto('./');
   await button(page, 'はじめる').click();
   await button(page, '男性').click();
-  await button(page, '中断してもどる').click();
+  await button(page, '× やめる').click();
   await button(page, '耳だけで聞く').click();
   await button(page, '再生する').click();
   await expect(page.getByText('画面が消え').first()).toBeVisible();
@@ -121,11 +138,11 @@ test('会話練習の文をコピーできる', async ({ page, context }) => {
 
 test('道のり、文のしくみ、使い方を開ける。ローマ字は設定で出る', async ({ page }) => {
   await start(page);
-  await button(page, '中断してもどる').click();
+  await button(page, '× やめる').click();
   await expect(page.locator('.path details')).toHaveCount(7);
   await expect(page.locator('.path li:visible')).toHaveCount(5);
   await button(page, '文のしくみ').click();
-  await expect(page.locator('.basics > li')).toHaveCount(7);
+  await expect(page.locator('.basics > li')).toHaveCount(8);
   await button(page, '戻る').click();
   await button(page, '使い方').click();
   await button(page, '戻る').click();

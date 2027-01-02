@@ -5,8 +5,8 @@ import { distractors, isQuizzable, newWords, partKana, shuffle } from '../core/l
 import { SWAP_COUNT, nextStep, swapItems, type Plan, type Step } from '../core/plan';
 import { cardStates } from '../core/schedule';
 import type { Grade, Part, Phrase, Utterance } from '../core/types';
-import { PatternNote, PlayButtons, ReviewMark, formOf } from './common';
-import { Blocks } from './Sentence';
+import { PlayButtons, ReviewMark, formOf } from './common';
+import { Blocks, Explain } from './Sentence';
 import { useStore } from './store';
 
 const known = (events: Parameters<typeof cardStates>[0]) => {
@@ -51,14 +51,14 @@ export function Lesson({ plan, onClose, onFinish }: { plan: Plan; onClose: () =>
   return (
     <>
       <header className="lesson-head">
-        <button className="close" aria-label="中断してもどる" onClick={onClose}>
-          ×
+        <button className="close" onClick={onClose}>
+          × やめる
         </button>
         <progress max={total} value={done} aria-label="レッスンの進み具合" />
       </header>
       {achieved && (
         <p className="achieved" role="status">
-          ✓ 今日の記録はつきました。×でやめても残ります。
+          ✓ 今日の記録はつきました。いつやめても残ります。
         </p>
       )}
       {step.kind === 'review' && <Review key={step.phraseId} phrase={phrase} step={step} onNext={next} />}
@@ -99,7 +99,7 @@ function Screen({ kind, title, children, actions }: {
 }
 
 /** ことばを順に押して文を作り、その場で正誤を出す。 */
-function Build({ kind, target, seed, onResult, onNext, retry, today: extra = [], base, speakAfter }: {
+function Build({ kind, target, seed, onResult, onNext, retry, today: extra = [], base, speakAfter, explain }: {
   kind: string;
   target: Utterance;
   /** 今日すでに見せた語（おとりに使ってよい）。 */
@@ -112,8 +112,10 @@ function Build({ kind, target, seed, onResult, onNext, retry, today: extra = [],
   /** 正誤が決まったとき（押した「答え合わせ」の中で呼ぶ）。 */
   onResult?: (correct: boolean) => void;
   onNext: () => void;
-  /** 間違えたらもう一度作る。 */
+  /** 間違えたら、作り直すこともできる。 */
   retry?: boolean;
+  /** 答えのあとに文法を出す文。 */
+  explain?: Phrase;
 }) {
   const { settings, events } = useStore();
   const g = settings.gender;
@@ -125,6 +127,7 @@ function Build({ kind, target, seed, onResult, onNext, retry, today: extra = [],
   });
   const [picked, setPicked] = useState<number[]>([]);
   const [result, setResult] = useState<boolean | null>(null);
+  const [gaveUp, setGaveUp] = useState(false);
   const answer = target.parts.map((p) => partKana(p, g));
   const model = formOf(target, g).hi;
   const hiOf = (p: Part) => (g === 'f' ? (p.hi_f ?? p.hi) : p.hi);
@@ -136,8 +139,16 @@ function Build({ kind, target, seed, onResult, onNext, retry, today: extra = [],
     void speak(model);
   }
 
+  function reveal() {
+    setGaveUp(true);
+    setResult(false);
+    onResult?.(false);
+    void speak(model);
+  }
+
   function again() {
     setPicked([]);
+    setGaveUp(false);
     setResult(null);
   }
 
@@ -149,16 +160,20 @@ function Build({ kind, target, seed, onResult, onNext, retry, today: extra = [],
       title="ことばを順に押して、文を作る"
       actions={
         result === null ? (
-          <button className="primary" disabled={!picked.length} onClick={check}>
-            答え合わせ
-          </button>
+          <>
+            <button className="primary" disabled={!picked.length} onClick={check}>
+              答え合わせ
+            </button>
+            <button onClick={reveal}>わからないので答えを見る</button>
+          </>
         ) : (
           <div className={`feedback ${result ? 'ok' : 'ng'}`} role="status">
-            <p>{result ? '✓ 正解' : `✕ 正しくは「${answer.join(' ')}」`}</p>
+            <p>{result ? '✓ 正解' : `${gaveUp ? '答え：' : '✕ 正しくは'}「${answer.join(' ')}」`}</p>
             {speakAfter && <p className="say">{settings.silent ? '心の中で' : '声に出して'}1回言いましょう</p>}
-            <button className="primary" onClick={result || !retry ? onNext : again}>
-              {result || !retry ? (speakAfter ? spokenLabel : '次へ') : 'もう一度作る'}
+            <button className="primary" onClick={onNext}>
+              {speakAfter ? spokenLabel : '次へ'}
             </button>
+            {!result && retry && <button onClick={again}>もう一度作る</button>}
           </div>
         )
       }
@@ -203,6 +218,7 @@ function Build({ kind, target, seed, onResult, onNext, retry, today: extra = [],
         <>
           <Blocks u={target} base={base} />
           <PlayButtons text={model} />
+          {explain && <Explain phrase={explain} u={target} />}
         </>
       )}
     </Screen>
@@ -219,6 +235,7 @@ function Review({ phrase, step, onNext }: {
     <Build
       kind={`復習 ${step.position}/${step.total}`}
       target={phrase}
+      explain={phrase}
       seed={`${today}:${phrase.id}`}
       onResult={(correct) =>
         add({ type: 'review', phraseId: phrase.id, grade: correct ? 'good' : 'again', silent: settings.silent })
@@ -282,6 +299,7 @@ function NewPhrase({ phrase, onProgress, onNext }: {
       <Build
         kind="新しい文"
         target={phrase}
+        explain={phrase}
         today={[phrase]}
         seed={`${today}:${phrase.id}:new`}
         retry
@@ -321,6 +339,10 @@ function WordCard({ word, phrase, position, onNext }: {
       <div className="word">
         <p className="kana-big">{partKana(word, settings.gender)}</p>
         <p className="meaning">{word.ja}</p>
+        <p className="pos-line">
+          <span>{word.pos}</span>
+          {word.note}
+        </p>
         <p className="deva" lang="hi">
           {hi}
         </p>
@@ -348,8 +370,8 @@ function Quiz({ word, phrase, seed, onNext }: { word: Part; phrase: Phrase; seed
         chosen && (
           <div className={`feedback ${correct ? 'ok' : 'ng'}`} role="status">
             <p>{correct ? '✓ 正解' : `✕ 正しくは「${partKana(word, g)}」`}</p>
-            <button className="primary" onClick={correct ? onNext : () => setChosen(null)}>
-              {correct ? '次へ' : 'もう一度'}
+            <button className="primary" onClick={onNext}>
+              次へ
             </button>
           </div>
         )
@@ -415,7 +437,7 @@ function Say({ phrase, onNext }: { phrase: Phrase; onNext: () => void }) {
           <Answer u={phrase} />
           <PlayButtons text={model} />
           <Blocks u={phrase} />
-          <PatternNote phrase={phrase} />
+          <Explain phrase={phrase} />
           <ReviewMark item={phrase} />
         </>
       )}
@@ -464,6 +486,7 @@ function Swap({ phrase, index, onNext }: { phrase: Phrase; index: number; onNext
     <Build
       kind={kind}
       target={item}
+      explain={phrase}
       base={phrase}
       today={[...seen, item]}
       seed={`${today}:${phrase.id}:${index}`}

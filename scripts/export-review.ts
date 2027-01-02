@@ -24,7 +24,7 @@ const row = (id: string, u: Utterance, status: string) => [
   id, u.en, u.ja,
   u.speaker_forms.m.hi, u.speaker_forms.m.iast,
   u.speaker_forms.f.hi, u.speaker_forms.f.iast,
-  u.parts.map((x) => `${x.hi} = ${x.ja} [${x.role}]`).join(' | '),
+  u.parts.map((x) => `${x.hi} = ${x.ja} [${x.pos}${x.note ? `: ${x.note}` : ''}]`).join(' | '),
   status, '', '', '',
 ];
 
